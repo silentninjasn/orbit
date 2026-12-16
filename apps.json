@@ -1,0 +1,11 @@
+[
+  {
+    "slug": "jobwire",
+    "name": "JobWire",
+    "summary": "Material lists and to-dos for electrical crews.",
+    "description": "Find any electrical part by what people on the job call it, build a material list with sizes and quantities, copy it into a text or email, and keep a to-do list for the job.",
+    "url": "https://claude.ai/artifact/WCTQQLfAXBTwP3bNop3gxz",
+    "icon": "icons/jobwire.png",
+    "tag": "Work"
+  }
+]
