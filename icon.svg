@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151A3D"/><stop offset="1" stop-color="#070914"/></linearGradient>
+    <radialGradient id="planet" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#9DF3FF"/><stop offset="0.45" stop-color="#5B8CFF"/><stop offset="1" stop-color="#6A2BD9"/></radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.15"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.15"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="92" cy="110" r="3" fill="#fff" opacity=".5"/><circle cx="420" cy="92" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="440" cy="410" r="3" fill="#fff" opacity=".4"/><circle cx="70" cy="400" r="2" fill="#fff" opacity=".5"/>
+  <g transform="rotate(-24 256 256)">
+    <path d="M86 256a170 58 0 0 1 340 0" fill="none" stroke="url(#ring)" stroke-width="14" stroke-linecap="butt" opacity=".55"/>
+  </g>
+  <circle cx="256" cy="256" r="108" fill="url(#planet)"/>
+  <g transform="rotate(-24 256 256)">
+    <path d="M426 256a170 58 0 0 1-340 0" fill="none" stroke="url(#ring)" stroke-width="14" stroke-linecap="butt"/>
+    <circle cx="398" cy="291" r="20" fill="#FFD36E"/>
+  </g>
+</svg>
