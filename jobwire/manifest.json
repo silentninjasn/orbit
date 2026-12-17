@@ -1,0 +1,14 @@
+{
+  "name": "JobWire",
+  "short_name": "JobWire",
+  "description": "Material lists and to-dos for electricians.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141517",
+  "theme_color": "#141517",
+  "icons": [
+    { "src": "../icons/jobwire.png", "sizes": "256x256", "type": "image/png" },
+    { "src": "../icons/jobwire.png", "sizes": "256x256", "type": "image/png", "purpose": "maskable" }
+  ]
+}
