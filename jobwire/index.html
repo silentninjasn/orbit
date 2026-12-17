@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141517">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JobWire">
+<meta name="description" content="JobWire: material lists, to-dos and your crew, for electricians.">
+<link rel="icon" href="../icons/jobwire.png">
+<link rel="apple-touch-icon" href="../icons/jobwire.png">
+<link rel="manifest" href="manifest.json">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>JobWire</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js" integrity="sha384-V+KTTH5qFQ2FKXkwDJbJkd5KhuoOBeWMCGwL6IS/ahG129RyLqS6OGJVfo2DPCyJ" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool on a phone, at the job site
+   IDEA a supply-house counter catalogue: aisle tabs, part drawings, a pick ticket
+   PICTURE every part drawn as the real fitting; the pick list is the result
+   COLOUR aluminium ground, black ink, safety orange for quantities and actions
+   TYPE Geist 700 + Geist
+   LAYOUT sticky title + search, category grid, part rows with size steppers; bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1f2124);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#5b6068,#a0a5ad);--line:light-dark(#d3d6da,#32353a);--acc:#ff4f00;--accInk:light-dark(#c23a00,#ff7a3d);--soft:light-dark(#fff1ea,#33200f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding-block:12px 10px}
+.top h1{font-size:26px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700;flex:1}
+.bolt{width:30px;height:30px;flex:none}
+.back{border:0;background:none;color:var(--ink);font:inherit;font-weight:600;padding:8px 0;cursor:pointer;display:flex;align-items:center;gap:4px}
+.search{position:relative;padding-bottom:12px}
+.search input{width:100%;font:16px Geist,system-ui,sans-serif;padding:11px 14px 11px 40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.search input:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+.search svg{position:absolute;left:13px;top:13px;width:18px;height:18px;color:var(--mute)}
+main{padding-block:14px calc(96px + env(safe-area-inset-bottom,0px))}
+h2{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:6px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.tile:hover{border-color:var(--acc)}
+.tile .pic{width:64px;height:64px}
+.tile b{font-size:17px;line-height:1.15}
+.tile span{font-size:13px;color:var(--mute)}
+.tile.listtile{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tile.listtile span{color:#fff}
+.tip{background:var(--soft);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px;font-size:14px;margin:0 0 16px}
+.tip b{color:var(--accInk)}
+.grp{font-size:13px;font-weight:600;color:var(--mute);margin:20px 0 8px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.phead{display:flex;gap:12px;align-items:center;padding:10px 12px;cursor:pointer;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.phead .pic{width:64px;height:64px;flex:none;background:light-dark(#f3f4f5,#2a2c30);border-radius:10px}
+.phead .nm{flex:1}
+.phead b{display:block;font-size:16px;line-height:1.2}
+.phead small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.cnt{background:var(--acc);color:#fff;border-radius:99px;font-size:13px;font-weight:700;padding:2px 9px;white-space:nowrap}
+.chev{width:18px;height:18px;color:var(--mute);transition:transform .15s;flex:none}
+.part.open .chev{transform:rotate(180deg)}
+.sizes{display:none;border-top:1px solid var(--line);padding:4px 12px 8px}
+.part.open .sizes{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .sz{font-weight:600;font-size:16px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 22px/1 Geist,system-ui;cursor:pointer}
+.qty button.plus{background:var(--acc);border-color:var(--acc);color:#fff}
+.qty button:active{transform:scale(.95)}
+.qty input{width:64px;height:44px;text-align:center;font:600 18px Geist,system-ui;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.qty input.has{border-color:var(--acc);color:var(--accInk)}
+.qty input:focus{outline:2px solid var(--acc)}
+.ref{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:16px;font-size:14px}
+.ref h3{margin:0 0 8px;font-size:16px}
+.ref table{border-collapse:collapse;width:100%}
+.ref td,.ref th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid #0003}
+.scroll{overflow-x:auto}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600;position:relative}
+nav.tabs a.on{color:var(--accInk)}
+nav.tabs a[hidden]{display:none}
+nav.tabs svg{width:26px;height:26px}
+nav.tabs i{position:absolute;top:4px;left:calc(50% + 6px);background:var(--acc);color:#fff;font-style:normal;font-size:12px;border-radius:99px;padding:0 6px;min-width:20px;text-align:center}
+.listhead{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.listhead input{flex:1 1 200px;font:16px Geist,system-ui;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn{font:600 15px Geist,system-ui;border-radius:12px;padding:11px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.warn{color:#c62828}
+.li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.li .pic{width:54px;height:54px;flex:none;background:light-dark(#f3f4f5,#2a2c30);border-radius:9px}
+.li .nm{flex:1}
+.li b{display:block;font-size:15px;line-height:1.2}
+.li small{color:var(--mute);font-size:13px}
+.li .qty button{width:38px;height:40px}
+.li .qty input{width:56px;height:40px}
+.x{border:0;background:none;color:var(--mute);width:36px;height:40px;font-size:22px;cursor:pointer;flex:none}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.empty svg{width:120px;height:120px;margin-bottom:10px}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+.custom{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.custom input{font:16px Geist,system-ui;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cName{flex:1 1 180px}#cQty{width:80px}
+.confirm{background:var(--soft);border-radius:12px;padding:12px;margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.sync{font-size:13px;color:var(--mute);margin:-6px 0 12px}
+img.pic{object-fit:cover;display:block}
+.aka{font-size:14px;color:var(--mute);padding:8px 0 4px}
+.aka b{color:var(--ink);font-weight:600}
+.editbtn{border:0;background:none;color:var(--accInk);font:600 14px Geist,system-ui;padding:6px 0 8px;cursor:pointer}
+.task{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:8px;cursor:pointer;min-height:56px}
+.task input{width:26px;height:26px;accent-color:var(--acc);flex:none;margin:0}
+.task span{flex:1;font-size:16px;overflow-wrap:anywhere}
+.task.done span{text-decoration:line-through;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.weblink{display:inline-flex;align-items:center;min-height:40px;background:var(--acc);color:#fff;text-decoration:none;font:600 14px Geist,system-ui;padding:0 14px;border-radius:10px}
+.editor{border-top:1px solid var(--line);padding:12px;display:grid;gap:10px;background:var(--soft)}
+.editor label{font-size:13px;font-weight:600;color:var(--mute);display:grid;gap:4px}
+.editor input,.editor textarea{font:16px Geist,system-ui;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.editor textarea{min-height:70px;resize:vertical}
+.photoRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.photoRow .pic{width:72px;height:72px;border-radius:10px;background:var(--card)}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.hit{font-size:13px;color:var(--accInk);margin-top:2px;display:block}
+/* accounts and crew */
+.acct{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;font:700 16px Geist,system-ui;cursor:pointer;flex:none;padding:0}
+.acct.in{background:var(--acc);border-color:var(--acc);color:#fff}
+.acct svg{width:22px;height:22px}
+.form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.form h3{margin:0;font-size:18px}
+.form label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}
+.form input,.form select,.pplq{font:16px Geist,system-ui;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.form input:focus,.pplq:focus{outline:2px solid var(--acc);border-color:transparent}
+.form .btn{width:100%}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 15px Geist,system-ui;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);border-color:var(--acc)}
+.msg{font-size:14px;margin:0}.msg.err{color:#d32f2f}.msg.ok{color:#1f9d3a}
+.person{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;color:inherit;text-decoration:none}
+a.person{cursor:pointer}a.person:hover{border-color:var(--acc)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--soft);color:var(--accInk);display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.av.co{border-radius:12px;background:var(--acc);color:#fff}
+.person .nm{flex:1;min-width:0}
+.person .nm b{display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.person .nm small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.person .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
+.role{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--accInk);margin-left:6px;vertical-align:1px}
+.note{font-size:14px;color:var(--mute);margin:0 0 12px}
+.danger{border-color:#e5737388}
+@media(max-width:380px){.person{flex-wrap:wrap}.person .acts{flex:1 0 100%;justify-content:stretch}.person .acts .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.chev,.toast{transition:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8f9"/><stop offset=".55" stop-color="#c9ccd1"/><stop offset="1" stop-color="#8f949b"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d78a"/><stop offset="1" stop-color="#a87a1e"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b088"/><stop offset="1" stop-color="#b05628"/></linearGradient>
+<linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdd1d5"/><stop offset="1" stop-color="#7f858c"/></linearGradient>
+<linearGradient id="gK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55595f"/><stop offset="1" stop-color="#202226"/></linearGradient>
+<linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dadc"/></linearGradient>
+</defs></svg>
+
+<header><div class="wrap">
+  <div class="top" id="top"></div>
+  <div class="search" id="searchBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Search any part: LB, strap, 3/4 coupling…" autocomplete="off"></div>
+</div></header>
+<main><div class="wrap" id="view"></div></main>
+<nav class="tabs">
+  <a href="#" id="tabCat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Categories</a>
+  <a href="#todo" id="tabTodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7.5 12 3 3 6-6"/></svg>To Do<i id="badgeTodo" hidden>0</i></a>
+  <a href="#list" id="tabList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>My List<i id="badge" hidden>0</i></a>
+  <a href="#crew" id="tabCrew" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/></svg>Crew<i id="badgeCrew" hidden>0</i></a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ---------- drawings (64x64, side or front view) ---------- */
+const SK=' stroke="#43474e" stroke-width="1.2" stroke-linejoin="round"';
+const M='url(#gM)',B='url(#gB)',Cu='url(#gC)',P='url(#gP)',K='url(#gK)',Wt='url(#gW)',H='#34373c';
+const R=(x,y,w,h,f=M,rx=1.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"${SK}/>`;
+const Ci=(x,y,r,f=M)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${SK}/>`;
+const Pa=(d,f=M)=>`<path d="${d}" fill="${f}"${SK}/>`;
+const Ln=(d,c='#43474e',w=1.2)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const T=(x,y,s,t,c='#222')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${c}" font-family="Geist,system-ui">${t}</text>`;
+const tube=(a,b,h,f=M)=>R(a,32-h/2,b-a,h,f);
+const hex=(a,b,h,f=M)=>tube(a,b,h,f)+Ln(`M${a} ${32-h/6}H${b}M${a} ${32+h/6}H${b}`,'#0003');
+const thr=(a,b,h,f=M)=>{let s=tube(a,b,h,f);for(let x=a+2;x<b-1;x+=2.6)s+=Ln(`M${x} ${32-h/2}l1.4 ${h}`,'#0004',.8);return s};
+const screw=(x,y)=>R(x-3.5,y-5,7,6,B,1)+Ln(`M${x-2} ${y-2}h4`,'#5a4410',1);
+const lockn=(x,h)=>R(x-2.5,32-h/2,5,h,M,1)+Ln(`M${x-2.5} ${32-h/2+3}h5M${x-2.5} ${32+h/2-3}h5`,'#0004');
+const endHole=(x,h,f='#3a3d42')=>`<ellipse cx="${x}" cy="32" rx="3" ry="${h/2-1}" fill="${f}"${SK}/>`;
+const stripes=(a,b,h,c='#0005',step=3)=>{let s='';for(let x=a+1.5;x<b;x+=step)s+=Ln(`M${x} ${32-h/2+1}q2 ${h/2} 0 ${h-2}`,c,1);return s};
+const elbowPath=(f,w=13)=>Ln('M16 58V38A22 22 0 0 1 38 16H58','#43474e',w+2.4)+Ln('M16 58V38A22 22 0 0 1 38 16H58',f,w);
+const D={
+ conduit:o=>tube(6,56,16,o.f||M)+endHole(56,16)+Ln('M9 27H52','#fff8',1.5)+(o.band?R(26,24,4,16,o.band,0):''),
+ pvc:o=>tube(6,48,16,P)+R(44,22,14,20,P)+endHole(58,20)+T(26,35,7,o.t||'SCH40','#fff'),
+ ssConn:()=>tube(6,28,18)+screw(17,23)+hex(28,35,25)+thr(35,54,14)+lockn(45,26),
+ compConn:o=>hex(6,24,24)+tube(24,31,18)+hex(31,36,25)+thr(36,54,14)+lockn(45,26)+(o.wet?Ln('M10 20h10','#1d6fd6',2):''),
+ insConn:o=>(o.comp?hex(6,24,24)+tube(24,31,18):tube(6,31,18)+screw(17,23))+hex(31,36,25)+thr(36,52,14)+R(52,23,5,18,o.c||'#e04b1a',1)+lockn(44,26),
+ ssCoup:()=>tube(6,58,18)+screw(18,23)+screw(46,23)+Ln('M32 23v18','#0004'),
+ compCoup:()=>hex(4,20,24)+tube(20,44,18)+hex(44,60,24),
+ elbow:o=>elbowPath(o.f||'#c4c8cd')+Ln('M10 58h12M58 10v12','#43474e',1.5),
+ offset:()=>Ln('M6 40H20C30 40 28 26 38 26H44','#43474e',16)+Ln('M6 40H20C30 40 28 26 38 26H44','#c9ccd1',13)+screw(13,32)+hex(44,48,22)+`<g transform="translate(0,-6)">${thr(48,60,12)}</g>`,
+ strap1:()=>Ln('M8 50H22V36A10 10 0 0 1 42 36V50','#43474e',7)+Ln('M8 50H22V36A10 10 0 0 1 42 36V50','#d0d3d7',5)+Ci(15,50,2,'#34373c'),
+ strap2:()=>Ln('M4 50H20V36A12 12 0 0 1 44 36V50H60','#43474e',7)+Ln('M4 50H20V36A12 12 0 0 1 44 36V50H60','#d0d3d7',5)+Ci(11,50,2,H)+Ci(53,50,2,H),
+ hanger:()=>`<circle cx="32" cy="24" r="13" fill="none" stroke="#43474e" stroke-width="5"/><circle cx="32" cy="24" r="13" fill="none" stroke="#d0d3d7" stroke-width="3"/>`+R(29,37,6,8)+thr(0,0,0).slice(0,0)+R(30,44,4,16,M,1)+hex(0,0,0).slice(0,0)+R(26,44,12,5),
+ strutClamp:()=>`<circle cx="32" cy="30" r="11" fill="#3a3d42"/>`+Ln('M10 30H20A12 12 0 0 1 44 30H54','#43474e',6)+Ln('M10 30H20A12 12 0 0 1 44 30H54','#d0d3d7',4)+Ln('M10 34H20A12 12 0 0 0 44 34H54','#43474e',6)+Ln('M10 34H20A12 12 0 0 0 44 34H54','#d0d3d7',4)+R(12,26,4,12,B,1)+R(48,26,4,12,B,1),
+ combo:o=>tube(6,30,18)+screw(18,23)+hex(30,34,24)+tube(34,58,20,o.k==='mc'?'#c9ccd1':M)+(o.k==='rigid'?thr(34,58,20):stripes(34,58,20))+(o.k==='flex'||o.k==='mc'?screw(46,22):''),
+ bushing:o=>Ci(32,32,22,o.f||K)+Ci(32,32,13,'#e9eaec')+(o.ring?`<circle cx="32" cy="32" r="17" fill="none" stroke="${o.ring}" stroke-width="3"/>`:''),
+ locknut:()=>{let s='';for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=`<rect x="${32+22*Math.cos(a)-4}" y="${32+22*Math.sin(a)-4}" width="8" height="8" fill="url(#gM)" transform="rotate(${i*45} ${32+22*Math.cos(a)} ${32+22*Math.sin(a)})"${SK}/>`}return s+Ci(32,32,21)+Ci(32,32,13,'#e9eaec')},
+ gBushing:()=>Ci(30,34,20,M)+Ci(30,34,12,'#e9eaec')+R(40,10,18,14,B,2)+Ci(49,17,3,'#3a3d42')+Ln('M40 24l-4 4','#43474e',2),
+ washer:()=>Ci(32,32,24)+Ci(32,32,18,'none')+Ci(32,32,12,'#e9eaec'),
+ body:o=>{const hubs={LB:[[2,32,'h'],[32,58,'v']],LL:[[2,32,'h'],[44,58,'v']],LR:[[2,32,'h'],[20,58,'v']],T:[[2,32,'h'],[62,32,'h'],[32,58,'v']],C:[[2,32,'h'],[62,32,'h']]}[o.t];let s='';
+   hubs.forEach(([x,y,d])=>{s+=d==='h'?R(x<32?x:x-10,y-8,10,16,o.f||M):R(x-8,y-10,16,10,o.f||M)});
+   return s+R(10,18,44,28,o.f||M,6)+R(15,22,34,20,'#dde0e3',3)+Ci(19,32,1.6,H)+Ci(45,32,1.6,H)+T(32,36,10,o.t)},
+ nipple:o=>thr(12,24,18)+tube(24,40,18)+thr(40,52,18)+endHole(52,18)+(o.chase?hex(24,32,26):''),
+ rigidCoup:()=>tube(8,56,22)+stripes(8,16,22)+stripes(48,56,22)+endHole(56,22),
+ erickson:()=>hex(4,18,24)+tube(18,46,20)+hex(46,60,26),
+ union:()=>hex(4,20,22)+hex(20,40,28)+hex(40,60,22),
+ maleAd:o=>tube(4,34,24,o.f||P)+thr(34,56,16,o.f||P)+endHole(56,16),
+ femAd:o=>tube(4,30,24,o.f||P)+hex(30,58,28,o.f||P),
+ endBell:o=>Pa('M8 24H30C40 24 46 12 58 10V54C46 52 40 40 30 40H8Z',o.f||P)+endHole(58,40),
+ expCoup:()=>tube(4,42,24,P)+tube(42,60,16,P)+Ln('M8 28H38','#fff8',1.5),
+ flex:o=>tube(4,58,22,o.f||M)+stripes(4,58,22,o.s||'#0006',3.2)+endHole(58,22,'#2a2c30'),
+ mc:()=>tube(4,46,20,'#d3d6da')+stripes(4,46,20,'#0006',3)+Ln('M46 26C52 24 54 18 60 16','#111',2.5)+Ln('M46 32C54 32 56 28 62 26','#d42a1f',2.5)+Ln('M46 36C52 40 56 42 60 46','#fff',3)+Ln('M46 36C52 40 56 42 60 46','#555',.6)+Ln('M46 38C50 46 52 50 54 56','#1f9d3a',2.5),
+ squeeze:()=>tube(4,34,26)+R(10,16,18,6,M,2)+screw(12,17)+screw(26,17)+hex(34,39,28)+thr(39,56,14)+lockn(47,26),
+ snapIn:()=>tube(10,36,18)+Ln('M14 24l8-6 8 6','#43474e',2)+thr(36,52,14)+R(36,23,3,18,M,1),
+ ltStraight:()=>hex(4,22,24)+tube(22,30,18)+hex(30,36,26)+thr(36,54,14)+lockn(46,26)+R(4,22,3,20,'#1d1f22',1),
+ lt90:()=>elbowPath('#c9ccd1',14).replace(/M16 58V38/g,'M18 56V38')+hex(8,28,24).replace(/32/g,'32')+Ln('M8 50h22','#43474e',8)+Ln('M8 50h22','#d0d3d7',6),
+ antiShort:()=>Pa('M14 18H50L42 46H22Z','#d42a1f')+`<ellipse cx="32" cy="18" rx="18" ry="5" fill="#ef4b3a"${SK}/><ellipse cx="32" cy="18" rx="8" ry="2.4" fill="#7a1a12"/>`,
+ box:o=>{const p=o.s||44,a=32-p/2;let s=R(a,a,p,p,o.f||M,o.r||3);if(o.oct)s=Pa('M22 8H42L56 22V42L42 56H22L8 42V22Z',M);
+   (o.ko||[[32,a+6],[a+6,32],[a+p-6,32],[32,a+p-6]]).forEach(([x,y])=>{s+=Ci(x,y,3.6,'#b9bdc2')});
+   s+=Ci(a+5,a+5,1.6,H)+Ci(a+p-5,a+p-5,1.6,H);return s},
+ handy:()=>R(18,6,28,52,M,6)+Ci(32,12,1.8,H)+Ci(32,52,1.8,H)+Ci(24,32,3,'#b9bdc2')+Ci(40,32,3,'#b9bdc2'),
+ plasticBox:o=>R(18,6,28,52,o.f||'#2f6fdb',4)+R(22,12,20,40,'#00000030',2)+Ci(32,9,1.6,'#fff')+Ci(32,55,1.6,'#fff')+(o.nails?Ln('M18 20H6M18 44H6','#888',2):''),
+ mudRing:o=>R(6,6,52,52,M,3)+R(o.g===2?14:21,14,o.g===2?36:22,36,'#e9eaec',2)+Ci(11,11,1.8,H)+Ci(53,53,1.8,H)+Ci(32,16,1.4,H)+Ci(32,48,1.4,H)+(o.g===2?Ci(24,16,1.4,H)+Ci(40,48,1.4,H):''),
+ extRing:()=>Pa('M8 14H56V54H8Z')+Pa('M8 14L14 8H62L56 14Z','#e3e5e8')+Pa('M56 14L62 8V48L56 54Z','#a7abb1')+R(16,22,32,24,'#e9eaec',2),
+ cover:o=>R(6,6,52,52,M,6)+Ci(12,12,1.8,H)+Ci(52,52,1.8,H)+(o.t==='dup'?R(24,14,16,16,'#3a3d42',7)+R(24,34,16,16,'#3a3d42',7):o.t==='sw'?R(28,20,8,24,'#3a3d42',2):o.t==='gfi'?R(20,16,24,32,'#3a3d42',2):'')+(o.t==='blank'?Ln('M16 32h32','#0002',2):''),
+ fsBox:o=>R(12,10,40,44,'#8c9096',3)+R(16,14,32,36,'#a8acb1',2)+R(26,2,12,9,'#8c9096',1)+(o.d?R(26,53,12,9,'#8c9096',1):'')+Ci(20,18,1.6,H)+Ci(44,46,1.6,H),
+ pullBox:()=>R(4,4,56,56,'#9aa0a7',2)+R(8,8,48,48,M,2)+[12,32,52].map(x=>Ci(x,10,1.6,H)+Ci(x,54,1.6,H)).join('')+Ci(10,32,1.6,H)+Ci(54,32,1.6,H),
+ support:()=>R(4,28,56,6,M,1)+Ci(10,31,1.5,H)+Ci(54,31,1.5,H)+R(24,20,16,22,M,2)+Ci(32,24,1.6,H)+Ci(32,38,1.6,H),
+ spool:o=>R(10,8,8,48,'#d9c8a8',2)+R(46,8,8,48,'#d9c8a8',2)+R(18,14,28,36,o.c,1)+[18,24,30,36,42].map(y=>Ln(`M18 ${y}H46`,'#0003',1)).join('')+(o.c==='#f4f4f4'?R(18,14,28,36,'none',1):'')+(o.stripe?Ln('M18 20H46M18 38H46',o.stripe,2.5):''),
+ wireNut:o=>Pa('M18 50L24 14H40L46 50Z',o.c||'#f2c200')+[22,30,38].map(y=>Ln(`M${18+ (50-y)*0.17} ${y}H${46-(50-y)*0.17}`,'#0003',1)).join('')+R(16,48,32,7,o.c||'#f2c200',2),
+ wago:()=>R(8,18,48,30,'#e8f1f5cc',4)+[16,28,40].map(x=>R(x,8,8,16,'#ff8a1e',2)).join('')+[20,32,44].map(x=>Ci(x,40,3,'#c08a3e')).join(''),
+ pushIn:()=>R(10,16,44,32,'#cfd8dc',4)+[18,28,38,48].map((x,i)=>Ci(x,32,3.2,['#d42a1f','#111','#1d6fd6','#f2c200'][i])).join(''),
+ splitBolt:()=>R(18,8,28,12,Cu,2)+Ln('M22 8V2M42 8V2','#43474e',1)+R(22,20,20,26,Cu,2)+Ln('M26 26h12M26 32h12M26 38h12','#0004',1)+hex(0,0,0).slice(0,0)+R(18,46,28,10,Cu,2),
+ lug:o=>R(6,24,28,16,o.f||Cu,5)+endHole(8,16,'#5a2a12')+Pa('M34 24H52A8 8 0 0 1 52 40H34Z',o.f||Cu)+Ci(51,32,3.4,'#3a3d42')+(o.mech?screw(18,24):Ln('M16 25v14M24 25v14','#0003',1.5)),
+ polaris:()=>R(8,16,48,32,'#1d1f22',4)+[18,32,46].map(x=>Ci(x,40,4,'#6b6f75')+R(x-4,8,8,10,'#d42a1f',1)).join(''),
+ tape:o=>Ci(32,32,24,o.c||'#1d1f22')+Ci(32,32,13,'#d9c8a8')+Ci(32,32,10,'#f3f4f5')+Ln('M32 8 A24 24 0 0 1 54 24','#fff4',2),
+ strut:o=>Pa('M4 22L12 14H60L52 22Z','#e3e5e8')+R(4,22,48,28)+Pa('M52 22L60 14V42L52 50Z','#a7abb1')+[12,24,36].map(x=>R(x,32,8,6,'#5a5e64',3)).join('')+(o.half?Ln('M4 36H52','#0000'):''),
+ springNut:()=>R(14,10,36,16,M,3)+Ci(32,18,5,'#3a3d42')+Ln('M14 10l8-4M50 10l-8-4','#43474e',1.5)+Ln('M32 26c-6 3 6 5 0 8s6 5 0 8s6 5 0 8s6 5 0 8','#43474e',2.2),
+ rod:()=>R(28,2,8,60,M,1)+Array.from({length:22},(_,i)=>Ln(`M28 ${4+i*2.7}l8 2`,'#0005',.8)).join(''),
+ beamClamp:()=>Pa('M12 10H48V20H24V44H48V54H12Z','#8c9096')+screw(36,44).replace('','')+R(30,20,4,18,M,1)+Ln('M48 28H60','#43474e',2),
+ anchor:o=>R(26,6,12,46,o.f||M,2)+(o.wedge?Ln('M26 44l-3 6M38 44l3 6','#43474e',1.5)+thr(0,0,0).slice(0,0):Ln('M32 36V52','#0005',1.2))+R(22,4,20,6,M,1),
+ tapcon:()=>Pa('M28 6H36V10L35 54L32 60L29 54L28 10Z','#3b7dd8')+Array.from({length:14},(_,i)=>Ln(`M27 ${14+i*3}l10 2`,'#1d4e93',1)).join('')+hex(0,0,0).slice(0,0)+R(24,4,16,6,'#3b7dd8',1),
+ hexNut:o=>Pa('M18 8H46L58 32L46 56H18L6 32Z',o.f||M)+Ci(32,32,11,'#e9eaec'),
+ rodCoup:()=>R(22,4,20,56)+Ln('M28 4V60M36 4V60','#0003',1),
+ batwing:()=>Ln('M8 18L32 34L56 18','#43474e',4)+R(26,30,12,26,'#2a2c30',2)+Ci(32,46,4,'#e9eaec'),
+ caddyClip:()=>Ln('M10 14H54','#43474e',4)+Ln('M16 14V30A16 16 0 0 0 48 30V14','#43474e',3)+`<circle cx="32" cy="34" r="10" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="3 2"/>`,
+ toggle:()=>R(29,4,6,40,M,1)+Pa('M14 44H50L46 52H18Z','#8c9096')+R(26,2,12,5,M,1),
+ recept:o=>R(16,4,32,56,o.f||'#f4f1e8',5)+R(22,10,20,20,'#e2ddd0',9)+R(22,34,20,20,'#e2ddd0',9)+[17,41].map(y=>Ln(`M28 ${y}v5M36 ${y}v5`,'#333',2)+Ln(`M32 ${y+9}v2`,'#333',2.2)).join('')+(o.twenty?Ln('M36 17h-2M36 41h-2','#333',2):'')+Ci(32,32,1.4,'#888'),
+ gfci:o=>R(16,4,32,56,o.f||'#f4f1e8',5)+R(22,8,20,16,'#e2ddd0',7)+R(22,40,20,16,'#e2ddd0',7)+R(23,27,8,9,'#d42a1f',1)+R(33,27,8,9,'#1d1f22',1)+Ln('M28 13v5M36 13v5M28 45v5M36 45v5','#333',2),
+ single:()=>R(16,4,32,56,'#f4f1e8',5)+Ci(32,32,11,'#e2ddd0')+Ln('M27 28v6M37 28h-4v6','#333',2)+Ln('M32 38v3','#333',2.2),
+ twist:()=>R(16,4,32,56,'#f4f1e8',5)+Ci(32,32,13,'#e2ddd0')+`<path d="M24 28a9 9 0 0 1 6-5M40 36a9 9 0 0 1-6 5M33 23a9 9 0 0 1 7 6" fill="none" stroke="#333" stroke-width="2.4"/>`,
+ switch:o=>R(16,4,32,56,o.f||'#f4f1e8',5)+R(26,16,12,32,'#e2ddd0',2)+R(28,18,8,14,o.f||'#f4f1e8',2)+(o.t?T(32,58,8,o.t,'#666'):''),
+ dimmer:()=>R(16,4,32,56,'#f4f1e8',5)+R(22,10,20,44,'#e7e3d8',3)+R(38,16,2,32,'#c9c4b6',1)+R(35,24,8,6,'#f4f1e8',1)+R(24,16,10,32,'#efece4',2),
+ occ:()=>R(16,4,32,56,'#f4f1e8',5)+`<ellipse cx="32" cy="22" rx="10" ry="8" fill="#e9e6dc"${SK}/>`+R(24,36,16,14,'#e2ddd0',2)+Ci(32,22,3,'#d0cbbb'),
+ plate:o=>R(10,4,44,56,o.f||M,4)+(o.t==='dup'?R(22,14,20,12,'#3a3d42',6)+R(22,38,20,12,'#3a3d42',6):o.t==='dec'?R(22,12,20,40,'#3a3d42',2):o.t==='sw'?R(29,20,6,24,'#3a3d42',2):Ci(32,32,9,'#3a3d42'))+Ci(32,8,1.4,H)+Ci(32,56,1.4,H),
+ inUse:()=>R(12,8,40,48,'#d7d9dc',4)+Pa('M14 12H50V52H14Z','#ffffff40')+R(22,18,20,28,'#f4f1e8',4)+R(26,22,12,8,'#e2ddd0',4)+R(26,34,12,8,'#e2ddd0',4)+R(24,54,16,4,'#999',1),
+ breaker:o=>{const n=o.p||1,w=12*n+8,a=32-w/2;let s=R(a,6,w,52,'#232529',3)+R(a+2,20,w-4,24,'#3b3e44',2);for(let i=0;i<n;i++)s+=R(a+6+i*12,24,8,16,'#111',1)+R(a+7+i*12,25,6,7,'#fff',1);return s+(n>1?R(a+6,30,w-12,3,'#6b6f75',1):'')+T(32,54,8,(o.a||'')+'','#fff')},
+ panel:()=>R(10,2,44,60,'#b9bdc2',3)+R(14,6,36,52,'#e3e5e8',2)+Array.from({length:7},(_,i)=>R(18,10+i*6.6,12,5,'#232529',1)+R(34,10+i*6.6,12,5,'#232529',1)).join(''),
+ disc:o=>R(12,4,36,56,'#9aa0a7',3)+R(16,8,28,48,'#b9bdc2',2)+R(48,20,8,18,'#d42a1f',2)+(o.fuse?T(30,34,8,'FUSE','#333'):T(30,34,8,'OFF','#333')),
+ groundRod:()=>R(28,2,8,60,Cu,1)+Pa('M28 58L32 63L36 58Z',Cu),
+ acorn:()=>Ci(32,30,16,B)+Ci(32,30,7,Cu)+R(44,22,14,12,B,2)+Ln('M58 28h4','#43474e',2),
+ groundBar:()=>R(4,24,56,16,'#cfd2d6',2)+[10,18,26,34,42,50].map(x=>Ci(x+2,32,3,'#1f9d3a')).join(''),
+ pigtail:()=>Ln('M10 52C20 40 30 54 40 40S52 20 54 12','#1f9d3a',4)+Ci(54,12,5,'#1f9d3a')+R(4,48,10,8,Cu,1),
+ troffer:()=>R(4,4,56,56,'#f4f4f4',2)+R(10,10,44,44,'#ffffff',1)+[18,32,46].map(x=>R(x-3,10,6,44,'#e8eef5',1)).join('')+R(4,4,56,56,'none',2),
+ exit:()=>R(4,14,56,36,'#f4f4f4',3)+T(32,40,15,'EXIT','#d42a1f')+Ln('M48 22l6 4-6 4','#d42a1f',2),
+ emerg:()=>R(10,28,44,24,'#f4f4f4',3)+Ci(16,22,8,'#e9eaec')+Ci(48,22,8,'#e9eaec')+Ci(16,22,4,'#fff6c7')+Ci(48,22,4,'#fff6c7')+Ci(32,42,2.4,'#d42a1f'),
+ whip:()=>`<path d="M8 12C40 4 60 30 36 34S8 50 38 56" fill="none" stroke="#43474e" stroke-width="9"/><path d="M8 12C40 4 60 30 36 34S8 50 38 56" fill="none" stroke="#c9ccd1" stroke-width="7" stroke-dasharray="2 1.4"/>`+Ln('M38 56l12 2M38 56l10 6','#111',2)+Ln('M38 56l14-2','#fff',2.4),
+ tbarClip:()=>Pa('M8 40H56V46H8Z','#f4f4f4')+Pa('M28 46H36V54H28Z','#f4f4f4')+Ln('M14 40V20H50V40','#43474e',3)+Ci(32,24,6,'none'),
+ zip:o=>Ln('M14 52C6 30 30 8 50 14','#43474e',5)+Ln('M14 52C6 30 30 8 50 14',o.c||'#1d1f22',3.5)+R(42,8,14,12,o.c||'#1d1f22',2),
+ fishTape:()=>Ci(32,30,26,'#ffb000')+Ci(32,30,18,'#2a2c30')+Ci(32,30,7,'#ffb000')+Ln('M50 50L60 62','#43474e',3),
+ lube:()=>R(16,14,32,46,'#f2c200',6)+R(24,4,16,10,'#1d6fd6',2)+R(20,28,24,16,'#fff',2)+T(32,40,8,'LUBE','#333'),
+ pullString:()=>Ci(32,32,26,'#f4f1e8')+Ci(32,32,9,'#d9c8a8')+[14,18,22].map(r=>`<circle cx="32" cy="32" r="${r}" fill="none" stroke="#0002"/>`).join(''),
+ sticker:o=>R(8,14,48,36,'#fff',3)+T(32,37,11,o.t||'#','#111'),
+ bolt:()=>`<path d="M37 2 12 36h16l-4 26 26-36H34z" fill="#ff4f00"/>`
+};
+const pic=(k,o={})=>`<svg class="pic" viewBox="0 0 64 64" aria-hidden="true">${(D[k]||D.bolt)(o)}</svg>`;
+
+/* ---------- catalogue ---------- */
+const E=['1/2"','3/4"','1"','1-1/4"','1-1/2"','2"','2-1/2"','3"','3-1/2"','4"'];
+const E6=E.concat(['5"','6"']), F=['3/8"','1/2"','3/4"','1"','1-1/4"','1-1/2"','2"'], S2=E.slice(0,6);
+const AWG=['14','12','10','8','6','4','3','2','1','1/0','2/0','3/0','4/0','250 kcmil','350 kcmil','500 kcmil'].map(s=>/k/.test(s)?s:'#'+s);
+const ROD=['1/4"','3/8"','1/2"'];
+const p=(id,name,kind,sizes,desc,o={},grp)=>({id,name,kind,sizes,desc,o,grp});
+const CATS=[
+{id:'emt',name:'EMT',pic:['conduit'],tip:'<b>Code:</b> strap within 3 ft of every box/fitting and every 10 ft. Max 360° of bends between pull points. Use compression fittings in wet or damp locations.',parts:[
+ p('emt-pipe','EMT conduit (10 ft stick)','conduit',E,'Thin-wall steel tube',{},'Conduit'),
+ p('emt-90','EMT 90° elbow (factory)','elbow',E,'Pre-bent sweep, common on 1-1/4" and up',{},'Conduit'),
+ p('emt-ssc','Set-screw connector','ssConn',E,'Dry locations, indoor',{},'Connectors'),
+ p('emt-cc','Compression connector','compConn',E,'Raintight; wet or damp locations',{},'Connectors'),
+ p('emt-ssc-ins','Set-screw connector, insulated throat','insConn',E,'Protects wire on pulls; #4 and larger needs bushing',{},'Connectors'),
+ p('emt-cc-ins','Compression connector, insulated throat','insConn',E,'Raintight with plastic throat',{comp:1},'Connectors'),
+ p('emt-off','Offset connector','offset',['1/2"','3/4"','1"'],'Built-in box offset, no kick needed',{},'Connectors'),
+ p('emt-ssk','Set-screw coupling','ssCoup',E,'Join two sticks, dry locations',{},'Couplings'),
+ p('emt-ck','Compression coupling','compCoup',E,'Raintight coupling',{},'Couplings'),
+ p('emt-rig','EMT to rigid changeover','combo',E,'Set-screw EMT to threaded rigid/IMC',{k:'rigid'},'Changeovers'),
+ p('emt-flex','EMT to flex changeover','combo',['1/2"','3/4"','1"','1-1/4"','1-1/2"','2"'],'Combination coupling, EMT to FMC',{k:'flex'},'Changeovers'),
+ p('emt-mc','EMT to MC changeover','combo',['1/2"','3/4"'],'Transition to MC cable',{k:'mc'},'Changeovers'),
+ p('emt-s1','One-hole strap','strap1',E,'Steel, one screw',{},'Support'),
+ p('emt-s2','Two-hole strap','strap2',E,'Steel, two screws',{},'Support'),
+ p('emt-hng','Conduit hanger (Minerallac)','hanger',E,'Hangs from 1/4" or 3/8" rod',{},'Support'),
+ p('emt-sc','Strut clamp','strutClamp',E,'Two-piece clamp for 1-5/8" strut',{},'Support'),
+ p('emt-cad','Conduit clip to rod / wire (Caddy)','caddyClip',['1/2"','3/4"','1"'],'Snap-on clip for rod or ceiling wire',{},'Support'),
+ p('emt-bsh','Plastic bushing','bushing',E,'Snaps on connector threads',{},'Bushings & nuts'),
+ p('emt-ln','Locknut','locknut',E,'Steel locknut',{},'Bushings & nuts'),
+ p('emt-rw','Reducing washers (pair)','washer',['3/4"→1/2"','1"→1/2"','1"→3/4"','1-1/4"→1"','2"→1-1/2"'],'Fit a small fitting to a large knockout',{},'Bushings & nuts')]},
+{id:'rigid',name:'Rigid / IMC',pic:['rigidCoup'],tip:'<b>Tip:</b> threaded fittings are raintight. Use an Erickson to join two pipes when neither can turn.',parts:[
+ p('rmc-pipe','Rigid conduit (RMC, 10 ft)','conduit',E6,'Heavy wall, threaded both ends',{band:'#d42a1f'},'Conduit'),
+ p('imc-pipe','IMC conduit (10 ft)','conduit',E,'Intermediate wall, threaded',{band:'#f2c200'},'Conduit'),
+ p('rmc-90','Rigid 90° elbow','elbow',E6,'Factory threaded 90',{},'Conduit'),
+ p('rmc-k','Threaded coupling','rigidCoup',E6,'Standard rigid coupling',{},'Couplings'),
+ p('rmc-er','Erickson (3-piece) coupling','erickson',E,'Join pipes that cannot turn',{},'Couplings'),
+ p('rmc-un','Union','union',E,'Malleable iron union',{},'Couplings'),
+ p('rmc-nip','Nipple (close / 2" / 3")','nipple',E,'Short threaded piece',{},'Nipples'),
+ p('rmc-cn','Chase nipple','nipple',E,'Box-to-box with hex body',{chase:1},'Nipples'),
+ p('cb-lb','Conduit body LB','body',E,'Hub on back',{t:'LB'},'Conduit bodies'),
+ p('cb-ll','Conduit body LL','body',E,'Hub on left',{t:'LL'},'Conduit bodies'),
+ p('cb-lr','Conduit body LR','body',E,'Hub on right',{t:'LR'},'Conduit bodies'),
+ p('cb-t','Conduit body T','body',E,'Three hubs',{t:'T'},'Conduit bodies'),
+ p('cb-c','Conduit body C','body',E,'Straight through, pull point',{t:'C'},'Conduit bodies'),
+ p('rmc-ln','Locknut','locknut',E6,'Steel locknut',{},'Bushings & nuts'),
+ p('rmc-bsh','Plastic bushing','bushing',E6,'Threaded plastic bushing',{},'Bushings & nuts'),
+ p('rmc-gb','Grounding bushing','gBushing',E6,'Insulated, with lay-in lug',{},'Bushings & nuts'),
+ p('rmc-s1','One-hole strap','strap1',E6,'Rigid size strap',{},'Support'),
+ p('rmc-s2','Two-hole strap','strap2',E6,'Rigid size strap',{},'Support')]},
+{id:'pvc',name:'PVC',pic:['pvc'],tip:'<b>Tip:</b> allow expansion fittings on long outdoor runs. Glue with PVC cement; run a separate ground wire.',parts:[
+ p('pvc-40','PVC Schedule 40 (10 ft)','pvc',E6,'Belled end, standard wall',{t:'SCH40'},'Conduit'),
+ p('pvc-80','PVC Schedule 80 (10 ft)','pvc',E6,'Heavy wall, exposed to damage',{t:'SCH80'},'Conduit'),
+ p('pvc-90','PVC 90° elbow','elbow',E6,'Standard radius 90',{f:'#a8adb3'},'Conduit'),
+ p('pvc-k','PVC coupling','expCoup',E6,'Glue-on coupling',{},'Couplings & adapters'),
+ p('pvc-ma','Male adapter (TA)','maleAd',E6,'Threads into box or hub',{},'Couplings & adapters'),
+ p('pvc-fa','Female adapter','femAd',E6,'Accepts male threads',{},'Couplings & adapters'),
+ p('pvc-ex','Expansion coupling','expCoup',E6,'Allows for thermal movement',{},'Couplings & adapters'),
+ p('pvc-eb','End bell','endBell',E6,'Bell end for stub-ups and pull boxes',{},'Couplings & adapters'),
+ p('pvc-lb','PVC LB','body',E,'Glue-on LB',{t:'LB',f:'#a8adb3'},'Conduit bodies'),
+ p('pvc-ll','PVC LL','body',E,'Glue-on LL',{t:'LL',f:'#a8adb3'},'Conduit bodies'),
+ p('pvc-lr','PVC LR','body',E,'Glue-on LR',{t:'LR',f:'#a8adb3'},'Conduit bodies'),
+ p('pvc-t','PVC T','body',E,'Glue-on T',{t:'T',f:'#a8adb3'},'Conduit bodies'),
+ p('pvc-s2','PVC two-hole strap','strap2',E6,'Non-metallic strap',{},'Support')]},
+{id:'flex',name:'Flex & MC',pic:['mc'],tip:'<b>Code:</b> support MC within 12" of a box and every 6 ft. Use a red-head (anti-short) on every cut of AC cable.',parts:[
+ p('fmc','Flex (FMC / Greenfield)','flex',F,'Steel flex, dry locations',{},'Flex'),
+ p('fmc-rw','Reduced-wall flex','flex',F,'Lighter wall steel flex',{},'Flex'),
+ p('lfmc','Liquid-tight flex (Sealtite)','flex',F,'Jacketed, wet locations, motors',{f:'#3b3e44',s:'#0008'},'Flex'),
+ p('fmc-sq','Squeeze connector, straight','squeeze',F,'For FMC',{},'Flex connectors'),
+ p('fmc-sq90','Squeeze connector, 90°','lt90',F,'For FMC',{},'Flex connectors'),
+ p('fmc-ssc','Screw-in flex connector','snapIn',F.slice(0,4),'Twist-in, small flex',{},'Flex connectors'),
+ p('lt-s','Liquid-tight connector, straight','ltStraight',F,'With sealing ring',{},'Flex connectors'),
+ p('lt-90','Liquid-tight connector, 90°','lt90',F,'With sealing ring',{},'Flex connectors'),
+ p('mc-c','MC cable','mc',['14/2','12/2','12/3','12/4','10/2','10/3','12/2/2 (2 ckt)','8/3','6/3'],'Armored cable, 250 ft coil',{},'MC cable'),
+ p('mc-hcf','MC-HCF / healthcare','mc',['12/2','12/3','10/2'],'Hospital grade, ground armor',{},'MC cable'),
+ p('mc-snap','MC snap-in connector','snapIn',['3/8"','1/2"'],'Push-in, tool-less',{},'MC fittings'),
+ p('mc-ssc','MC screw connector, straight','squeeze',['3/8"','1/2"','3/4"','1"'],'Clamp style',{},'MC fittings'),
+ p('mc-as','Anti-short bushing (red head)','antiShort',['14 / 12 AWG','10 AWG','8 / 6 AWG'],'Protects wire at armor cut',{},'MC fittings'),
+ p('mc-st','MC strap / staple','strap1',['3/8"','1/2"','3/4"'],'One-hole for MC',{},'MC fittings'),
+ p('mc-cl','MC cable clip to stud/rod','caddyClip',['1 cable','2 cable','4 cable'],'Caddy style support',{},'MC fittings')]},
+{id:'boxes',name:'Boxes & Rings',pic:['box'],tip:'<b>Fill:</b> 4" sq x 2-1/8" holds 30.3 cu in (15 #12). 4-11/16" x 2-1/8" holds 42 cu in (21 #12).',parts:[
+ p('bx-4s','4" square box','box',['1-1/2" deep','2-1/8" deep','w/ bracket 1-1/2"','w/ bracket 2-1/8"'],'Most common device / junction box',{},'Boxes'),
+ p('bx-411','4-11/16" square box','box',['1-1/2" deep','2-1/8" deep','w/ bracket 2-1/8"'],'More room, bigger KO',{s:52},'Boxes'),
+ p('bx-oct','4" octagon box','box',['1-1/2" deep','2-1/8" deep','w/ bar hanger'],'Ceiling / fixture box',{oct:1,ko:[[32,16],[16,32],[48,32],[32,48]]},'Boxes'),
+ p('bx-hb','Handy box','handy',['1-1/2" deep','1-7/8" deep','2-1/8" deep'],'Surface utility box',{},'Boxes'),
+ p('bx-1g','Single-gang plastic box','plasticBox',['Nail-on','Old work'],'Plastic device box',{nails:1},'Boxes'),
+ p('bx-fs','FS / FD cast box','fsBox',['1-gang 1/2"','1-gang 3/4"','2-gang 3/4"'],'Weatherproof cast box with hubs',{d:1},'Boxes'),
+ p('bx-pb','Pull box (screw cover)','pullBox',['6x6x4','8x8x4','10x10x4','12x12x4','12x12x6','18x18x6','24x24x6'],'NEMA 1 screw-cover',{},'Boxes'),
+ p('mr-1','Mud ring, 1-gang','mudRing',['Flat','1/4"','1/2"','5/8"','3/4"','1"','1-1/4"'],'Plaster ring for 4" sq box',{g:1},'Rings'),
+ p('mr-2','Mud ring, 2-gang','mudRing',['Flat','1/4"','1/2"','5/8"','3/4"','1"','1-1/4"'],'Plaster ring for 4" sq box',{g:2},'Rings'),
+ p('ext-4','Extension ring, 4" sq','extRing',['1-1/2" deep','2-1/8" deep'],'Adds depth and fill',{},'Rings'),
+ p('cv-bl','Blank cover, 4" sq','cover',['Flat','Raised'],'Junction box blank',{t:'blank'},'Covers'),
+ p('cv-dup','Industrial cover, duplex','cover',['1/2" raised','Flat'],'Exposed work, surface',{t:'dup'},'Covers'),
+ p('cv-sw','Industrial cover, switch','cover',['1/2" raised','Flat'],'Toggle switch opening',{t:'sw'},'Covers'),
+ p('cv-gfi','Industrial cover, GFCI','cover',['1/2" raised','Flat'],'Decora/GFCI opening',{t:'gfi'},'Covers'),
+ p('bx-sup','Box support / stud bracket','support',['16" OC','24" OC','T-bar'],'Mount box between studs or grid',{},'Covers')]},
+{id:'wire',name:'Wire',pic:['spool',{c:'#1d1f22'}],tip:'<b>Ground</b> green. <b>Neutral</b> white (208V) or gray (480V).',ref:true,parts:[
+ ...[['Black','#1d1f22'],['Red','#d42a1f'],['Blue','#1d6fd6'],['White','#f4f4f4'],['Green','#1f9d3a'],['Brown','#7a4a24'],['Orange','#ff7a1a'],['Yellow','#f2c200'],['Gray','#9aa0a7']].map(([n,c])=>p('thhn-'+n.toLowerCase(),'THHN '+n,'spool',AWG,'Stranded copper, per foot or per spool',{c},'THHN building wire')),
+ p('thhn-wstr','THHN White w/ stripe','spool',['#12','#10'],'Extra neutrals: white/red, white/blue, white/black',{c:'#f4f4f4',stripe:'#d42a1f'},'THHN building wire'),
+ p('bare','Bare copper ground','spool',['#12','#10','#8','#6','#4','#2','1/0'],'Solid or stranded',{c:'#c26a3a'},'THHN building wire')]},
+{id:'term',name:'Connectors & Lugs',pic:['wireNut'],tip:'<b>Tip:</b> check the box for wire range on twist-ons. Torque lugs to the value printed on the lug.',parts:[
+ p('wn','Twist-on wire nut','wireNut',['Gray (22-14)','Blue (22-14)','Orange (22-12)','Yellow (18-10)','Red (18-8)','Tan (14-6)'],'Box of 100',{c:'#f2c200'},'Splices'),
+ p('wago','Lever nut (Wago 221)','wago',['2-port','3-port','5-port'],'Lever splice, #24-#10',{},'Splices'),
+ p('pushin','Push-in connector','pushIn',['2-port','3-port','4-port','8-port'],'Solid wire only',{},'Splices'),
+ p('sb','Split bolt','splitBolt',['#8','#6','#4','#2','1/0','2/0','4/0'],'Copper tap / ground splice',{},'Splices'),
+ p('pol','Insulated multi-tap (Polaris)','polaris',['#14-#2 2-port','#14-#2 3-port','#6-1/0 3-port','#4-4/0 3-port','#4-350 3-port'],'Insulated tap block',{},'Splices'),
+ p('lug-m','Mechanical lug','lug',['#14-#2','#6-1/0','#4-2/0','#2-4/0','250 kcmil','350 kcmil'],'Set-screw lug, one hole',{mech:1,f:'url(#gM)'},'Lugs'),
+ p('lug-c','Compression lug (one hole)','lug',AWG.slice(3),'Crimp lug',{},'Lugs'),
+ p('tp-blk','Electrical tape, black','tape',['3/4" roll'],'Vinyl tape',{c:'#1d1f22'},'Tape'),
+ p('tp-ph','Phase tape','tape',['Red','Blue','Brown','Orange','Yellow','Gray','White','Green'],'Color code large wire',{c:'#d42a1f'},'Tape'),
+ p('tp-rub','Rubber splicing tape','tape',['3/4"'],'Self-fusing',{c:'#2a2c30'},'Tape')]},
+{id:'strut',name:'Strut & Hangers',pic:['strut'],tip:'<b>Tip:</b> 1-5/8" strut takes 1/2" spring nuts. Trapeze = 2 rods + strut + spring nuts + washers.',parts:[
+ p('st-full','Strut channel 1-5/8" (10 ft)','strut',['Full (1-5/8" deep)','Half (13/16" deep)','Slotted full','Slotted half'],'Pre-galvanized',{},'Strut'),
+ p('st-sn','Spring nut','springNut',ROD,'Long or short spring',{},'Strut'),
+ p('st-cl','Strut pipe clamp','strutClamp',E6,'Two-piece clamp',{},'Strut'),
+ p('st-90','90° angle / corner fitting','strap2',['2-hole','3-hole','4-hole'],'Joins strut',{},'Strut'),
+ p('st-ec','Strut end cap','box',['1-5/8"'],'Plastic safety cap',{s:40,f:'#ffcf3a',ko:[]},'Strut'),
+ p('rod','All-thread rod (10 ft)','rod',ROD,'Zinc threaded rod',{},'Rod & hardware'),
+ p('rodc','Rod coupling','rodCoup',ROD,'Joins two rods',{},'Rod & hardware'),
+ p('nut','Hex nut','hexNut',ROD,'Zinc hex nut',{},'Rod & hardware'),
+ p('fw','Flat washer','washer',ROD,'Fender or flat',{},'Rod & hardware'),
+ p('sqw','Square strut washer','hexNut',ROD,'1-5/8" square washer',{f:'url(#gM)'},'Rod & hardware'),
+ p('bc','Beam clamp','beamClamp',ROD,'Hangs rod from steel',{},'Rod & hardware'),
+ p('di','Drop-in anchor','anchor',ROD,'Concrete ceiling insert',{},'Anchors'),
+ p('wedge','Wedge anchor','anchor',['1/4"','3/8"','1/2"'],'Concrete',{wedge:1},'Anchors'),
+ p('tapcon','Tapcon screw','tapcon',['3/16" x 1-1/4"','3/16" x 1-3/4"','1/4" x 1-3/4"','1/4" x 2-1/4"'],'Concrete / block screw',{},'Anchors'),
+ p('tog','Toggle bolt','toggle',['1/8"','3/16"','1/4"'],'Drywall / hollow wall',{},'Anchors'),
+ p('bw','Batwing / ceiling wire clip','batwing',['Rod to T-bar','Wire to T-bar'],'Hangs from grid',{},'Anchors')]},
+{id:'dev',name:'Devices & Plates',pic:['recept'],tip:'<b>Tip:</b> commercial spec grade = 20A. Check colour on the plans (white, gray, ivory, red for emergency).',parts:[
+ p('r-dup15','Duplex receptacle 15A','recept',['White','Gray','Ivory','Black'],'Spec grade 125V',{},'Receptacles'),
+ p('r-dup20','Duplex receptacle 20A','recept',['White','Gray','Ivory','Black','Red (emergency)','Orange (isolated gnd)'],'Spec grade 125V, T-slot',{twenty:1},'Receptacles'),
+ p('r-gfi','GFCI receptacle 20A','gfci',['White','Gray','Ivory','Weather-resistant'],'Self-test',{},'Receptacles'),
+ p('r-s','Single receptacle 20A / 30A','single',['20A 125V','20A 250V','30A 250V'],'Dedicated equipment',{},'Receptacles'),
+ p('r-tl','Twist-lock receptacle','twist',['L5-20R','L5-30R','L6-20R','L6-30R','L14-30R','L21-30R'],'Locking, equipment',{},'Receptacles'),
+ p('s-1p','Switch, single pole 20A','switch',['White','Gray','Ivory','Black'],'Spec grade toggle',{},'Switches'),
+ p('s-3w','Switch, 3-way 20A','switch',['White','Gray','Ivory','Black'],'Two locations',{t:'3-WAY'},'Switches'),
+ p('s-4w','Switch, 4-way 20A','switch',['White','Gray','Ivory'],'Three+ locations',{t:'4-WAY'},'Switches'),
+ p('s-dim','0-10V dimmer','dimmer',['White','Gray','Ivory'],'LED drivers, low-voltage dimming',{},'Switches'),
+ p('s-occ','Occupancy sensor switch','occ',['White','Gray','Ivory'],'PIR wall switch',{},'Switches'),
+ p('pl-dup','Wall plate, duplex','plate',['Stainless 1-gang','Stainless 2-gang','Nylon white','Nylon gray'],'Standard size',{t:'dup'},'Plates & covers'),
+ p('pl-dec','Wall plate, Decora / GFCI','plate',['Stainless 1-gang','Stainless 2-gang','Nylon white','Nylon gray'],'Rectangular opening',{t:'dec'},'Plates & covers'),
+ p('pl-sw','Wall plate, toggle','plate',['Stainless 1-gang','Stainless 2-gang','Stainless 3-gang','Nylon white'],'Switch opening',{t:'sw'},'Plates & covers'),
+ p('pl-bl','Wall plate, blank / single','plate',['Blank 1-gang','Single receptacle','Phone/data'],'Stainless',{t:'single'},'Plates & covers'),
+ p('pl-iu','Weatherproof in-use cover','inUse',['1-gang','2-gang'],'Extra-duty, wet locations',{},'Plates & covers')]},
+{id:'dist',name:'Panels & Breakers',pic:['breaker',{p:2}],tip:'<b>Tip:</b> always match breaker brand to the panel (Square D QO/HOM, Eaton BR/CH, Siemens). Write the panel name on the list.',parts:[
+ p('b1','Breaker, 1-pole','breaker',['15A','20A','30A'],'120V / 277V',{p:1},'Breakers'),
+ p('b2','Breaker, 2-pole','breaker',['15A','20A','30A','40A','50A','60A','70A','100A'],'208V / 240V',{p:2},'Breakers'),
+ p('b3','Breaker, 3-pole','breaker',['15A','20A','30A','40A','50A','60A','100A','125A','150A','225A'],'3-phase',{p:3},'Breakers'),
+ p('bgf','GFCI breaker','breaker',['1P 20A','2P 20A','2P 30A','2P 50A'],'Ground-fault protection',{p:1,a:'GF'},'Breakers'),
+ p('bfil','Filler plate / blank','breaker',['1-space'],'Closes open spaces',{p:1},'Breakers'),
+ p('pnl','Panelboard','panel',['100A 120/208V','225A 120/208V','225A 277/480V','400A 277/480V'],'Lighting / power panel',{},'Equipment'),
+ p('disc','Safety switch, non-fused','disc',['30A 3P','60A 3P','100A 3P','200A 3P'],'Disconnect, NEMA 1 or 3R',{},'Equipment'),
+ p('discf','Safety switch, fused','disc',['30A 3P','60A 3P','100A 3P','200A 3P'],'Fusible disconnect',{fuse:1},'Equipment'),
+ p('ckt','Circuit labels / panel stickers','sticker',['Numbers 1-42','Arc flash label','Panel directory'],'Labels for panels and boxes',{t:'1 2 3'},'Equipment')]},
+{id:'gnd',name:'Grounding',pic:['groundRod'],tip:'<b>Code:</b> rod must be 8 ft in contact with earth; a second rod 6 ft away unless 25 ohms or less.',parts:[
+ p('gr','Ground rod (copper-clad)','groundRod',['5/8" x 8 ft','5/8" x 10 ft','3/4" x 10 ft'],'Driven electrode',{},'Grounding'),
+ p('ac','Acorn clamp','acorn',['1/2" rod','5/8" rod','3/4" rod'],'Rod to wire clamp',{},'Grounding'),
+ p('gb','Ground bar kit','groundBar',['6 terminal','12 terminal','21 terminal'],'Panel ground bar',{},'Grounding'),
+ p('gp','Green ground pigtail with screw','pigtail',['#12 x 6"','#12 x 8"','#10 x 8"'],'Pre-made box ground',{},'Grounding'),
+ p('gsc','Green ground screw','sticker',['10-32 (box of 100)'],'Box ground screw',{t:'10-32'},'Grounding'),
+ p('gbsh','Grounding bushing','gBushing',E6,'Bond conduit at service / panels',{},'Grounding')]},
+{id:'light',name:'Lighting',pic:['troffer'],tip:'<b>Tip:</b> fixture whips max 6 ft. Support grid fixtures with two corner wires (seismic) where required.',parts:[
+ p('trof','LED troffer','troffer',['2x2','2x4','1x4'],'Lay-in grid fixture',{},'Fixtures'),
+ p('exit','Exit sign','exit',['Red letters','Green letters','w/ battery','Combo exit/emergency'],'Single or double face',{},'Fixtures'),
+ p('em','Emergency light (bug eye)','emerg',['Standard','Remote capable','Outdoor'],'Battery backup',{},'Fixtures'),
+ p('whip','Fixture whip (pre-made)','whip',['3/8" x 6 ft, #12','3/8" x 6 ft, #12 + 0-10V'],'Flex with wire, connectors on',{},'Fixture install'),
+ p('tbc','T-bar fixture clip','tbarClip',['Each'],'Secures fixture to grid',{},'Fixture install'),
+ p('wr','Ceiling support wire (12 ga)','pullString',['100 ft coil','Precut 6 ft'],'Hanger wire',{},'Fixture install')]},
+{id:'misc',name:'Consumables',pic:['zip'],tip:'<b>Tip:</b> keep a pull string in every empty conduit and label both ends.',parts:[
+ p('zt','Cable ties','zip',['4"','8"','11"','14"'],'Bag of 100',{},'Consumables'),
+ p('zt-uv','Cable ties, UV black','zip',['8"','11"','14"'],'Outdoor rated',{},'Consumables'),
+ p('lube','Wire pulling lube','lube',['1 qt','1 gal','5 gal'],'Gel or wax',{},'Pulling'),
+ p('ps','Pull string / mule tape','pullString',['Poly string 200 lb','Mule tape 1250 lb','Mule tape 2500 lb'],'Per roll',{},'Pulling'),
+ p('ft','Fish tape','fishTape',['50 ft steel','100 ft steel','100 ft fiberglass'],'Fishing conduit',{},'Pulling'),
+ p('scr','Self-tapping screws #10','tapcon',['1/2" hex head','3/4" hex head','1" hex head'],'Box of 100',{},'Fasteners'),
+ p('fs','Fire caulk','lube',['10 oz tube','Putty pad'],'Firestop penetrations',{},'Fasteners')]}
+];
+/* trade nicknames: what people on the job actually call it */
+const STRAP1='one hole strap, 1 hole strap, single hole strap, strap, pipe strap, clip',STRAP2='two hole strap, 2 hole strap, u strap, saddle strap, strap, pipe strap';
+const BUSH='plastic bushing, insulating bushing, insulated bushing, bushing, bush, snap bushing, thermoplastic bushing, throat bushing, end bushing';
+const LOCK='locknut, lock nut, lock ring, ko nut, knockout nut';
+const AKA={
+'emt-pipe':'thin wall, thinwall, emt pipe, pipe, tube, steel tube, conduit, stick','emt-90':'ninety, 90, sweep, elbow, ell, factory 90, factory elbow',
+'emt-ssc':'set screw connector, ss connector, connector, box connector, screw connector, emt connector','emt-cc':'compression connector, comp connector, raintight connector, rain tight connector, wet connector, gland connector',
+'emt-ssc-ins':'insulated connector, insulated throat connector, plastic throat connector, red throat connector','emt-cc-ins':'insulated compression connector, insulated raintight connector',
+'emt-off':'offset, box offset, kick connector, offset fitting','emt-ssk':'coupling, coupler, set screw coupling, ss coupling, emt coupling','emt-ck':'compression coupling, comp coupling, raintight coupling, rain tight coupling',
+'emt-rig':'changeover, change over, emt to rigid, transition coupling, emt to imc, rigid adapter, emt adapter','emt-flex':'combo coupling, combination coupling, emt to greenfield, flex adapter, transition coupling, changeover, change over',
+'emt-mc':'emt to mc, mc transition, mc to emt, changeover, change over','emt-s1':STRAP1,'emt-s2':STRAP2,
+'emt-hng':'minerallac, mineralac, minerallac hanger, conduit hanger, pipe hanger, hanger, rod hanger, bell hanger','emt-sc':'unistrut clamp, uni clamp, strut strap, unistrut strap, pipe clamp, two piece clamp, p clamp',
+'emt-cad':'caddy clip, caddy, conduit clip, rod clip, snap clip, spring clip','emt-bsh':BUSH,'emt-ln':LOCK,'emt-rw':'reducing washers, reducers, ko reducers, knockout reducers, washers, reducing washer',
+'rmc-pipe':'rigid, grc, galvanized rigid, heavy wall, threaded pipe, rmc, rigid pipe','imc-pipe':'imc, intermediate, intermediate metal conduit, threaded pipe','rmc-90':'rigid ninety, rigid 90, ell, elbow, sweep',
+'rmc-k':'rigid coupling, threaded coupling, coupler, coupling','rmc-er':'erickson, ericson, erikson, 3 piece coupling, three piece coupling, split coupling','rmc-un':'union, unf, uny, threaded union',
+'rmc-nip':'nipple, close nipple, threaded nipple, short nipple','rmc-cn':'chase nipple, chase, box nipple, hex nipple',
+'cb-lb':'lb, condulet, conduit body, back pull, ell back, l body','cb-ll':'ll, condulet, conduit body, l body left','cb-lr':'lr, condulet, conduit body, l body right','cb-t':'t body, tee, tee body, condulet, conduit body','cb-c':'c body, condulet, conduit body, pull fitting, straight body',
+'rmc-ln':LOCK,'rmc-bsh':BUSH+', rigid bushing','rmc-gb':'ground bushing, grounding bushing, bonding bushing, lay in lug bushing, lug bushing','rmc-s1':STRAP1,'rmc-s2':STRAP2,
+'pvc-40':'pvc, plastic pipe, sch 40, schedule 40, gray pipe, carlon, plastic conduit','pvc-80':'sch 80, schedule 80, heavy wall pvc, pvc 80','pvc-90':'pvc ell, pvc elbow, pvc ninety, pvc 90, sweep',
+'pvc-k':'pvc coupling, glue coupling, slip coupling, coupling','pvc-ma':'ta, terminal adapter, male adapter, ma, pvc adapter','pvc-fa':'fa, female adapter, pvc female','pvc-ex':'expansion joint, slip joint, exp coupling, expansion fitting',
+'pvc-eb':'bell end, end bell, trumpet, bell','pvc-lb':'pvc lb, plastic lb, lb','pvc-ll':'pvc ll, plastic ll, ll','pvc-lr':'pvc lr, plastic lr, lr','pvc-t':'pvc tee, plastic t, t body','pvc-s2':'pvc strap, plastic strap, two hole strap',
+'fmc':'greenfield, flex, steel flex, fmc, flexible metal conduit, flex pipe','fmc-rw':'reduced wall flex, rw flex, light wall flex, greenfield','lfmc':'sealtite, sealtight, sealtite flex, liquidtight, liquid tight, lfmc, lt, plastic flex',
+'fmc-sq':'squeeze connector, flex connector, greenfield connector, clamp connector, saddle connector','fmc-sq90':'90 flex connector, squeeze 90, flex 90, greenfield 90','fmc-ssc':'screw in connector, twist in connector, tite bite, flex connector',
+'lt-s':'sealtite connector, sealtight connector, lt connector, liquidtight connector, liquid tight connector','lt-90':'90 sealtite connector, sealtite 90, lt 90, liquidtight 90',
+'mc-c':'mc, armored cable, metal clad, bx, armor cable, mc cable, romex in armor','mc-hcf':'hcf, hospital mc, healthcare mc, hospital grade','mc-snap':'snap in, snap-in connector, snap tite, push in mc connector, quick connector, mc connector',
+'mc-ssc':'mc connector, screw connector, clamp connector, mc clamp','mc-as':'red head, redhead, red heads, anti short, antishort, anti-short, mc bushing, red bushing','mc-st':'mc strap, staple, one hole strap, mc staple','mc-cl':'mc clip, caddy clip, cable clip, bundle clip, cable hanger',
+'bx-4s':'4 square, four square, 4x4 box, 4 sq, 1900 box, square box, deep box, j box','bx-411':'4 11/16, four eleven, 4-11 box, 2400 box, big box, 411','bx-oct':'octagon, oct box, ceiling box, fixture box, round box',
+'bx-hb':'handy box, utility box, surface box','bx-1g':'plastic box, nail on box, carlon box, old work box, single gang box, blue box, remodel box','bx-fs':'fs box, fd box, bell box, weatherproof box, wp box, cast box',
+'bx-pb':'pull box, junction box, jbox, j-box, screw cover box, splice box, hoffman','mr-1':'mud ring, plaster ring, device ring, single gang ring, 1 gang ring, raised ring, gang ring','mr-2':'2 gang mud ring, two gang ring, double ring, plaster ring, device ring',
+'ext-4':'extension ring, ext ring, box extension, box extender, extender','cv-bl':'blank, blank cover, blank off, 4 square cover, flat cover, blank plate, j box cover',
+'cv-dup':'industrial cover, raised cover, surface cover, exposed work cover, duplex cover, receptacle cover','cv-sw':'switch cover, industrial switch cover, raised switch cover','cv-gfi':'decora cover, gfci cover, gfi cover, rectangular cover',
+'bx-sup':'box bracket, stud bracket, caddy bracket, box support, box hanger, between stud bracket, t bar bracket',
+'thhn-wstr':'striped wire, tracer, white with stripe','bare':'bare ground, ground wire, bare copper, bare',
+'wn':'wire nut, wirenut, marrette, twister, scotchlok, ideal, wire connector, nut','wago':'wago, lever nut, lever connector, wago 221','pushin':'push in, wago 773, push connector, stab connector, push in wire connector',
+'sb':'split bolt, bug nut, split bolt connector, kearney','pol':'polaris, multi tap, insulated tap, tap connector, splice block, tap block','lug-m':'mechanical lug, set screw lug, lug, terminal lug',
+'lug-c':'compression lug, crimp lug, ring lug, terminal','tp-blk':'tape, electrical tape, 33, super 33, black tape','tp-ph':'phase tape, colored tape, color tape, 35 tape','tp-rub':'rubber tape, splicing tape, 130c, 23 tape, self fusing',
+'st-full':'unistrut, strut, channel, kindorf, b-line, superstrut, p1000, uni, unistrut channel','st-sn':'spring nut, strut nut, channel nut, uni nut, unistrut nut, spring','st-cl':'unistrut clamp, strut clamp, pipe clamp, uni clamp',
+'st-90':'angle, unistrut angle, 90 fitting, corner bracket, l bracket','st-ec':'end cap, strut cap, unistrut cap','rod':'all thread, allthread, threaded rod, ready rod, redi rod, rod',
+'rodc':'rod coupling, coupling nut, all thread coupler, extension nut','nut':'nut, hex nut','fw':'washer, flat washer, fender washer','sqw':'square washer, strut washer, unistrut washer',
+'bc':'beam clamp, c clamp, top beam clamp, caddy beam clamp, flange clamp','di':'drop in, dropin, drop-in anchor, shell anchor, concrete insert, ceiling anchor','wedge':'wedge anchor, stud anchor, kwik bolt, red head anchor',
+'tapcon':'tapcon, blue screw, concrete screw, masonry screw','tog':'toggle, toggle bolt, butterfly anchor, butterfly','bw':'batwing, bat wing, t bar clip, grid clip, ceiling clip',
+'r-dup15':'plug, outlet, receptacle, duplex, recep, plug in','r-dup20':'plug, outlet, receptacle, duplex, recep, 20 amp plug, t slot','r-gfi':'gfci, gfi, ground fault, gf plug, gfci outlet','r-s':'single receptacle, single plug, dedicated outlet, simplex',
+'r-tl':'twist lock, twistlock, locking plug, locking receptacle','s-1p':'switch, single pole, toggle, light switch, sp switch','s-3w':'three way, 3 way, 3way switch','s-4w':'four way, 4 way, 4way switch',
+'s-dim':'dimmer, 0-10, 0-10v dimmer, low voltage dimmer','s-occ':'occ sensor, motion sensor, vacancy sensor, occupancy sensor, pir',
+'pl-dup':'cover plate, trim plate, wall plate, device plate, duplex plate, face plate, ss plate','pl-dec':'decora plate, gfi plate, gfci plate, rocker plate','pl-sw':'switch plate, toggle plate','pl-bl':'blank plate, single plate',
+'pl-iu':'in use cover, bubble cover, while in use, weatherproof cover, wp cover, bubble','b1':'breaker, single pole breaker, one pole, circuit breaker','b2':'double pole, two pole, 2 pole breaker, breaker','b3':'three pole, 3 pole breaker, breaker',
+'bgf':'gfci breaker, ground fault breaker, gfi breaker','bfil':'filler plate, blank, knockout blank, panel blank, breaker blank, filler','pnl':'panel, panelboard, load center, lp, pp, lighting panel, power panel',
+'disc':'disconnect, disco, safety switch, non fused disconnect, knife switch','discf':'fused disconnect, fused disco, fused safety switch','ckt':'labels, stickers, panel labels',
+'gr':'ground rod, rod, driven rod, electrode, earth rod','ac':'acorn, acorn clamp, ground rod clamp, clamp','gb':'ground bar, bonding bar, ground bus','gp':'ground pigtail, pigtail, green pigtail, grounding tail, bonding jumper',
+'gsc':'green screw, ground screw, 10-32','gbsh':'ground bushing, bonding bushing, lug bushing','trof':'troffer, 2x4, 2x2, lay in, lay-in, panel light, flat panel, light','exit':'exit sign, exit light, exit',
+'em':'emergency light, bug eye, frog eye, em light, emergency','whip':'whip, fixture whip, pre-made whip, light whip, flex whip','tbc':'t-bar clip, t bar clip, grid clip, fixture clip, earthquake clip, seismic clip',
+'wr':'ceiling wire, hanger wire, tie wire, splay wire','zt':'zip tie, ty-rap, tyrap, cable tie, tie wrap','zt-uv':'zip tie, uv zip tie, black zip tie, outdoor zip tie',
+'lube':'lube, pulling lube, yellow 77, 77, soap, pulling soap, goop','ps':'pull string, mule tape, jet line, jetline, string, pull rope','ft':'fish tape, snake, fish',
+'scr':'tek screw, tech screw, teks, self tapper, self drilling screw, sheet metal screw','fs':'fire caulk, firestop, fire putty, red caulk'};
+const PART={};CATS.forEach(c=>c.parts.forEach(pt=>{pt.cat=c;PART[pt.id]=pt;pt.aka=(AKA[pt.id]||(pt.id.startsWith('thhn')?'wire, thhn, thwn, building wire, copper, conductor':'')).split(',').map(s=>s.trim()).filter(Boolean)}));
+
+/* ---------- state ---------- */
+const KEY='jobwire-v1';
+/* Accounts live on JobWire's own Supabase project (anon key: public by design; the database rules protect the data). */
+const SB_URL='__SB_URL__',SB_KEY='__SB_KEY__';
+const cloud=(window.supabase&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SB_URL))?window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'jobwire-auth',persistSession:true,autoRefreshToken:true}}):null;
+if(cloud)document.getElementById('tabCrew').hidden=false;
+const blank=()=>({job:'',items:{},custom:[],names:{},aka:{},photos:{},todo:[]});
+let st=blank();
+const norm=s=>{s.todo=s.todo||[];s.names=s.names||{};s.aka=s.aka||{};s.photos=s.photos||{};s.custom=s.custom||[];s.items=s.items||{};return s};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.items)st=norm(Object.assign(st,s))}catch(e){}
+let me=null,myProfile=null,authReady=!cloud,invites=[],companies=[],photoUrls={};
+const nm=pt=>st.names[pt.id]||pt.name;
+const allAka=pt=>(st.aka[pt.id]||[]).concat(pt.aka);
+const picFor=pt=>{const p=st.photos[pt.id];return p&&photoUrls[p]?`<img class="pic" src="${esc(photoUrls[p])}" alt="">`:pic(pt.kind,pt.o)};
+let openSet=new Set(),editing=null;
+const LOCAL_MSG='Saved on this phone. Sign in to keep it on any phone.',CLOUD_MSG='Saved to your account, opens on any phone';
+let syncMsg=LOCAL_MSG;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tmr=null,writing=false,again=false;
+const pack=()=>({job:st.job,items:st.items,custom:st.custom,names:st.names,aka:st.aka,photos:st.photos,todo:st.todo,at:Date.now()});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}badge();clearTimeout(tmr);tmr=setTimeout(push,700)}
+async function push(){if(!cloud||!me)return;if(writing){again=true;return}writing=true;
+ try{const {error}=await cloud.from('user_data').upsert({user_id:me.id,data:pack(),updated_at:new Date().toISOString()});syncMsg=error?'Not saved to your account yet. It tries again on your next change.':CLOUD_MSG}
+ catch(e){syncMsg='Offline: saved on this phone for now'}
+ writing=false;if(again){again=false;push()}}
+/* After sign-in: the account's copy wins; a brand-new account takes what's on this phone. */
+async function pull(){const {data,error}=await cloud.from('user_data').select('data').eq('user_id',me.id).maybeSingle();if(error)return;
+ const d=data&&data.data,local=Object.keys(st.items).length+st.custom.length+st.todo.length;
+ if(d&&d.at){st=norm(Object.assign(blank(),d));try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+ else if(local)push();
+ await loadPhotoUrls()}
+async function loadPhotoUrls(){if(!cloud||!me)return;const paths=[...new Set(Object.values(st.photos))].filter(p=>typeof p==='string'&&p.startsWith(me.id+'/')&&!photoUrls[p]);if(!paths.length)return;
+ const {data}=await cloud.storage.from('photos').createSignedUrls(paths,604800);(data||[]).forEach(x=>{if(x.signedUrl&&x.path)photoUrls[x.path]=x.signedUrl})}
+
+/* ---------- helpers ---------- */
+const keyOf=(id,sz)=>id+'|'+sz;
+const total=()=>Object.values(st.items).reduce((a,b)=>a+(b>0?1:0),0)+st.custom.length;
+function badge(){const n=total(),b=document.getElementById('badge');b.hidden=!n;b.textContent=n;const o=st.todo.filter(t=>!t.done).length,bt=document.getElementById('badgeTodo');bt.hidden=!o;bt.textContent=o;const bc=document.getElementById('badgeCrew');bc.hidden=!invites.length;bc.textContent=invites.length}
+function setQty(k,v){v=Math.max(0,Math.min(99999,Math.floor(+v||0)));if(v)st.items[k]=v;else delete st.items[k];save()}
+let toastT;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),1400)}
+const qtyCtl=(k,v)=>`<div class="qty"><button class="minus" data-k="${esc(k)}" aria-label="Less">−</button><input inputmode="numeric" pattern="[0-9]*" data-k="${esc(k)}" value="${v||''}" placeholder="0" class="${v?'has':''}" aria-label="Quantity"><button class="plus" data-k="${esc(k)}" aria-label="More">+</button></div>`;
+const chev='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>';
+const WQ={emt:'EMT',rigid:'rigid conduit',pvc:'PVC conduit',flex:'',boxes:'electrical',wire:'wire',term:'electrical',strut:'',dev:'',dist:'electrical',gnd:'electrical',light:'',misc:'electrical'};
+const webQ=pt=>{const pre=WQ[pt.cat.id]||'';return (pt.name.toLowerCase().includes(pre.toLowerCase().split(' ')[0])?'':pre+' ')+pt.name.replace(/\(.*?\)/g,'').trim()};
+function editor(pt){const ph=st.photos[pt.id];
+ return `<div class="editor"><label>Name in the app<input id="edName" value="${esc(nm(pt))}"></label>
+ <label>Other names, comma separated (search finds these)<textarea id="edAka">${esc((st.aka[pt.id]||[]).join(', '))}</textarea></label>
+ ${cloud?`<div class="photoRow">${picFor(pt)}<span class="filebtn btn">${ph?'Change photo':'Add photo'}<input type="file" accept="image/*" id="edPhoto"></span>${ph?'<button class="btn warn" data-act="rmphoto">Remove photo</button>':''}</div>`:''}
+ <small style="color:var(--mute)">Original name: ${esc(pt.name)}</small>
+ <div class="btns"><button class="btn pri" data-act="save">Save</button><button class="btn" data-act="cancel">Cancel</button><button class="btn" data-act="reset">Reset to original</button></div></div>`}
+function partCard(pt,open,hit){const n=pt.sizes.reduce((a,s)=>a+(st.items[keyOf(pt.id,s)]?1:0),0);open=open||openSet.has(pt.id);
+ return `<div class="part${open?' open':''}" data-p="${pt.id}"><button class="phead">${picFor(pt)}<span class="nm"><b>${esc(nm(pt))}</b><small>${esc(pt.desc)} · ${pt.sizes.length} size${pt.sizes.length>1?'s':''}</small>${hit?`<span class="hit">Also called “${esc(hit)}”</span>`:''}</span>${n?`<span class="cnt">${n} on list</span>`:''}${chev}</button>
+ ${editing===pt.id?editor(pt):''}
+ <div class="sizes">${allAka(pt).length?`<div class="aka"><b>Also called:</b> ${esc(allAka(pt).slice(0,10).join(', '))}</div>`:''}<div class="links"><a class="weblink" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(webQ(pt))}" target="_blank" rel="noopener">See real photos online ↗</a><button class="editbtn" data-act="edit">Edit name, other names or photo</button></div>${pt.sizes.map(s=>{const k=keyOf(pt.id,s);return `<div class="row"><span class="sz">${esc(s)}</span>${qtyCtl(k,st.items[k])}</div>`}).join('')}</div></div>`}
+const groups=parts=>{let out='',g=null;parts.forEach(pt=>{if(pt.grp!==g){g=pt.grp;out+=`<div class="grp">${esc(g)}</div>`}out+=partCard(pt,false)});return out};
+const wireRef=`<div class="ref"><h3>Color code</h3><div class="scroll"><table><tr><th></th><th>120/208V</th><th>277/480V</th></tr>
+<tr><td>Phase A</td><td><span class="dot" style="background:#1d1f22"></span>Black</td><td><span class="dot" style="background:#7a4a24"></span>Brown</td></tr>
+<tr><td>Phase B</td><td><span class="dot" style="background:#d42a1f"></span>Red</td><td><span class="dot" style="background:#ff7a1a"></span>Orange</td></tr>
+<tr><td>Phase C</td><td><span class="dot" style="background:#1d6fd6"></span>Blue</td><td><span class="dot" style="background:#f2c200"></span>Yellow</td></tr>
+<tr><td>Neutral</td><td><span class="dot" style="background:#f4f4f4"></span>White</td><td><span class="dot" style="background:#9aa0a7"></span>Gray</td></tr>
+<tr><td>Ground</td><td colspan="2"><span class="dot" style="background:#1f9d3a"></span>Green or bare</td></tr></table></div>
+<h3 style="margin-top:12px">Ampacity, THHN copper 75°C</h3><div class="scroll"><table><tr><th>#14</th><th>#12</th><th>#10</th><th>#8</th><th>#6</th><th>#4</th><th>#2</th><th>1/0</th></tr><tr><td>15*</td><td>20*</td><td>30*</td><td>50</td><td>65</td><td>85</td><td>115</td><td>150</td></tr></table></div><small style="color:var(--mute)">* breaker limits per NEC 240.4(D). Always check derating and the plans.</small></div>`;
+
+/* ---------- views ---------- */
+const view=document.getElementById('view'),top=document.getElementById('top'),qIn=document.getElementById('q'),sb=document.getElementById('searchBox');
+const boltSvg='<svg class="bolt" viewBox="0 0 64 64">'+D.bolt()+'</svg>';
+function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase();
+ const crewish=h==='crew'||h.startsWith('co-');
+ document.getElementById('tabList').classList.toggle('on',h==='list');document.getElementById('tabTodo').classList.toggle('on',h==='todo');document.getElementById('tabCrew').classList.toggle('on',crewish);document.getElementById('tabCat').classList.toggle('on',h!=='list'&&h!=='todo'&&!crewish&&h!=='account');
+ sb.hidden=h==='list'||h==='todo'||crewish||h==='account';
+ if(!cloud&&(h==='account'||h==='crew'||h.startsWith('co-'))){location.replace('#');return}
+ if(h==='account')return renderAccount();
+ if(h==='crew')return renderCrew();
+ if(h.startsWith('co-'))return renderCompany(h.slice(3));
+ if(h==='list')return renderList();
+ if(h==='todo')return renderTodo();
+ if(q)return renderSearch(q);
+ const c=CATS.find(c=>'c-'+c.id===h);
+ if(c){top.innerHTML=`<button class="back" id="backBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 5-7 7 7 7"/></svg>All</button><h1>${esc(c.name)}</h1>`;
+  view.innerHTML=`<p class="sub">${c.parts.length} parts. Tap a part to see sizes and add to your list.</p>${c.tip?`<div class="tip">${c.tip}</div>`:''}${c.ref?wireRef:''}${groups(c.parts)}`;return}
+ top.innerHTML=boltSvg+'<h1>JobWire</h1>'+acctBtn();
+ const n=total();
+ view.innerHTML=`<div class="grid">${CATS.map(c=>`<a class="tile" href="#c-${c.id}">${pic(c.pic[0],c.pic[1]||{})}<b>${esc(c.name)}</b><span>${c.parts.length} parts</span></a>`).join('')}
+ <a class="tile listtile" href="#list"><svg class="pic" viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="4" fill="#fff"/><path d="M20 20h24M20 30h24M20 40h16" stroke="#ff4f00" stroke-width="3.5" stroke-linecap="round"/></svg><b>My List</b><span>${n?n+' line'+(n>1?'s':''):'Empty, start adding'}</span></a>
+ <a class="tile" href="#todo"><svg class="pic" viewBox="0 0 64 64"><rect x="10" y="6" width="44" height="52" rx="5" fill="url(#gW)" stroke="#43474e" stroke-width="1.2"/><rect x="17" y="16" width="9" height="9" rx="2" fill="#ff4f00"/><path d="m19 20.5 2 2 3.5-4" stroke="#fff" stroke-width="2" fill="none"/><rect x="17" y="31" width="9" height="9" rx="2" fill="none" stroke="#43474e" stroke-width="1.6"/><path d="M31 20.5h16M31 35.5h16M31 49h12" stroke="#43474e" stroke-width="2.4" stroke-linecap="round"/><rect x="17" y="45" width="9" height="9" rx="2" fill="none" stroke="#43474e" stroke-width="1.6"/></svg><b>To Do</b><span>${(()=>{const o=st.todo.filter(t=>!t.done).length;return o?o+' open':'Nothing to do'})()}</span></a></div>`}
+function renderTodo(){top.innerHTML=boltSvg+'<h1>To Do</h1>'+acctBtn();const open=st.todo.filter(t=>!t.done),done=st.todo.filter(t=>t.done);
+ const row=t=>{const i=st.todo.indexOf(t);return `<label class="task${t.done?' done':''}"><input type="checkbox" data-ti="${i}"${t.done?' checked':''}><span>${esc(t.text)}</span><button class="x" data-tdel="${i}" aria-label="Delete">×</button></label>`};
+ view.innerHTML=`<form class="custom" id="todoF" style="margin-top:0"><input id="tText" placeholder="Add a task, e.g. pull wire to panel LP-2" style="flex:1 1 200px"><button class="btn pri" type="submit">Add</button></form>
+ ${st.todo.length?'':`<div class="empty"><b>Nothing to do yet</b>Add tasks above, then tick them off as you finish.</div>`}
+ ${open.length?`<div class="grp">To do · ${open.length}</div>`+open.map(row).join(''):''}
+ ${done.length?`<div class="grp" style="display:flex;justify-content:space-between;align-items:center">Done · ${done.length}<button class="btn warn" id="clrDone" style="min-height:34px;padding:4px 12px">Clear done</button></div>`+done.map(row).join(''):''}`}
+function renderSearch(q){top.innerHTML=boltSvg+'<h1>JobWire</h1>';
+ const clean=s=>s.toLowerCase().replace(/[-_]/g,' ');const words=clean(q).split(/\s+/).filter(Boolean);
+ const hits=[];CATS.forEach(c=>c.parts.forEach(pt=>{const names=allAka(pt);const hay=clean([nm(pt),pt.name,pt.desc,pt.grp,c.name,pt.sizes.join(' '),names.join(' ')].join(' '));
+  if(words.every(w=>hay.includes(w))){const inName=words.every(w=>clean(nm(pt)+' '+pt.name).includes(w));const hit=inName?null:names.find(a=>words.some(w=>clean(a).includes(w)));hits.push([pt,hit,inName?0:hit?1:2])}}));
+ hits.sort((a,b)=>a[2]-b[2]);
+ view.innerHTML=`<p class="sub">${hits.length} match${hits.length===1?'':'es'} for “${esc(q)}”</p>`+(hits.length?hits.map(([pt,hit])=>`<div class="grp">${esc(pt.cat.name)} · ${esc(pt.grp)}</div>`+partCard(pt,hits.length<=3,hit)).join(''):`<div class="empty"><b>Nothing found</b>Try fewer words, like “LB” or “strap”. You can add your own names to any part with “Edit”.</div>`)}
+let confirmClear=false;
+function renderList(){top.innerHTML=boltSvg+'<h1>My List</h1>'+acctBtn();
+ const keys=Object.keys(st.items).filter(k=>PART[k.split('|')[0]]);
+ let body='';
+ if(!keys.length&&!st.custom.length){body=`<div class="empty"><svg viewBox="0 0 64 64">${D.ssConn()}</svg><b>Your list is empty</b>Open any category, tap a part, then tap + next to a size.<br><br><a class="btn pri" href="#" style="display:inline-block;text-decoration:none">Browse categories</a></div>`}
+ else{CATS.forEach(c=>{const ks=keys.filter(k=>PART[k.split('|')[0]].cat===c).sort((a,b)=>{const pa=PART[a.split('|')[0]],pb=PART[b.split('|')[0]];return c.parts.indexOf(pa)-c.parts.indexOf(pb)||pa.sizes.indexOf(a.split('|')[1])-pb.sizes.indexOf(b.split('|')[1])});
+  if(!ks.length)return;body+=`<div class="grp">${esc(c.name)}</div>`+ks.map(k=>{const [id,sz]=k.split('|'),pt=PART[id];return `<div class="li">${picFor(pt)}<span class="nm"><b>${esc(nm(pt))}</b><small>${esc(sz)}</small></span>${qtyCtl(k,st.items[k])}<button class="x" data-del="${esc(k)}" aria-label="Remove">×</button></div>`}).join('')});
+  if(st.custom.length)body+='<div class="grp">Other items</div>'+st.custom.map((c,i)=>`<div class="li">${pic('bolt')}<span class="nm"><b>${esc(c.name)}</b><small>Custom</small></span><div class="qty"><button class="cminus" data-i="${i}">−</button><input inputmode="numeric" data-ci="${i}" value="${c.qty||''}" class="has"><button class="plus cplus" data-i="${i}">+</button></div><button class="x" data-cdel="${i}" aria-label="Remove">×</button></div>`).join('')}
+ view.innerHTML=`<div class="listhead"><input id="job" placeholder="Job name / location (optional)" value="${esc(st.job)}"><button class="btn pri" id="copy">Copy list</button><button class="btn warn" id="clear">Clear</button></div>
+ <p class="sync">${esc(syncMsg)}</p>${confirmClear?`<div class="confirm"><b style="flex:1">Clear every item from the list?</b><button class="btn warn" id="yesClear">Yes, clear</button><button class="btn" id="noClear">Keep</button></div>`:''}
+ ${body}<form class="custom" id="customF"><input id="cName" placeholder="Add something not in the catalogue"><input id="cQty" inputmode="numeric" placeholder="Qty"><button class="btn" type="submit">Add</button></form>`}
+function listText(){let t='MATERIAL LIST'+(st.job?' - '+st.job:'')+'\n';CATS.forEach(c=>{const ks=Object.keys(st.items).filter(k=>PART[k.split('|')[0]]?.cat===c);if(!ks.length)return;t+='\n'+c.name.toUpperCase()+'\n';ks.forEach(k=>{const [id,sz]=k.split('|');t+=`${st.items[k]}  x  ${sz} ${nm(PART[id])}\n`})});if(st.custom.length){t+='\nOTHER\n';st.custom.forEach(c=>t+=`${c.qty}  x  ${c.name}\n`)}return t}
+
+/* ---------- events ---------- */
+view.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='backBtn')return;
+ if(t.classList.contains('phead')){const card=t.parentElement,id=card.dataset.p;card.classList.toggle('open');card.classList.contains('open')?openSet.add(id):openSet.delete(id);return}
+ if(t.dataset.act){const card=t.closest('.part'),pt=PART[card.dataset.p],a=t.dataset.act;
+  if(a==='edit'){editing=pt.id;openSet.add(pt.id);redraw(card);card.ownerDocument.getElementById('edName')?.focus();return}
+  if(a==='cancel'){editing=null;redraw(card);return}
+  if(a==='save'){const n=document.getElementById('edName').value.trim().slice(0,80);if(n&&n!==pt.name)st.names[pt.id]=n;else delete st.names[pt.id];
+   const ak=document.getElementById('edAka').value.split(',').map(s=>s.trim().slice(0,60)).filter(Boolean).slice(0,30);if(ak.length)st.aka[pt.id]=ak;else delete st.aka[pt.id];
+   editing=null;save();redraw(card);toast('Saved');return}
+  if(a==='reset'){delete st.names[pt.id];delete st.aka[pt.id];editing=null;save();redraw(card);toast('Back to original name');return}
+  if(a==='rmphoto'){const old=st.photos[pt.id];delete st.photos[pt.id];save();redraw(card);if(old&&cloud&&me)cloud.storage.from('photos').remove([old]).then(()=>{},()=>{});toast('Photo removed');return}}
+ if(t.dataset.k){const k=t.dataset.k,v=(st.items[k]||0)+(t.classList.contains('plus')?1:-1);setQty(k,v);const inp=t.parentElement.querySelector('input');inp.value=st.items[k]||'';inp.classList.toggle('has',!!st.items[k]);if(t.classList.contains('plus')&&v===1)toast('Added to list');refreshCount(t);if(!st.items[k]&&location.hash==='#list')render();return}
+ if(t.dataset.del){delete st.items[t.dataset.del];save();render();return}
+ if(t.dataset.tdel){e.preventDefault();st.todo.splice(+t.dataset.tdel,1);save();render();return}
+ if(t.id==='clrDone'){e.preventDefault();st.todo=st.todo.filter(x=>!x.done);save();render();toast('Cleared finished tasks');return}
+ if(t.dataset.cdel){st.custom.splice(+t.dataset.cdel,1);save();render();return}
+ if(t.classList.contains('cplus')||t.classList.contains('cminus')){const c=st.custom[+t.dataset.i];c.qty=Math.max(1,(+c.qty||0)+(t.classList.contains('cplus')?1:-1));save();render();return}
+ if(t.id==='copy'){const txt=listText();(navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toast('List copied, paste it in a text or email'),()=>toast('Copy not allowed here'));return}
+ if(t.id==='clear'){confirmClear=true;render();return}
+ if(t.id==='noClear'){confirmClear=false;render();return}
+ if(t.id==='yesClear'){st.items={};st.custom=[];confirmClear=false;save();render();toast('List cleared');return}});
+document.getElementById('top').addEventListener('click',e=>{if(e.target.closest('#backBtn')){qIn.value='';location.hash=''}});
+function refreshCount(t){const card=t.closest('.part');if(!card)return;const pt=PART[card.dataset.p];const n=pt.sizes.reduce((a,s)=>a+(st.items[keyOf(pt.id,s)]?1:0),0);let c=card.querySelector('.cnt');if(n){if(!c){c=document.createElement('span');c.className='cnt';card.querySelector('.chev').before(c)}c.textContent=n+' on list'}else if(c)c.remove()}
+view.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.k){t.value=t.value.replace(/\D/g,'');setQty(t.dataset.k,t.value);t.classList.toggle('has',!!st.items[t.dataset.k]);refreshCount(t)}
+ else if(t.dataset.ci!==undefined){t.value=t.value.replace(/\D/g,'');st.custom[+t.dataset.ci].qty=+t.value||1;save()}
+ else if(t.id==='job'){st.job=t.value.slice(0,80);save()}});
+function redraw(card){const pt=PART[card.dataset.p];const hit=card.querySelector('.hit')?.textContent.replace(/^Also called “|”$/g,'');const tmp=document.createElement('div');tmp.innerHTML=partCard(pt,true,hit);card.replaceWith(tmp.firstElementChild)}
+async function shrink(file){const bmp=await createImageBitmap(file);const s=Math.min(1,900/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/jpeg',.82))}
+view.addEventListener('change',async e=>{const t=e.target;if(t.id!=='edPhoto'||!t.files[0])return;const card=t.closest('.part'),pt=PART[card.dataset.p];
+ if(!cloud||!me){toast('Sign in to add photos (tap the person icon at the top)');return}
+ try{toast('Uploading photo…');const blob=await shrink(t.files[0]);const path=`${me.id}/${crypto.randomUUID()}.jpg`;
+  const {error}=await cloud.storage.from('photos').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;
+  const {data}=await cloud.storage.from('photos').createSignedUrl(path,604800);if(data&&data.signedUrl)photoUrls[path]=data.signedUrl;
+  const old=st.photos[pt.id];st.photos[pt.id]=path;save();if(old)cloud.storage.from('photos').remove([old]).then(()=>{},()=>{});
+  const c2=document.querySelector(`.part[data-p="${pt.id}"]`);if(c2)redraw(c2);toast('Photo saved')}
+ catch(err){toast('Photo could not be saved')}});
+view.addEventListener('focusin',e=>{if(e.target.dataset.k)e.target.select()});
+view.addEventListener('change',e=>{const t=e.target;if(t.dataset.ti===undefined)return;const task=st.todo[+t.dataset.ti];if(!task)return;task.done=t.checked;save();render();if(t.checked)toast('Done ✓')});
+view.addEventListener('submit',e=>{if(e.target.id!=='todoF'&&e.target.id!=='customF')return;e.preventDefault();if(e.target.id==='todoF'){const v=document.getElementById('tText').value.trim();if(!v)return;st.todo.push({text:v.slice(0,200),done:false});save();render();document.getElementById('tText').focus();return}const n=document.getElementById('cName').value.trim();if(!n)return;st.custom.push({name:n.slice(0,80),qty:Math.max(1,parseInt(document.getElementById('cQty').value)||1)});save();render();document.getElementById('cName').focus()});
+qIn.addEventListener('input',()=>{if(location.hash==='#list')location.hash='';render()});
+window.addEventListener('hashchange',()=>{confirmClear=false;if(location.hash)qIn.value='';render();window.scrollTo(0,0)});
+
+/* ================= accounts, people and companies ================= */
+const personSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
+const backSvg='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 5-7 7 7 7"/></svg>';
+const initial=s=>esc(((s||'?').trim()[0]||'?').toUpperCase());
+function acctBtn(){if(!cloud)return '';return `<button class="acct${me?' in':''}" id="acctBtn" aria-label="${me?'Your account':'Sign in'}">${me&&myProfile?initial(myProfile.display_name):personSvg}</button>`}
+const backTop=(label,title,href)=>`<button class="back" data-go="${esc(href)}">${backSvg}${esc(label)}</button><h1>${esc(title)}</h1>`;
+document.getElementById('top').addEventListener('click',e=>{
+ if(e.target.closest('#acctBtn')){location.hash='#account';return}
+ const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go}});
+const profCache={};
+const who=p=>p?`<b>${esc(p.display_name)}</b><small>@${esc(p.username)}${p.trade?' · '+esc(p.trade):''}</small>`:'<b>Someone</b><small>Account removed</small>';
+async function profilesFor(ids){ids=[...new Set(ids.filter(Boolean))].filter(i=>!profCache[i]);if(!ids.length)return;
+ const {data}=await cloud.from('profiles').select('id,username,display_name,trade').in('id',ids);(data||[]).forEach(p=>profCache[p.id]=p)}
+function friendly(err){const m=String(err&&(err.message||err.error_description)||err||'');
+ if(/already registered|already exists/i.test(m))return 'An account with that email already exists. Sign in instead.';
+ if(/invalid login|invalid credentials/i.test(m))return 'Wrong email or password.';
+ if(/not confirmed/i.test(m))return 'Check your email and tap the confirm link first.';
+ if(/password.*(at least|short|weak)/i.test(m))return 'Pick a longer password (8 or more characters).';
+ if(/rate|too many|security purposes/i.test(m))return 'Too many tries. Wait a minute and try again.';
+ if(/fetch|network|failed to/i.test(m))return 'No internet connection. Try again.';
+ return m||'Something went wrong. Try again.'}
+const setMsg=(id,text,ok)=>{const el=document.getElementById(id);if(el){el.className='msg '+(ok?'ok':'err');el.textContent=text}};
+const busy=(form,on,label)=>{const b=form.querySelector('button[type=submit]');if(b){if(on){b.dataset.label=b.textContent;b.textContent=label||'Working…'}else b.textContent=b.dataset.label||b.textContent;b.disabled=on}};
+
+async function onAuth(session){const uid=session&&session.user?session.user.id:null;
+ if(authReady&&(me?me.id:null)===uid)return;
+ me=uid?{id:uid,email:session.user.email||''}:null;
+ if(me){const {data}=await cloud.from('profiles').select('id,username,display_name,trade').eq('id',me.id).maybeSingle();myProfile=data||null;if(data)profCache[data.id]=data;
+  syncMsg=CLOUD_MSG;await pull();loadInvites()}
+ else{myProfile=null;invites=[];companies=[];syncMsg=LOCAL_MSG}
+ authReady=true;badge();render()}
+if(cloud)cloud.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>onAuth(session),0)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me)loadInvites()});
+
+/* ---------- account page ---------- */
+let authMode='in',confirmDelete=false;
+function renderAccount(){top.innerHTML=backTop('Back','Account','#');
+ if(!cloud){view.innerHTML='<div class="empty"><b>Accounts are almost ready</b>Check back soon. Your lists still save on this phone.</div>';return}
+ if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
+ if(!me){view.innerHTML=`<p class="note">An account keeps your list, to-dos and photos on any phone, and lets you join your company's crew.</p>
+  <div class="seg"><button data-mode="in" class="${authMode==='in'?'on':''}">Sign in</button><button data-mode="up" class="${authMode==='up'?'on':''}">Create account</button></div>
+  ${authMode==='in'?`<form class="form" id="acIn" autocomplete="on">
+   <label>Email<input id="aEmail" type="email" autocomplete="email" required></label>
+   <label>Password<input id="aPass" type="password" autocomplete="current-password" required></label>
+   <p class="msg" id="acMsg"></p><button class="btn pri" type="submit">Sign in</button></form>`
+  :`<form class="form" id="acUp" autocomplete="on">
+   <label>Your name<input id="uName" autocomplete="name" maxlength="40" placeholder="e.g. Mike Torres" required></label>
+   <label>Username<input id="uUser" autocomplete="username" maxlength="20" autocapitalize="none" spellcheck="false" placeholder="e.g. mike_t" required></label>
+   <label>Email<input id="uEmail" type="email" autocomplete="email" required></label>
+   <label>Password (8 or more characters)<input id="uPass" type="password" autocomplete="new-password" minlength="8" required></label>
+   <p class="note" style="margin:0">Your name and username are what other people see when they search. Your email stays private.</p>
+   <p class="msg" id="acMsg"></p><button class="btn pri" type="submit">Create account</button></form>`}`;return}
+ if(!myProfile){view.innerHTML=`<form class="form" id="acProf"><h3>Finish your profile</h3>
+   <label>Your name<input id="pName" maxlength="40" required></label>
+   <label>Username<input id="pUser" maxlength="20" autocapitalize="none" spellcheck="false" required></label>
+   <p class="msg" id="acMsg"></p><button class="btn pri" type="submit">Save</button></form>
+   <button class="btn" data-c="signout">Sign out</button>`;return}
+ view.innerHTML=`<div class="person"><span class="av">${initial(myProfile.display_name)}</span><span class="nm">${who(myProfile)}</span></div>
+  <p class="note">Signed in as ${esc(me.email)}. ${esc(syncMsg)}.</p>
+  <form class="form" id="acEdit"><h3>Your profile</h3>
+   <label>Your name<input id="eName" maxlength="40" value="${esc(myProfile.display_name)}" required></label>
+   <label>Trade or title (optional)<input id="eTrade" maxlength="40" placeholder="e.g. Journeyman electrician" value="${esc(myProfile.trade||'')}"></label>
+   <p class="msg" id="acMsg"></p><button class="btn pri" type="submit">Save</button></form>
+  <div class="btns" style="margin-bottom:24px"><button class="btn" data-c="signout">Sign out</button></div>
+  <div class="form danger"><h3>Delete account</h3><p class="note" style="margin:0">Deletes your account, your saved list, to-dos and photos, and any company you own. This can't be undone.</p>
+   ${confirmDelete?`<form id="acDel" style="display:grid;gap:10px"><label style="font-size:13px;font-weight:600;color:var(--mute)">Type DELETE to confirm<input id="dWord" autocapitalize="characters" autocomplete="off" style="font:16px Geist,system-ui;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></label>
+    <p class="msg" id="delMsg"></p><div class="btns"><button class="btn warn" type="submit">Delete my account</button><button class="btn" type="button" data-c="nodelete">Keep it</button></div></form>`
+   :`<button class="btn warn" data-c="askdelete">Delete my account…</button>`}</div>`}
+
+async function signIn(f){const email=document.getElementById('aEmail').value.trim(),password=document.getElementById('aPass').value;
+ busy(f,true,'Signing in…');const {error}=await cloud.auth.signInWithPassword({email,password});busy(f,false);
+ if(error)return setMsg('acMsg',friendly(error));toast('Signed in');location.hash='#'}
+async function signUp(f){const name=document.getElementById('uName').value.trim(),user=document.getElementById('uUser').value.trim().toLowerCase(),
+ email=document.getElementById('uEmail').value.trim(),password=document.getElementById('uPass').value;
+ if(!name)return setMsg('acMsg','Enter your name.');
+ if(!/^[a-z0-9_]{3,20}$/.test(user))return setMsg('acMsg','Username: 3 to 20 letters, numbers or _ (no spaces).');
+ if(password.length<8)return setMsg('acMsg','Pick a password with 8 or more characters.');
+ busy(f,true,'Creating…');
+ try{const {data:free,error:e1}=await cloud.rpc('username_available',{u:user});if(e1)throw e1;if(!free){busy(f,false);return setMsg('acMsg','That username is taken. Try another.')}
+  const {data,error}=await cloud.auth.signUp({email,password,options:{data:{username:user,display_name:name}}});if(error)throw error;
+  busy(f,false);if(!data.session)return setMsg('acMsg','Almost done: check your email and tap the confirm link, then sign in.',true);
+  toast('Welcome to JobWire!');location.hash='#crew'}
+ catch(err){busy(f,false);setMsg('acMsg',friendly(err))}}
+async function saveProfile(f,isNew){busy(f,true,'Saving…');
+ try{if(isNew){const name=document.getElementById('pName').value.trim(),user=document.getElementById('pUser').value.trim().toLowerCase();
+   if(!/^[a-z0-9_]{3,20}$/.test(user))throw new Error('Username: 3 to 20 letters, numbers or _ (no spaces).');
+   const {data,error}=await cloud.from('profiles').insert({id:me.id,username:user,display_name:name}).select('id,username,display_name,trade').single();
+   if(error)throw new Error(/duplicate|unique/i.test(error.message)?'That username is taken. Try another.':error.message);myProfile=data}
+  else{const {data,error}=await cloud.from('profiles').update({display_name:document.getElementById('eName').value.trim(),trade:document.getElementById('eTrade').value.trim()}).eq('id',me.id).select('id,username,display_name,trade').single();if(error)throw error;myProfile=data}
+  profCache[me.id]=myProfile;busy(f,false);toast('Profile saved');render()}
+ catch(err){busy(f,false);setMsg('acMsg',friendly(err))}}
+async function signOut(){clearTimeout(tmr);await push();await cloud.auth.signOut();st=blank();photoUrls={};try{localStorage.removeItem(KEY)}catch(e){}
+ for(const k in profCache)delete profCache[k];toast('Signed out');location.hash='#'}
+async function deleteAccount(f){if(document.getElementById('dWord').value.trim().toUpperCase()!=='DELETE')return setMsg('delMsg','Type DELETE to confirm.');
+ busy(f,true,'Deleting…');
+ try{const {data:files}=await cloud.storage.from('photos').list(me.id,{limit:1000});if(files&&files.length)await cloud.storage.from('photos').remove(files.map(x=>me.id+'/'+x.name));
+  clearTimeout(tmr);const {error}=await cloud.rpc('delete_me');if(error)throw error;await cloud.auth.signOut();st=blank();try{localStorage.removeItem(KEY)}catch(e){}
+  confirmDelete=false;toast('Your account was deleted');location.hash='#'}
+ catch(err){busy(f,false);setMsg('delMsg',friendly(err))}}
+
+/* ---------- crew: invites, companies, people search ---------- */
+async function loadInvites(){if(!cloud||!me)return;
+ const {data}=await cloud.from('company_invites').select('id,company_id,invited_by,created_at,companies(name)').eq('user_id',me.id).order('created_at',{ascending:false});
+ invites=(data||[]).filter(i=>i.companies);await profilesFor(invites.map(i=>i.invited_by));badge();if(location.hash==='#crew')fillCrew()}
+async function loadCompanies(){const {data}=await cloud.from('company_members').select('role,companies(id,name,owner_id)').eq('user_id',me.id);
+ companies=(data||[]).filter(r=>r.companies).map(r=>({id:r.companies.id,name:r.companies.name,owner:r.companies.owner_id,role:r.role})).sort((a,b)=>a.name.localeCompare(b.name));
+ if(companies.length){const {data:m}=await cloud.from('company_members').select('company_id').in('company_id',companies.map(c=>c.id));companies.forEach(c=>c.count=(m||[]).filter(x=>x.company_id===c.id).length)}}
+const adminCos=()=>companies.filter(c=>c.role!=='member');
+function signedOutCrew(){view.innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/></svg>
+ <b>Your crew lives here</b>Sign in to create a company, invite your crew and see everyone in it.<br><br><a class="btn pri" href="#account" style="display:inline-flex;text-decoration:none">Sign in or create account</a></div>`}
+const notReady='<div class="empty"><b>Accounts are almost ready</b>Check back soon. Your lists still save on this phone.</div>';
+function renderCrew(){top.innerHTML=boltSvg+'<h1>Crew</h1>'+acctBtn();
+ if(!cloud){view.innerHTML=notReady;return}
+ if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
+ if(!me)return signedOutCrew();
+ view.innerHTML=`<div id="crInv"></div><div class="grp">Your companies</div><div id="crCos"><p class="sub">Loading…</p></div>
+  <form class="custom" id="crNew"><input id="crName" maxlength="60" placeholder="New company name" style="flex:1 1 200px"><button class="btn pri" type="submit">Create</button></form>
+  <div class="grp">Find people</div><input class="pplq" id="pplQ" type="search" placeholder="Search by name or username" autocomplete="off">
+  <div id="pplRes" style="margin-top:10px"></div>`;
+ fillCrew();loadCompanies().then(fillCrew);loadInvites()}
+function fillCrew(){if(location.hash!=='#crew')return;const inv=document.getElementById('crInv'),cos=document.getElementById('crCos');if(!inv||!cos)return;
+ inv.innerHTML=invites.length?'<div class="grp">Invites</div>'+invites.map(i=>`<div class="person"><span class="av co">${initial(i.companies.name)}</span>
+  <span class="nm"><b>${esc(i.companies.name)}</b><small>Invited by ${esc(profCache[i.invited_by]?.display_name||'someone')}</small></span>
+  <span class="acts"><button class="btn pri sm" data-c="accept" data-id="${esc(i.id)}">Join</button><button class="btn sm" data-c="decline" data-id="${esc(i.id)}">No thanks</button></span></div>`).join(''):'';
+ cos.innerHTML=companies.length?companies.map(c=>`<a class="person" href="#co-${esc(c.id)}"><span class="av co">${initial(c.name)}</span>
+  <span class="nm"><b>${esc(c.name)}</b><small>${c.count?c.count+(c.count===1?' person':' people'):''}${c.role!=='member'?' · you\'re '+(c.role==='owner'?'the owner':'an admin'):''}</small></span>${chev.replace('class="chev"','class="chev" style="transform:rotate(-90deg)"')}</a>`).join('')
+  :'<p class="note">No company yet. Create one below, or ask your boss to invite you.</p>'}
+let searchT=null,lastQ='';
+function peopleRow(p,coId){const inCo=coId&&crewCache[coId]&&(crewCache[coId].mem.some(m=>m.user_id===p.id)||crewCache[coId].pend.some(x=>x.user_id===p.id));
+ const targets=coId?[]:adminCos();
+ let act='';if(p.id===me.id)act='<span class="role">You</span>';
+ else if(coId)act=inCo?'<span class="role">Added</span>':`<button class="btn pri sm" data-c="invite" data-u="${esc(p.id)}" data-co="${esc(coId)}">Invite</button>`;
+ else if(targets.length===1)act=`<button class="btn pri sm" data-c="invite" data-u="${esc(p.id)}" data-co="${esc(targets[0].id)}">Invite</button>`;
+ else if(targets.length>1)act=`<select class="pplq" style="width:auto;padding:8px" data-pick="${esc(p.id)}"><option value="">Invite to…</option>${targets.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>`;
+ return `<div class="person"><span class="av">${initial(p.display_name)}</span><span class="nm">${who(p)}</span><span class="acts">${act}</span></div>`}
+async function searchPeople(q,outId,coId){const out=document.getElementById(outId);if(!out)return;q=q.trim();lastQ=q;
+ if(q.length<2){out.innerHTML=q?'<p class="note">Keep typing…</p>':'';return}
+ const {data,error}=await cloud.rpc('search_profiles',{q});if(q!==lastQ||!document.getElementById(outId))return;
+ if(error){out.innerHTML=`<p class="msg err">${esc(friendly(error))}</p>`;return}
+ (data||[]).forEach(p=>profCache[p.id]=p);
+ out.innerHTML=(data||[]).length?data.map(p=>peopleRow(p,coId)).join(''):`<p class="note">No one found for “${esc(q)}”. Check the spelling, or ask them to create a JobWire account.</p>`}
+
+/* ---------- one company ---------- */
+const crewCache={};
+async function loadCompany(id){const {data:co}=await cloud.from('companies').select('id,name,owner_id').eq('id',id).maybeSingle();if(!co)return null;
+ const {data:mem}=await cloud.from('company_members').select('user_id,role,joined_at').eq('company_id',id);
+ const mine=(mem||[]).find(m=>m.user_id===me.id);if(!mine)return null;
+ const isAdmin=mine.role!=='member';let pend=[];
+ if(isAdmin){const {data:p}=await cloud.from('company_invites').select('id,user_id,created_at').eq('company_id',id);pend=p||[]}
+ await profilesFor([...(mem||[]).map(m=>m.user_id),...pend.map(p=>p.user_id)]);
+ const rank={owner:0,admin:1,member:2};
+ return {co,isAdmin,isOwner:co.owner_id===me.id,pend,mem:(mem||[]).sort((a,b)=>rank[a.role]-rank[b.role]||(profCache[a.user_id]?.display_name||'').localeCompare(profCache[b.user_id]?.display_name||''))}}
+let confirmCo=null;
+function renderCompany(id){const c=crewCache[id];top.innerHTML=backTop('Crew',c?c.co.name:'Company','#crew');
+ if(!cloud){view.innerHTML=notReady;return}
+ if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
+ if(!me)return signedOutCrew();
+ view.innerHTML=`<div id="coBody"><p class="sub">Loading…</p></div><div id="coAdmin"></div><div id="coFoot"></div>`;
+ if(c)fillCompany(id);
+ loadCompany(id).then(x=>{if(!x){if(location.hash==='#co-'+id){view.innerHTML='<div class="empty"><b>This company isn\'t available</b>You may have left it or been removed.</div>'}return}
+  crewCache[id]=x;if(location.hash==='#co-'+id){top.querySelector('h1').textContent=x.co.name;fillCompany(id)}})}
+function fillCompany(id){const c=crewCache[id];const body=document.getElementById('coBody');if(!c||!body)return;
+ body.innerHTML=`<p class="sub">${c.mem.length} ${c.mem.length===1?'person':'people'} in ${esc(c.co.name)}</p>`+c.mem.map(m=>{const p=profCache[m.user_id],you=m.user_id===me.id;
+  let acts='';
+  if(!you&&m.role!=='owner'&&(c.isOwner||(c.isAdmin&&m.role==='member'))){
+   if(c.isOwner)acts+=`<button class="btn sm" data-c="role" data-u="${esc(m.user_id)}" data-r="${m.role==='admin'?'member':'admin'}" data-co="${esc(id)}">${m.role==='admin'?'Make member':'Make admin'}</button>`;
+   acts+=`<button class="btn warn sm" data-c="remove" data-u="${esc(m.user_id)}" data-co="${esc(id)}">Remove</button>`}
+  return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${p?`<b>${esc(p.display_name)}${you?' (you)':''}${m.role!=='member'?`<span class="role">${m.role}</span>`:''}</b><small>@${esc(p.username)}${p.trade?' · '+esc(p.trade):''}</small>`:who(null)}</span>${acts?`<span class="acts">${acts}</span>`:''}</div>`}).join('');
+ const adm=document.getElementById('coAdmin');
+ if(c.isAdmin&&!adm.dataset.ready){adm.dataset.ready='1';adm.innerHTML=`<div class="grp">Invite people</div><input class="pplq" id="coQ" type="search" placeholder="Search by name or username" autocomplete="off" data-co="${esc(id)}"><div id="coRes" style="margin-top:10px"></div><div id="coPend"></div>`}
+ const pend=document.getElementById('coPend');if(pend)pend.innerHTML=c.pend.length?'<div class="grp">Waiting to accept</div>'+c.pend.map(x=>{const p=profCache[x.user_id];
+  return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${who(p)}</span><span class="acts"><button class="btn sm" data-c="uninvite" data-id="${esc(x.id)}" data-co="${esc(id)}">Cancel</button></span></div>`}).join(''):'';
+ const foot=document.getElementById('coFoot');
+ foot.innerHTML=`<div class="grp">&nbsp;</div>`+(c.isOwner?`<form class="custom" id="coRen" data-co="${esc(id)}"><input id="coName" maxlength="60" value="${esc(c.co.name)}" style="flex:1 1 200px"><button class="btn" type="submit">Rename</button></form>
+  ${confirmCo===id?`<div class="confirm"><b style="flex:1">Delete ${esc(c.co.name)} for everyone?</b><button class="btn warn" data-c="delco" data-co="${esc(id)}">Yes, delete</button><button class="btn" data-c="nodelco">Keep</button></div>`
+   :`<button class="btn warn" data-c="askdelco" data-co="${esc(id)}">Delete company…</button>`}`
+  :`<button class="btn warn" data-c="leave" data-co="${esc(id)}">Leave ${esc(c.co.name)}</button>`)}
+async function refreshCo(id){const x=await loadCompany(id);if(x){crewCache[id]=x;fillCompany(id)}else if(location.hash==='#co-'+id)location.hash='#crew'}
+
+/* ---------- crew and account events ---------- */
+view.addEventListener('submit',async e=>{const f=e.target;if(!['acIn','acUp','acProf','acEdit','acDel','crNew','coRen'].includes(f.id))return;e.preventDefault();
+ if(f.id==='acIn')return signIn(f);if(f.id==='acUp')return signUp(f);if(f.id==='acProf')return saveProfile(f,true);if(f.id==='acEdit')return saveProfile(f,false);if(f.id==='acDel')return deleteAccount(f);
+ if(f.id==='crNew'){const name=document.getElementById('crName').value.trim();if(!name)return;busy(f,true,'Creating…');
+  const {data,error}=await cloud.from('companies').insert({name:name.slice(0,60),owner_id:me.id}).select('id').single();busy(f,false);
+  if(error)return toast(friendly(error));toast(name+' created');await loadCompanies();location.hash='#co-'+data.id;return}
+ if(f.id==='coRen'){const id=f.dataset.co,name=document.getElementById('coName').value.trim();if(!name)return;
+  const {error}=await cloud.from('companies').update({name:name.slice(0,60)}).eq('id',id);if(error)return toast(friendly(error));
+  toast('Renamed');top.querySelector('h1').textContent=name;refreshCo(id);loadCompanies()}});
+view.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='pplQ'||t.id==='coQ'){clearTimeout(searchT);const out=t.id==='pplQ'?'pplRes':'coRes';searchT=setTimeout(()=>searchPeople(t.value,out,t.dataset.co||null),300)}
+ if(t.id==='uUser')t.value=t.value.toLowerCase().replace(/[^a-z0-9_]/g,'')});
+view.addEventListener('change',e=>{const t=e.target;if(t.dataset.pick===undefined||!t.value)return;invite(t.dataset.pick,t.value,t)});
+async function invite(userId,coId,el){if(el)el.disabled=true;
+ const {error}=await cloud.from('company_invites').insert({company_id:coId,user_id:userId,invited_by:me.id});
+ const name=profCache[userId]?.display_name||'They';
+ if(error){if(el)el.disabled=false;return toast(/duplicate|unique/i.test(error.message)?name+' is already invited':/row-level|policy/i.test(error.message)?name+' is already in that company':friendly(error))}
+ toast(name+' invited. They\'ll see it in their Crew tab.');if(el){const s=document.createElement('span');s.className='role';s.textContent='Invited';el.replaceWith(s)}
+ if(crewCache[coId])refreshCo(coId)}
+view.addEventListener('click',async e=>{const m=e.target.closest('[data-mode]');if(m){authMode=m.dataset.mode;render();return}
+ const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c,co=b.dataset.co;
+ if(c==='signout')return signOut();
+ if(c==='askdelete'){confirmDelete=true;render();return}
+ if(c==='nodelete'){confirmDelete=false;render();return}
+ if(c==='invite')return invite(b.dataset.u,co,b);
+ b.disabled=true;let error=null;
+ if(c==='accept'){const r=await cloud.rpc('accept_invite',{invite:b.dataset.id});error=r.error;if(!error){toast('You joined the company!');invites=invites.filter(i=>i.id!==b.dataset.id);badge();await loadCompanies();location.hash='#co-'+r.data;return}}
+ // Blocked by the database rules = no rows changed (not an error from Supabase), so check what came back.
+ const did=r=>r.error||(!r.data||!r.data.length?{message:'You can\'t do that here. Refresh and try again.'}:null);
+ if(c==='decline'){error=did(await cloud.from('company_invites').delete().eq('id',b.dataset.id).select('id'));if(!error){invites=invites.filter(i=>i.id!==b.dataset.id);badge();fillCrew();toast('Invite declined');return}}
+ if(c==='uninvite'){error=did(await cloud.from('company_invites').delete().eq('id',b.dataset.id).select('id'));if(!error){toast('Invite cancelled');return refreshCo(co)}}
+ if(c==='role'){error=did(await cloud.from('company_members').update({role:b.dataset.r}).eq('company_id',co).eq('user_id',b.dataset.u).select('user_id'));if(!error){toast(b.dataset.r==='admin'?'They can now invite people':'Now a member');return refreshCo(co)}}
+ if(c==='remove'){error=did(await cloud.from('company_members').delete().eq('company_id',co).eq('user_id',b.dataset.u).select('user_id'));if(!error){toast('Removed from the company');return refreshCo(co)}}
+ if(c==='leave'){error=did(await cloud.from('company_members').delete().eq('company_id',co).eq('user_id',me.id).select('user_id'));if(!error){delete crewCache[co];await loadCompanies();toast('You left the company');location.hash='#crew';return}}
+ if(c==='askdelco'){confirmCo=co;fillCompany(co);return}
+ if(c==='nodelco'){confirmCo=null;fillCompany(location.hash.slice(4));return}
+ if(c==='delco'){error=did(await cloud.from('companies').delete().eq('id',co).select('id'));if(!error){confirmCo=null;delete crewCache[co];await loadCompanies();toast('Company deleted');location.hash='#crew';return}}
+ b.disabled=false;if(error)toast(friendly(error))});
+
+badge();render();
+}
+</script>
+
+</body></html>
