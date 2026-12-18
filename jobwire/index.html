@@ -856,7 +856,7 @@ async function loadCompany(id){const {data:co}=await cloud.from('companies').sel
  const isAdmin=mine.role!=='member',canTitle=isAdmin||!!mine.can_set_titles;let pend=[],pendEmail=[];
  if(isAdmin){const [{data:p},{data:pe}]=await Promise.all([cloud.from('company_invites').select('id,user_id,created_at').eq('company_id',id),cloud.from('company_email_invites').select('id,email,created_at').eq('company_id',id).order('created_at')]);pend=p||[];pendEmail=pe||[]}
  await profilesFor([...(mem||[]).map(m=>m.user_id),...pend.map(p=>p.user_id)]);
- const {data:jobs}=await cloud.from('company_jobs').select('id,name,details,status,created_at,job_members(user_id)').eq('company_id',id).order('created_at',{ascending:false});
+ const {data:jobs}=await cloud.from('company_jobs').select('id,name,details,status,created_at,job_members(user_id,is_lead)').eq('company_id',id).order('created_at',{ascending:false});
  const rank={owner:0,admin:1,member:2};
  return {co,jobs:jobs||[],isAdmin,canTitle,isOwner:co.owner_id===me.id,pend,pendEmail,mem:(mem||[]).sort((a,b)=>rank[a.role]-rank[b.role]||(profCache[a.user_id]?.display_name||'').localeCompare(profCache[b.user_id]?.display_name||''))}}
 let confirmCo=null,titleEdit=null;
@@ -889,7 +889,7 @@ function fillCompany(id){const c=crewCache[id];const body=document.getElementByI
   if(!you&&m.role!=='owner'&&(c.isOwner||(c.isAdmin&&m.role==='member'))){
    if(c.isOwner)acts+=`<button class="btn sm" data-c="role" data-u="${esc(m.user_id)}" data-r="${m.role==='admin'?'member':'admin'}" data-co="${esc(id)}">${m.role==='admin'?'Make member':'Make manager'}</button>`;
    acts+=`<button class="btn warn sm" data-c="remove" data-u="${esc(m.user_id)}" data-co="${esc(id)}">Remove</button>`}
-  const sub=[m.job_title||p?.trade||'',m.role==='member'&&m.can_set_titles?'Can change job titles':'',onJobs.length?'On '+onJobs.map(j=>j.name).join(', '):''].filter(Boolean);
+  const sub=[m.job_title||p?.trade||'',m.role==='member'&&m.can_set_titles?'Can change job titles':'',onJobs.length?'On '+onJobs.map(j=>j.name+((j.job_members||[]).some(x=>x.user_id===m.user_id&&x.is_lead)?' (lead)':'')).join(', '):''].filter(Boolean);
   return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${p?`<b>${esc(p.display_name)}${you?' (you)':''}${m.role!=='member'?`<span class="role">${m.role==='admin'?'manager':m.role}</span>`:''}</b>${sub.length?`<small>${sub.map(esc).join(' · ')}</small>`:''}`:who(null)}</span>${acts?`<span class="acts">${acts}</span>`:''}${pick}${titleEdit===m.user_id&&c.canTitle?titleEditor(c,m,id):''}</div>`}).join('');
  const adm=document.getElementById('coAdmin');
  if(c.isAdmin&&!adm.dataset.ready){adm.dataset.ready='1';adm.innerHTML=`<div class="grp">Invite by name</div><input class="pplq" id="coQ" type="search" placeholder="Search by name" autocomplete="off" data-co="${esc(id)}"><div id="coRes" style="margin-top:10px"></div>
@@ -985,19 +985,20 @@ view.addEventListener('click',async e=>{
 /* ---------- jobs inside a company ---------- */
 const jobCache={};let jobConfirmDel=null,sendJob=null,jobQv='';
 function jobsHtml(c,id){const act=c.jobs.filter(j=>j.status==='active'),done=c.jobs.filter(j=>j.status==='done');
- const row=j=>{const n=(j.job_members||[]).length,me1=(j.job_members||[]).some(m=>m.user_id===me.id);
-  return `<a class="person" href="#job-${esc(j.id)}"><span class="av co">${initial(j.name)}</span><span class="nm"><b>${esc(j.name)}</b><small>${n} on crew${me1?' · you\'re on it':''}${j.details?' · '+esc(j.details.split('\n')[0]):''}</small></span>${chev.replace('class="chev"','class="chev" style="transform:rotate(-90deg)"')}</a>`};
+ const row=j=>{const n=(j.job_members||[]).length,me1=(j.job_members||[]).find(m=>m.user_id===me.id);
+  return `<a class="person" href="#job-${esc(j.id)}"><span class="av co">${initial(j.name)}</span><span class="nm"><b>${esc(j.name)}</b><small>${n} on crew${me1?(me1.is_lead?' · you\'re the lead':' · you\'re on it'):''}${j.details?' · '+esc(j.details.split('\n')[0]):''}</small></span>${chev.replace('class="chev"','class="chev" style="transform:rotate(-90deg)"')}</a>`};
  let h=`<div class="grp">${c.isAdmin?'Jobs':'Your jobs'}${act.length?' ('+act.length+')':''}</div>`;
  h+=act.length?act.map(row).join(''):`<p class="note">${c.isAdmin?'Make a job for each project, then add the crew working it. Crew only see the jobs they\'re on.':'You\'re not on any jobs here yet. Your boss can add you to one.'}</p>`;
  if(c.isAdmin)h+=`<form class="custom" id="jobNew" data-co="${esc(id)}"><input id="jobName" maxlength="80" placeholder="New job, e.g. Smith house rewire" style="flex:1 1 200px"><button class="btn pri" type="submit">Add job</button></form>`;
  if(done.length)h+=`<details class="donejobs"><summary>Finished jobs (${done.length})</summary>${done.map(row).join('')}</details>`;
  return h}
 async function loadJob(id){const {data:j}=await cloud.from('company_jobs').select('id,company_id,name,details,status,created_by,companies(name)').eq('id',id).maybeSingle();if(!j)return null;
- const [{data:crew},{data:mem}]=await Promise.all([cloud.from('job_members').select('user_id').eq('job_id',id),cloud.from('company_members').select('user_id,role,job_title').eq('company_id',j.company_id)]);
+ const [{data:crew},{data:mem}]=await Promise.all([cloud.from('job_members').select('user_id,is_lead').eq('job_id',id),cloud.from('company_members').select('user_id,role,job_title').eq('company_id',j.company_id)]);
  const mine=(mem||[]).find(m=>m.user_id===me.id);if(!mine)return null;
  await profilesFor((mem||[]).map(m=>m.user_id));
- const on=new Set((crew||[]).map(x=>x.user_id)),byName=(a,b)=>(profCache[a.user_id]?.display_name||'').localeCompare(profCache[b.user_id]?.display_name||'');
- return {j,coName:j.companies?.name||'Company',isAdmin:mine.role!=='member',crew:(mem||[]).filter(m=>on.has(m.user_id)).sort(byName),others:(mem||[]).filter(m=>!on.has(m.user_id)).sort(byName)}}
+ const on=new Set((crew||[]).map(x=>x.user_id)),leads=new Set((crew||[]).filter(x=>x.is_lead).map(x=>x.user_id)),byName=(a,b)=>(profCache[a.user_id]?.display_name||'').localeCompare(profCache[b.user_id]?.display_name||'');
+ const byLead=(a,b)=>(leads.has(b.user_id)-leads.has(a.user_id))||byName(a,b),isAdmin=mine.role!=='member',isLead=leads.has(me.id);
+ return {j,coName:j.companies?.name||'Company',isAdmin,isLead,canRun:isAdmin||isLead,crew:(mem||[]).filter(m=>on.has(m.user_id)).map(m=>({...m,is_lead:leads.has(m.user_id)})).sort(byLead),others:(mem||[]).filter(m=>!on.has(m.user_id)).sort(byName)}}
 function renderJob(id){const c=jobCache[id];top.innerHTML=backTop('Back',c?c.j.name:'Job',c?'#co-'+c.j.company_id:'#crew');
  if(!cloud){view.innerHTML=notReady;return}
  if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
@@ -1007,21 +1008,27 @@ function renderJob(id){const c=jobCache[id];top.innerHTML=backTop('Back',c?c.j.n
   if(!x){view.innerHTML='<div class="empty"><b>This job isn\'t available</b>It may have been deleted, or you were taken off it.</div>';return}
   jobCache[id]=x;top.innerHTML=backTop('Back',x.j.name,'#co-'+x.j.company_id);fillJob(id)})}
 async function refreshJob(id){const x=await loadJob(id);if(location.hash!=='#job-'+id)return;if(!x){location.hash='#crew';return}jobCache[id]=x;const h1=top.querySelector('h1');if(h1)h1.textContent=x.j.name;fillJob(id)}
-function fillJob(id){const c=jobCache[id],body=document.getElementById('jobBody');if(!c||!body)return;const {j,isAdmin,crew,others}=c,onIt=crew.some(m=>m.user_id===me.id);
- const sub=m=>[m.job_title||profCache[m.user_id]?.trade||'',m.role==='owner'?'Owner':m.role==='admin'?'Manager':''].filter(Boolean).map(esc).join(' · ');
+function fillJob(id){const c=jobCache[id],body=document.getElementById('jobBody');if(!c||!body)return;const {j,isAdmin,isLead,canRun,crew,others}=c,onIt=crew.some(m=>m.user_id===me.id);
+ const sub=m=>[m.is_lead?'Job lead':'',m.job_title||profCache[m.user_id]?.trade||'',m.role==='owner'?'Owner':m.role==='admin'?'Manager':''].filter(Boolean).map(esc).join(' · ');
+ const crewActs=m=>{let a='';const u=esc(m.user_id);
+  if(isAdmin)a+=`<button class="btn sm" data-j="lead" data-u="${u}">${m.is_lead?'Not lead':'Make lead'}</button>`;
+  if(isAdmin||(isLead&&!m.is_lead&&m.user_id!==me.id))a+=`<button class="btn warn sm" data-j="rm" data-u="${u}">Remove</button>`;
+  return a};
  const prow=(m,act)=>`<div class="person"><span class="av">${initial(profCache[m.user_id]?.display_name)}</span><span class="nm"><b>${esc(profCache[m.user_id]?.display_name||'Someone')}${m.user_id===me.id?' (you)':''}</b>${sub(m)?`<small>${sub(m)}</small>`:''}</span>${act?`<span class="acts">${act}</span>`:''}</div>`;
  let h=`<p class="sub">${esc(c.coName)}${j.status==='done'?' <span class="role">Finished</span>':''}</p>`;
  if(j.details)h+=`<p class="jdet">${esc(j.details)}</p>`;
  h+=`<div class="btns" style="margin:4px 0 4px"><button class="btn pri sm" data-j="send" data-k="material">Send material list to crew</button><button class="btn sm" data-j="send" data-k="todo">Make to-do checklist</button></div>`;
- h+=`<div class="grp">Crew on this job (${crew.length})</div>`+(crew.length?crew.map(m=>prow(m,isAdmin?`<button class="btn warn sm" data-j="rm" data-u="${esc(m.user_id)}">Remove</button>`:'')).join(''):`<p class="note">No one on this job yet.${isAdmin?' Add people below.':''}</p>`);
- if(isAdmin){
+ if(isLead&&!isAdmin)h+=`<p class="note">You're the job lead. You can add people to this job, take crew off it and change its details.</p>`;
+ h+=`<div class="grp">Crew on this job (${crew.length})</div>`+(crew.length?crew.map(m=>prow(m,crewActs(m))).join(''):`<p class="note">No one on this job yet.${canRun?' Add people below.':''}</p>`);
+ if(isAdmin&&crew.length&&!crew.some(m=>m.is_lead))h+=`<p class="note">Tip: tap Make lead on someone so they can add crew to this job themselves.</p>`;
+ if(canRun){
   h+=`<div class="grp" style="display:flex;justify-content:space-between;align-items:center">Add crew${others.length>1?'<button class="btn sm" data-j="addall" style="min-height:36px">Add everyone</button>':''}</div>`;
   h+=others.length?(others.length>6?`<input class="pplq" id="jobQ" type="search" placeholder="Find someone" autocomplete="off" style="margin-bottom:10px" value="${esc(jobQv)}">`:'')+`<div id="jobOthers">${others.map(m=>prow(m,`<button class="btn pri sm" data-j="add" data-u="${esc(m.user_id)}">Add</button>`)).join('')}</div>`
    :'<p class="note">Everyone in the company is on this job.</p>';
   h+=`<div class="grp">Job details</div><form class="form" id="jobEdit"><label>Job name<input id="jeName" maxlength="80" value="${esc(j.name)}" required></label><label>Address or notes<textarea id="jeDet" rows="2" maxlength="300" placeholder="e.g. 412 Oak St. Gate code 4411">${esc(j.details||'')}</textarea></label><button class="btn" type="submit">Save details</button></form>`;
-  h+=jobConfirmDel===id?`<div class="confirm" style="margin-top:14px"><b style="flex:1">Delete ${esc(j.name)}? Checklists already sent stay.</b><button class="btn warn" data-j="delyes">Yes, delete</button><button class="btn" data-j="delno">Keep</button></div>`
+  if(isAdmin)h+=jobConfirmDel===id?`<div class="confirm" style="margin-top:14px"><b style="flex:1">Delete ${esc(j.name)}? Checklists already sent stay.</b><button class="btn warn" data-j="delyes">Yes, delete</button><button class="btn" data-j="delno">Keep</button></div>`
    :`<div class="btns" style="margin-top:14px"><button class="btn" data-j="status">${j.status==='done'?'Reopen job':'Mark job finished'}</button><button class="btn warn" data-j="delask">Delete job…</button></div>`}
- else if(onIt)h+=`<div class="grp">&nbsp;</div><button class="btn warn" data-j="leave">Leave this job</button>`;
+ if(onIt&&!isAdmin)h+=`<div class="grp">&nbsp;</div><button class="btn warn" data-j="leave">Leave this job</button>`;
  body.innerHTML=h;filterJobQ()}
 function filterJobQ(){const q=(document.getElementById('jobQ')?.value||'').trim().toLowerCase();document.querySelectorAll('#jobOthers .person').forEach(p=>p.hidden=!!q&&!p.textContent.toLowerCase().includes(q))}
 async function jobAct(b){const a=b.dataset.j,id=location.hash.slice(5),c=jobCache[id];if(!c)return;let r;
@@ -1034,6 +1041,9 @@ async function jobAct(b){const a=b.dataset.j,id=location.hash.slice(5),c=jobCach
   const e=nope(await cloud.from('job_members').delete().eq('job_id',id).eq('user_id',u).select('user_id'));if(e){b.disabled=false;return toast(friendly(e))}
   if(a==='leave'){delete jobCache[id];toast('You left '+c.j.name);location.hash='#co-'+c.j.company_id;return}
   toast((profCache[u]?.display_name||'They')+' taken off this job');return refreshJob(id)}
+ if(a==='lead'){const u=b.dataset.u,on=!c.crew.find(m=>m.user_id===u)?.is_lead;b.disabled=true;
+  const e=nope(await cloud.from('job_members').update({is_lead:on}).eq('job_id',id).eq('user_id',u).select('user_id'));if(e){b.disabled=false;return toast(friendly(e))}
+  const nm=profCache[u]?.display_name||'They';toast(on?nm+' is now the job lead. They can add crew to this job.':nm+' is no longer a job lead');return refreshJob(id)}
  if(a==='status'){const s=c.j.status==='done'?'active':'done';b.disabled=true;
   const e=nope(await cloud.from('company_jobs').update({status:s}).eq('id',id).select('id'));if(e){b.disabled=false;return toast(friendly(e))}
   toast(s==='done'?'Job marked finished. It moved to Finished jobs.':'Job reopened');return refreshJob(id)}
@@ -1053,8 +1063,8 @@ view.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='jobNew'&&f.
   toast(name+' added. Now add the crew.');location.hash='#job-'+data.id;return}
  const id=location.hash.slice(5),name=document.getElementById('jeName').value.replace(/\s+/g,' ').trim().slice(0,80),details=document.getElementById('jeDet').value.trim().slice(0,300)||null;
  if(!name)return toast('Give the job a name.');busy(f,true,'Saving…');
- const r=await cloud.from('company_jobs').update({name,details}).eq('id',id).select('id');busy(f,false);
- if(r.error||!r.data?.length)return toast(friendly(r.error||'You can\'t do that here. Refresh and try again.'));toast('Job details saved');refreshJob(id)});
+ const r=await cloud.rpc('set_job_details',{j:id,n:name,d:details});busy(f,false);
+ if(r.error)return toast(friendly(r.error));toast('Job details saved');refreshJob(id)});
 function tickPeople(ids){let n=0;document.querySelectorAll('[data-sp]').forEach(x=>{if(ids.includes(x.dataset.sp)){if(!x.checked)n++;x.checked=true;sendState.people.add(x.dataset.sp)}});return n}
 
 const clCache={},clSum={material:null,todo:null};let clPoll=null,clConfirmDel=null,sendState=null;
