@@ -824,7 +824,9 @@ function renderCrew(){top.innerHTML=boltSvg+'<h1>Crew</h1>'+acctBtn();
   <div class="grp">Have an invite code?</div>${pendingJoin()?'<p class="note" style="margin:0 0 4px">You opened an invite link. Tap <b>Join</b> to join the company.</p>':''}
   <form class="custom" id="crJoin" style="margin-top:0"><input id="crCode" maxlength="12" placeholder="e.g. K7QP-3MXD" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(pendingJoin())}" style="flex:1 1 160px;text-transform:uppercase;letter-spacing:1px"><button class="btn pri" type="submit">Join</button></form>
   <div class="grp">Find people</div><input class="pplq" id="pplQ" type="search" placeholder="Search by name" autocomplete="off">
-  <div id="pplRes" style="margin-top:10px"></div>`;
+  <div id="pplRes" style="margin-top:10px"></div>
+  <div class="grp">Invite someone to JobWire</div><form class="custom" id="crTx" style="margin-top:0"><input id="crPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="24" placeholder="Phone number (optional)" style="flex:1 1 200px"><button class="btn pri" type="submit">Text invite</button></form>
+  <p class="note" style="margin-top:-8px">Texts them a link to the app. To put them in your company too, use Invite by text on the company's page.</p>`;
  fillCrew();loadCompanies().then(fillCrew);loadInvites()}
 function fillCrew(){if(location.hash!=='#crew')return;const inv=document.getElementById('crInv'),cos=document.getElementById('crCos');if(!inv||!cos)return;
  inv.innerHTML=invites.length?'<div class="grp">Invites</div>'+invites.map(i=>`<div class="person"><span class="av co">${initial(i.companies.name)}</span>
@@ -895,6 +897,8 @@ function fillCompany(id){const c=crewCache[id];const body=document.getElementByI
  if(c.isAdmin&&!adm.dataset.ready){adm.dataset.ready='1';adm.innerHTML=`<div class="grp">Invite by name</div><input class="pplq" id="coQ" type="search" placeholder="Search by name" autocomplete="off" data-co="${esc(id)}"><div id="coRes" style="margin-top:10px"></div>
   <div class="grp">Invite by email</div><form class="custom" id="coEm" data-co="${esc(id)}" style="margin-top:0"><input id="coEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="their.email@gmail.com" style="flex:1 1 200px"><button class="btn pri" type="submit">Invite</button></form>
   <p class="note" style="margin-top:-8px">They'll see the invite when they sign in to JobWire with Google using that email. Your email app opens so you can send them the link.</p>
+  <div class="grp">Invite by text</div><form class="custom" id="coTx" data-co="${esc(id)}" style="margin-top:0"><input id="coPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="24" placeholder="Phone number (optional)" style="flex:1 1 200px"><button class="btn pri" type="submit">Text invite</button></form>
+  <p class="note" style="margin-top:-8px">Your texting app opens with a link that gets them into JobWire and ${esc(c.co.name)}. Leave the number blank to pick someone from your contacts.</p>
   <div class="grp">Invite code</div><div id="coCode"></div><div id="coPend"></div>`}
  const cb=document.getElementById('coCode');if(cb){const k=c.co.join_code,link=k?joinLink(k):'';
   cb.innerHTML=k?`<div class="codebox"><code>${esc(k)}</code><span class="note" style="margin:0;flex:1 1 180px">Anyone who enters this code in their Crew tab, or opens the link, joins ${esc(c.co.name)}.</span>
@@ -912,7 +916,23 @@ view.addEventListener('change',e=>{if(e.target.id!=='tSel')return;const o=docume
 async function refreshCo(id){const x=await loadCompany(id);if(x){crewCache[id]=x;fillCompany(id)}else if(location.hash==='#co-'+id)location.hash='#crew'}
 
 /* ---------- crew and account events ---------- */
-view.addEventListener('submit',async e=>{const f=e.target;if(!['acProf','acEdit','acDel','crNew','coRen','crJoin','coEm'].includes(f.id))return;e.preventDefault();
+const isPhone=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
+function cleanPhone(v){const t=(v||'').trim();if(!t)return '';const n=(t.startsWith('+')?'+':'')+t.replace(/\D/g,'');return n.replace(/\D/g,'').length>=7&&n.replace(/\D/g,'').length<=15?n:null}
+function openText(num,body){const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
+ const href='sms:'+num+(ios?'&':'?')+'body='+encodeURIComponent(body);
+ if(!isPhone()){(navigator.clipboard?.writeText(body)||Promise.reject()).then(()=>toast('Invite copied. Paste it into a text message.'),()=>toast(body));return}
+ setTimeout(()=>{location.href=href},350)}
+async function textInvite(f){const inp=f.querySelector('input[type=tel]'),num=cleanPhone(inp.value);
+ if(num===null)return toast('Check the phone number, or leave it blank to pick a contact.');
+ const from=myProfile?myProfile.first_name||myProfile.display_name:'',app=location.origin+location.pathname;
+ if(f.id==='crTx'){inp.value='';if(isPhone())toast('Opening your texting app…');
+  return openText(num,`Hey${from?', it\'s '+from:''}. I'm using JobWire for material lists, to-dos and our crew. It's free, just open ${app} and sign in with Google.`)}
+ const id=f.dataset.co,c=crewCache[id];if(!c)return;let k=c.co.join_code;
+ if(!k){busy(f,true,'Getting link…');const {data,error}=await cloud.rpc('make_join_code',{c:id});busy(f,false);if(error)return toast(friendly(error));k=data;c.co.join_code=k;fillCompany(id)}
+ inp.value='';if(isPhone())toast('Opening your texting app…');
+ openText(num,`Hey${from?', it\'s '+from:''}. Join ${c.co.name} on JobWire so you get our material lists, to-dos and jobs: ${joinLink(k)}\nSign in with Google and you're in. Or enter code ${k} in the Crew tab.`)}
+view.addEventListener('submit',async e=>{const f=e.target;if(!['acProf','acEdit','acDel','crNew','coRen','crJoin','coEm','coTx','crTx'].includes(f.id))return;e.preventDefault();
+ if(f.id==='coTx'||f.id==='crTx')return textInvite(f);
  if(f.id==='acProf')return saveProfile(f,true);if(f.id==='acEdit')return saveProfile(f,false);if(f.id==='acDel')return deleteAccount(f);
  if(f.id==='crJoin'){const code=document.getElementById('crCode').value.trim();if(!code)return;busy(f,true,'Joining…');
   const {data,error}=await cloud.rpc('join_with_code',{code});busy(f,false);
