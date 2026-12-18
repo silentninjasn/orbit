@@ -117,6 +117,8 @@ nav.tabs i{position:absolute;top:4px;left:calc(50% + 6px);background:var(--acc);
 .empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
 .custom{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .codebox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 8px}.prog .bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}.prog b{font-size:14px;white-space:nowrap}
+.task small.by{display:block;color:var(--mute);font-size:13px;text-decoration:none;margin-top:2px}.task.done small.by{text-decoration:none}.task.pick span b{display:block;font-weight:600}.task.pick span small{display:block;color:var(--mute);font-size:13px}
 .codebox code{font:700 26px ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;color:var(--ink)}
 .custom input{font:16px Geist,system-ui;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 #cName{flex:1 1 180px}#cQty{width:80px}
@@ -154,6 +156,9 @@ img.pic{object-fit:cover;display:block}
 .form input,.form select,.pplq{font:16px Geist,system-ui;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .form input:focus,.pplq:focus{outline:2px solid var(--acc);border-color:transparent}
 .form .btn{width:100%}
+.form textarea{font:16px Geist,system-ui;line-height:1.45;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;resize:vertical}.form textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.form label.task{display:flex;font-size:16px;font-weight:500;color:var(--ink);margin:0 0 8px;background:var(--bg)}.form label.task input{width:26px;padding:0}.form .btn.sm#sAll{width:auto;flex:none}
+.task.cli.done>span{text-decoration:none;color:var(--ink)}.task.cli.done .t{text-decoration:line-through;color:var(--mute)}
 .seg{display:flex;gap:6px;margin-bottom:12px}
 .seg button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 15px Geist,system-ui;cursor:pointer}
 .seg button.on{background:var(--card);color:var(--ink);border-color:var(--acc)}
@@ -613,14 +618,16 @@ const wireRef=`<div class="ref"><h3>Color code</h3><div class="scroll"><table><t
 const view=document.getElementById('view'),top=document.getElementById('top'),qIn=document.getElementById('q'),sb=document.getElementById('searchBox');
 const boltSvg='<svg class="bolt" viewBox="0 0 64 64">'+D.bolt()+'</svg>';
 function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase();
- const crewish=h==='crew'||h.startsWith('co-');
- document.getElementById('tabList').classList.toggle('on',h==='list');document.getElementById('tabTodo').classList.toggle('on',h==='todo');document.getElementById('tabCrew').classList.toggle('on',crewish);document.getElementById('tabCat').classList.toggle('on',h!=='list'&&h!=='todo'&&!crewish&&h!=='account');
- sb.hidden=h==='list'||h==='todo'||crewish||h==='account';
- if(!cloud&&(h==='account'||h==='crew'||h.startsWith('co-'))){location.replace('#');return}
+ const crewish=h==='crew'||h.startsWith('co-'),clK=h.startsWith('cl-')?(clCache[h.slice(3)]?.l.kind||''):h.startsWith('send-')?h.slice(5):'',isList=h==='list'||clK==='material',isTodo=h==='todo'||clK==='todo',clish=h.startsWith('cl-')||h.startsWith('send-');
+ document.getElementById('tabList').classList.toggle('on',isList);document.getElementById('tabTodo').classList.toggle('on',isTodo);document.getElementById('tabCrew').classList.toggle('on',crewish);document.getElementById('tabCat').classList.toggle('on',!isList&&!isTodo&&!clish&&!crewish&&h!=='account');
+ sb.hidden=h==='list'||h==='todo'||crewish||clish||h==='account';
+ if(!cloud&&(h==='account'||h==='crew'||h.startsWith('co-')||clish)){location.replace('#');return}
  if(gate())return;
  if(h==='account')return renderAccount();
  if(h==='crew')return renderCrew();
  if(h.startsWith('co-'))return renderCompany(h.slice(3));
+ if(h.startsWith('cl-'))return renderChecklist(h.slice(3));
+ if(h==='send-material'||h==='send-todo')return renderSend(h.slice(5));
  if(h==='list')return renderList();
  if(h==='todo')return renderTodo();
  if(q)return renderSearch(q);
@@ -634,7 +641,7 @@ function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase(
  <a class="tile" href="#todo"><svg class="pic" viewBox="0 0 64 64"><rect x="10" y="6" width="44" height="52" rx="5" fill="url(#gW)" stroke="#43474e" stroke-width="1.2"/><rect x="17" y="16" width="9" height="9" rx="2" fill="#ff4f00"/><path d="m19 20.5 2 2 3.5-4" stroke="#fff" stroke-width="2" fill="none"/><rect x="17" y="31" width="9" height="9" rx="2" fill="none" stroke="#43474e" stroke-width="1.6"/><path d="M31 20.5h16M31 35.5h16M31 49h12" stroke="#43474e" stroke-width="2.4" stroke-linecap="round"/><rect x="17" y="45" width="9" height="9" rx="2" fill="none" stroke="#43474e" stroke-width="1.6"/></svg><b>To Do</b><span>${(()=>{const o=st.todo.filter(t=>!t.done).length;return o?o+' open':'Nothing to do'})()}</span></a></div>`}
 function renderTodo(){top.innerHTML=boltSvg+'<h1>To Do</h1>'+acctBtn();const open=st.todo.filter(t=>!t.done),done=st.todo.filter(t=>t.done);
  const row=t=>{const i=st.todo.indexOf(t);return `<label class="task${t.done?' done':''}"><input type="checkbox" data-ti="${i}"${t.done?' checked':''}><span>${esc(t.text)}</span><button class="x" data-tdel="${i}" aria-label="Delete">×</button></label>`};
- view.innerHTML=`<form class="custom" id="todoF" style="margin-top:0"><input id="tText" placeholder="Add a task, e.g. pull wire to panel LP-2" style="flex:1 1 200px"><button class="btn pri" type="submit">Add</button></form>
+ view.innerHTML=`${clBox('todo')}<form class="custom" id="todoF" style="margin-top:0"><input id="tText" placeholder="Add a task, e.g. pull wire to panel LP-2" style="flex:1 1 200px"><button class="btn pri" type="submit">Add</button></form>
  ${st.todo.length?'':`<div class="empty"><b>Nothing to do yet</b>Add tasks above, then tick them off as you finish.</div>`}
  ${open.length?`<div class="grp">To do · ${open.length}</div>`+open.map(row).join(''):''}
  ${done.length?`<div class="grp" style="display:flex;justify-content:space-between;align-items:center">Done · ${done.length}<button class="btn warn" id="clrDone" style="min-height:40px;padding:4px 12px">Clear done</button></div>`+done.map(row).join(''):''}`}
@@ -652,7 +659,7 @@ function renderList(){top.innerHTML=boltSvg+'<h1>My List</h1>'+acctBtn();
  else{CATS.forEach(c=>{const ks=keys.filter(k=>PART[k.split('|')[0]].cat===c).sort((a,b)=>{const pa=PART[a.split('|')[0]],pb=PART[b.split('|')[0]];return c.parts.indexOf(pa)-c.parts.indexOf(pb)||pa.sizes.indexOf(a.split('|')[1])-pb.sizes.indexOf(b.split('|')[1])});
   if(!ks.length)return;body+=`<div class="grp">${esc(c.name)}</div>`+ks.map(k=>{const [id,sz]=k.split('|'),pt=PART[id];return `<div class="li">${picFor(pt)}<span class="nm"><b>${esc(nm(pt))}</b><small>${esc(sz)}</small></span>${qtyCtl(k,st.items[k])}<button class="x" data-del="${esc(k)}" aria-label="Remove">×</button></div>`}).join('')});
   if(st.custom.length)body+='<div class="grp">Other items</div>'+st.custom.map((c,i)=>`<div class="li">${pic('bolt')}<span class="nm"><b>${esc(c.name)}</b><small>Custom</small></span><div class="qty"><button class="cminus" data-i="${i}">−</button><input inputmode="numeric" data-ci="${i}" value="${c.qty||''}" class="has"><button class="plus cplus" data-i="${i}">+</button></div><button class="x" data-cdel="${i}" aria-label="Remove">×</button></div>`).join('')}
- view.innerHTML=`<div class="listhead"><input id="job" placeholder="Job name / location (optional)" value="${esc(st.job)}"><button class="btn pri" id="copy">Copy list</button><button class="btn warn" id="clear">Clear</button></div>
+ view.innerHTML=`${clBox('material')}<div class="listhead"><input id="job" placeholder="Job name / location (optional)" value="${esc(st.job)}"><button class="btn pri" id="copy">Copy list</button><button class="btn warn" id="clear">Clear</button></div>
  <p class="sync">${esc(syncMsg)}</p>${confirmClear?`<div class="confirm"><b style="flex:1">Clear every item from the list?</b><button class="btn warn" id="yesClear">Yes, clear</button><button class="btn" id="noClear">Keep</button></div>`:''}
  ${body}<form class="custom" id="customF"><input id="cName" placeholder="Add something not in the catalogue"><input id="cQty" inputmode="numeric" placeholder="Qty"><button class="btn" type="submit">Add</button></form>`}
 function listText(){let t='MATERIAL LIST'+(st.job?' - '+st.job:'')+'\n';CATS.forEach(c=>{const ks=Object.keys(st.items).filter(k=>PART[k.split('|')[0]]?.cat===c);if(!ks.length)return;t+='\n'+c.name.toUpperCase()+'\n';ks.forEach(k=>{const [id,sz]=k.split('|');t+=`${st.items[k]}  x  ${sz} ${nm(PART[id])}\n`})});if(st.custom.length){t+='\nOTHER\n';st.custom.forEach(c=>t+=`${c.qty}  x  ${c.name}\n`)}return t}
@@ -937,6 +944,123 @@ view.addEventListener('click',async e=>{
  if(c==='nodelco'){confirmCo=null;fillCompany(location.hash.slice(4));return}
  if(c==='delco'){error=did(await cloud.from('companies').delete().eq('id',co).select('id'));if(!error){confirmCo=null;delete crewCache[co];await loadCompanies();toast('Company deleted');location.hash='#crew';return}}
  b.disabled=false;if(error)toast(friendly(error))});
+
+/* ================= shared checklists (material + to-do) ================= */
+const clCache={},clSum={material:null,todo:null};let clPoll=null,clConfirmDel=null,sendState=null;
+const KIND_NAME={material:'material checklist',todo:'to-do checklist'};
+const clTime=t=>{if(!t)return '';const d=new Date(t),now=new Date();const same=d.toDateString()===now.toDateString();
+ return same?d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):d.toLocaleDateString([],{month:'short',day:'numeric'})+', '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+async function loadChecklistSummaries(kind){if(!cloud||!me)return [];
+ const {data,error}=await cloud.from('shared_lists').select('id,title,kind,company_id,created_by,updated_at,companies(name)').eq('kind',kind).order('updated_at',{ascending:false}).limit(50);
+ if(error)return clSum[kind]||[];const ids=(data||[]).map(l=>l.id);let items=[];
+ if(ids.length){const r=await cloud.from('shared_list_items').select('list_id,done').in('list_id',ids);items=r.data||[]}
+ await profilesFor((data||[]).map(l=>l.created_by));
+ clSum[kind]=(data||[]).map(l=>{const its=items.filter(i=>i.list_id===l.id);return {...l,total:its.length,done:its.filter(i=>i.done).length}});return clSum[kind]}
+function clBoxHtml(kind){const L=clSum[kind];const btn=kind==='material'?'Send as checklist':'Make a checklist';
+ const head=`<div class="grp" style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">Shared checklists<a class="btn pri sm" href="#send-${kind}" style="text-decoration:none;display:inline-flex;align-items:center">${btn}</a></div>`;
+ if(!L)return head+'<p class="note">Loading…</p>';
+ if(!L.length)return head+`<p class="note">${kind==='material'?'Send your list to people in your company. They check off each item as they grab it, and everyone sees what\'s done.':'Make a checklist for people in your company. They check things off as they get them done, and everyone sees the progress.'}</p>`;
+ return head+L.map(l=>{const mine=l.created_by===me.id,all=l.total&&l.done===l.total;
+  return `<a class="person" href="#cl-${esc(l.id)}"><span class="av co">${all?'✓':esc(String(l.total-l.done))}</span><span class="nm"><b>${esc(l.title)}</b><small>${mine?'You sent this':'From '+esc(profCache[l.created_by]?.display_name||'someone')} · ${esc(l.companies?.name||'')} · ${l.done} of ${l.total} done</small></span>${chev.replace('class="chev"','class="chev" style="transform:rotate(-90deg)"')}</a>`}).join('')}
+function fillClBox(kind){const el=document.getElementById('clBox');if(el&&el.dataset.kind===kind)el.innerHTML=clBoxHtml(kind)}
+const clLoadedAt={};function clBox(kind){if(!cloud)return '';if(!clSum[kind]||Date.now()-(clLoadedAt[kind]||0)>15000){clLoadedAt[kind]=Date.now();setTimeout(()=>loadChecklistSummaries(kind).then(()=>fillClBox(kind)),0)}return `<div id="clBox" data-kind="${kind}">${clBoxHtml(kind)}</div>`}
+
+/* ----- send / make a checklist ----- */
+function defaultItems(kind){
+ if(kind==='todo')return st.todo.filter(t=>!t.done).map(t=>t.text).join('\n');
+ const out=[];CATS.forEach(c=>Object.keys(st.items).filter(k=>PART[k.split('|')[0]]?.cat===c).forEach(k=>{const [id,sz]=k.split('|');out.push(`${st.items[k]} x ${sz} ${nm(PART[id])}`)}));
+ st.custom.forEach(c=>out.push(`${c.qty||1} x ${c.name}`));return out.join('\n')}
+async function membersOf(coId){const {data}=await cloud.from('company_members').select('user_id,role').eq('company_id',coId);await profilesFor((data||[]).map(m=>m.user_id));
+ return (data||[]).filter(m=>m.user_id!==me.id&&profCache[m.user_id]).map(m=>profCache[m.user_id]).sort((a,b)=>a.display_name.localeCompare(b.display_name))}
+function renderSend(kind){top.innerHTML=backTop('Back',kind==='material'?'Send checklist':'Make checklist',kind==='material'?'#list':'#todo');
+ sendState={kind,people:new Set()};
+ view.innerHTML=`<p class="note">${kind==='material'?'Pick who gets this list. Each person can check items off as they grab them, and everyone sees what\'s been grabbed.':'Pick who gets this checklist. Anyone on it can check things off as they get them done, and everyone sees the progress.'}</p>
+ <form class="form" id="sendF"><label>Checklist name<input id="sTitle" maxlength="80" value="${esc(kind==='material'?(st.job||'Material list'):'To-dos')}" required></label>
+  <label>Company<select id="sCo" class="pplq" style="width:100%"><option value="">Loading…</option></select></label>
+  <div><div style="font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">Send to<button type="button" class="btn sm" id="sAll" style="min-height:36px">Select all</button></div><div id="sPeople"><p class="note">Loading…</p></div></div>
+  <label>Items, one per line<textarea id="sItems" rows="9" placeholder="${kind==='material'?'e.g. 10 x 3/4&quot; EMT conduit':'e.g. Pull wire to panel LP-2'}">${esc(defaultItems(kind))}</textarea></label>
+  <p class="msg" id="sMsg"></p><button class="btn pri" type="submit">Send checklist</button></form>`;
+ loadCompanies().then(()=>{const sel=document.getElementById('sCo');if(!sel)return;
+  if(!companies.length){view.innerHTML=`<div class="empty"><b>Join a company first</b>Checklists go to people in your company. Create one or join one in the Crew tab.<br><br><a class="btn pri" href="#crew" style="display:inline-flex;text-decoration:none">Go to Crew</a></div>`;return}
+  sel.innerHTML=companies.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');sendPeople(sel.value)})}
+async function sendPeople(coId){const box=document.getElementById('sPeople');if(!box)return;box.innerHTML='<p class="note">Loading…</p>';sendState.people=new Set();
+ const ppl=await membersOf(coId);if(document.getElementById('sCo')?.value!==coId)return;
+ box.innerHTML=ppl.length?ppl.map(p=>`<label class="task pick"><input type="checkbox" data-sp="${esc(p.id)}"><span><b>${esc(p.display_name)}</b>${p.trade?`<small>${esc(p.trade)}</small>`:''}</span></label>`).join('')
+  :'<p class="note">No one else is in this company yet. Invite people from the Crew tab first.</p>'}
+async function sendChecklist(f){const kind=sendState.kind,title=document.getElementById('sTitle').value.trim().slice(0,80),coId=document.getElementById('sCo').value;
+ const items=document.getElementById('sItems').value.split('\n').map(s=>s.trim().slice(0,200)).filter(Boolean).slice(0,300);
+ if(!title)return setMsg('sMsg','Give the checklist a name.');if(!coId)return setMsg('sMsg','Pick a company.');
+ if(!sendState.people.size)return setMsg('sMsg','Tick at least one person to send it to.');if(!items.length)return setMsg('sMsg','Add at least one item.');
+ busy(f,true,'Sending…');let listId=null;
+ try{const {data,error}=await cloud.from('shared_lists').insert({company_id:coId,created_by:me.id,kind,title}).select('id').single();if(error)throw error;listId=data.id;
+  const r1=await cloud.from('shared_list_people').insert([...sendState.people].map(u=>({list_id:listId,user_id:u})));if(r1.error)throw r1.error;
+  const r2=await cloud.from('shared_list_items').insert(items.map((t,i)=>({list_id:listId,text:t,pos:i})));if(r2.error)throw r2.error;
+  busy(f,false);toast(`Sent to ${sendState.people.size} ${sendState.people.size===1?'person':'people'}`);clSum[kind]=null;location.hash='#cl-'+listId}
+ catch(err){if(listId)await cloud.from('shared_lists').delete().eq('id',listId);busy(f,false);setMsg('sMsg',friendly(err))}}
+
+/* ----- one checklist ----- */
+async function loadChecklist(id){const {data:l}=await cloud.from('shared_lists').select('id,title,kind,company_id,created_by,created_at,companies(name)').eq('id',id).maybeSingle();if(!l)return null;
+ const [{data:ppl},{data:its}]=await Promise.all([cloud.from('shared_list_people').select('user_id,added_at').eq('list_id',id),cloud.from('shared_list_items').select('id,text,pos,done,done_by,done_at').eq('list_id',id).order('pos').order('id')]);
+ await profilesFor([l.created_by,...(ppl||[]).map(p=>p.user_id),...(its||[]).map(i=>i.done_by)]);
+ return {l,people:ppl||[],items:its||[],mine:l.created_by===me.id}}
+function renderChecklist(id){const c=clCache[id];top.innerHTML=backTop('Back',c?c.l.title:'Checklist',c&&c.l.kind==='todo'?'#todo':'#list');
+ view.innerHTML=`<div id="clBody"><p class="sub">Loading…</p></div>`;if(c)fillChecklist(id);
+ const go=()=>loadChecklist(id).then(x=>{if(location.hash!=='#cl-'+id)return;
+  if(!x){view.innerHTML='<div class="empty"><b>This checklist isn\'t available</b>It may have been deleted, or you were taken off it.</div>';return}
+  const before=clCache[id]?JSON.stringify([clCache[id].items,clCache[id].people,clCache[id].l.title]):'';clCache[id]=x;
+  if(before!==JSON.stringify([x.items,x.people,x.l.title])){const h1=top.querySelector('h1');if(h1)h1.textContent=x.l.title;const back=top.querySelector('[data-go]');if(back)back.dataset.go=x.l.kind==='todo'?'#todo':'#list';fillChecklist(id)}});
+ go();clearInterval(clPoll);clPoll=setInterval(()=>{if(location.hash!=='#cl-'+id){clearInterval(clPoll);return}if(!document.hidden&&!clBusy)go()},8000)}
+let clBusy=0;
+function fillChecklist(id){const c=clCache[id],body=document.getElementById('clBody');if(!c||!body)return;const {l,items,people,mine}=c;
+ const done=items.filter(i=>i.done).length,pct=items.length?Math.round(done/items.length*100):0,who=u=>profCache[u]?.display_name||'Someone';
+ const row=i=>`<label class="task cli${i.done?' done':''}"><input type="checkbox" data-cli="${esc(i.id)}"${i.done?' checked':''}><span><span class="t">${esc(i.text)}</span>${i.done?`<small class="by">✓ ${esc(i.done_by===me.id?'You':who(i.done_by))}${i.done_at?' · '+esc(clTime(i.done_at)):''}</small>`:''}</span>${mine?`<button class="x" data-cl="delitem" data-id="${esc(i.id)}" aria-label="Remove item">×</button>`:''}</label>`;
+ const open=items.filter(i=>!i.done),fin=items.filter(i=>i.done);
+ body.innerHTML=`<p class="sub" style="margin-bottom:6px">${mine?'You sent this':'From '+esc(who(l.created_by))} · ${esc(l.companies?.name||'')}</p>
+  <div class="prog"><div class="bar"><i style="width:${pct}%"></i></div><b>${done} of ${items.length} done</b></div>
+  ${items.length?'':'<p class="note">No items yet.</p>'}
+  ${open.length?`<div class="grp">${l.kind==='material'?'Still to grab':'Still to do'} · ${open.length}</div>`+open.map(row).join(''):(items.length?'<div class="tip" style="margin:14px 0">Everything is checked off. Nice work!</div>':'')}
+  ${fin.length?`<div class="grp">${l.kind==='material'?'Grabbed':'Done'} · ${fin.length}</div>`+fin.map(row).join(''):''}
+  ${mine?`<form class="custom" id="clAdd"><input id="clNew" maxlength="200" placeholder="Add an item" style="flex:1 1 200px"><button class="btn" type="submit">Add</button></form>`:''}
+  <div class="grp">On this checklist · ${people.length+1}</div>
+  <div class="person"><span class="av">${initial(who(l.created_by))}</span><span class="nm"><b>${esc(l.created_by===me.id?'You':who(l.created_by))}</b><small>Made this checklist</small></span></div>
+  ${people.map(p=>`<div class="person"><span class="av">${initial(who(p.user_id))}</span><span class="nm"><b>${esc(p.user_id===me.id?'You':who(p.user_id))}</b>${profCache[p.user_id]?.trade?`<small>${esc(profCache[p.user_id].trade)}</small>`:''}</span>${mine?`<span class="acts"><button class="btn warn sm" data-cl="rmperson" data-u="${esc(p.user_id)}">Remove</button></span>`:''}</div>`).join('')}
+  ${mine?`<div id="clAddP"><button class="btn" data-cl="addpeople">+ Add people</button></div>`:''}
+  <div class="grp">&nbsp;</div>
+  ${mine?(clConfirmDel===id?`<div class="confirm"><b style="flex:1">Delete this checklist for everyone?</b><button class="btn warn" data-cl="delyes">Yes, delete</button><button class="btn" data-cl="delno">Keep</button></div>`:`<button class="btn warn" data-cl="delask">Delete checklist…</button>`)
+   :`<button class="btn warn" data-cl="leave">Leave this checklist</button>`}`}
+async function clAct(b){const a=b.dataset.cl,id=location.hash.slice(4),c=clCache[id];if(!c)return;let r;
+ if(a==='delitem'){const it=c.items.find(i=>i.id===b.dataset.id);c.items=c.items.filter(i=>i.id!==b.dataset.id);fillChecklist(id);
+  r=await cloud.from('shared_list_items').delete().eq('id',b.dataset.id).select('id');if(r.error||!r.data?.length){if(it)c.items.push(it);c.items.sort((x,y)=>x.pos-y.pos);fillChecklist(id);toast(friendly(r.error||'Couldn\'t remove it'))}return}
+ if(a==='rmperson'){r=await cloud.from('shared_list_people').delete().eq('list_id',id).eq('user_id',b.dataset.u).select('user_id');if(r.error||!r.data?.length)return toast(friendly(r.error||'Couldn\'t remove them'));
+  c.people=c.people.filter(p=>p.user_id!==b.dataset.u);fillChecklist(id);toast('Removed from this checklist');return}
+ if(a==='addpeople'){const box=document.getElementById('clAddP');box.innerHTML='<p class="note">Loading…</p>';const ppl=(await membersOf(c.l.company_id)).filter(p=>!c.people.some(x=>x.user_id===p.id));
+  box.innerHTML=ppl.length?'<div class="grp">Add people</div>'+ppl.map(p=>`<div class="person"><span class="av">${initial(p.display_name)}</span><span class="nm">${who(p)}</span><span class="acts"><button class="btn pri sm" data-cl="addp" data-u="${esc(p.id)}">Add</button></span></div>`).join('')
+   :'<p class="note">Everyone in the company is already on this checklist.</p>';return}
+ if(a==='addp'){b.disabled=true;r=await cloud.from('shared_list_people').insert({list_id:id,user_id:b.dataset.u});if(r.error){b.disabled=false;return toast(friendly(r.error))}
+  c.people.push({user_id:b.dataset.u});fillChecklist(id);toast((profCache[b.dataset.u]?.display_name||'They')+' can see it now');return}
+ if(a==='delask'){clConfirmDel=id;fillChecklist(id);return}
+ if(a==='delno'){clConfirmDel=null;fillChecklist(id);return}
+ if(a==='delyes'){r=await cloud.from('shared_lists').delete().eq('id',id).select('id');if(r.error||!r.data?.length)return toast(friendly(r.error||'Couldn\'t delete it'));
+  clConfirmDel=null;delete clCache[id];clSum[c.l.kind]=null;toast('Checklist deleted');location.hash=c.l.kind==='todo'?'#todo':'#list';return}
+ if(a==='leave'){r=await cloud.from('shared_list_people').delete().eq('list_id',id).eq('user_id',me.id).select('user_id');if(r.error||!r.data?.length)return toast(friendly(r.error||'Couldn\'t leave it'));
+  delete clCache[id];clSum[c.l.kind]=null;toast('You left the checklist');location.hash=c.l.kind==='todo'?'#todo':'#list';return}}
+async function clToggle(inp){const id=location.hash.slice(4),c=clCache[id];if(!c)return;const it=c.items.find(i=>i.id===inp.dataset.cli);if(!it)return;
+ const was={done:it.done,done_by:it.done_by,done_at:it.done_at};it.done=inp.checked;it.done_by=inp.checked?me.id:null;it.done_at=inp.checked?new Date().toISOString():null;clBusy++;fillChecklist(id);
+ const r=await cloud.from('shared_list_items').update({done:it.done}).eq('id',it.id).select('id,done,done_by,done_at');clBusy--;
+ if(r.error||!r.data?.length){Object.assign(it,was);fillChecklist(id);return toast(friendly(r.error||'Couldn\'t save that. Check your connection.'))}
+ Object.assign(it,r.data[0]);fillChecklist(id)}
+view.addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(b){e.preventDefault();clAct(b);return}
+ if(e.target.closest('#sAll')){e.preventDefault();const boxes=[...document.querySelectorAll('[data-sp]')],on=boxes.some(x=>!x.checked);boxes.forEach(x=>{x.checked=on;on?sendState.people.add(x.dataset.sp):sendState.people.delete(x.dataset.sp)})}});
+view.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.cli!==undefined)return clToggle(t);
+ if(t.dataset.sp!==undefined){t.checked?sendState.people.add(t.dataset.sp):sendState.people.delete(t.dataset.sp);return}
+ if(t.id==='sCo')sendPeople(t.value)});
+view.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='sendF'&&f.id!=='clAdd')return;e.preventDefault();
+ if(f.id==='sendF')return sendChecklist(f);
+ const id=location.hash.slice(4),c=clCache[id],inp=document.getElementById('clNew'),text=inp.value.trim().slice(0,200);if(!c||!text)return;
+ const pos=c.items.reduce((m,i)=>Math.max(m,i.pos),-1)+1;busy(f,true,'Adding…');
+ const {data,error}=await cloud.from('shared_list_items').insert({list_id:id,text,pos}).select('id,text,pos,done,done_by,done_at').single();busy(f,false);
+ if(error)return toast(friendly(error));c.items.push(data);fillChecklist(id);document.getElementById('clNew')?.focus()});
 
 badge();render();
 }
