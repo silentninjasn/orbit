@@ -170,6 +170,10 @@ a.person{cursor:pointer}a.person:hover{border-color:var(--acc)}
 .person .nm{flex:1 1 150px;min-width:0}
 .person .nm b{display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 .person .nm small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.tedit{flex:1 0 100%;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.tlab{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+.tperm{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+.tperm input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
 .person .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
 .role{display:inline-block;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--accInk);margin-left:6px;vertical-align:1px}
@@ -821,7 +825,7 @@ function fillCrew(){if(location.hash!=='#crew')return;const inv=document.getElem
   <span class="nm"><b>${esc(i.companies.name)}</b><small>Invited by ${esc(profCache[i.invited_by]?.display_name||'someone')}</small></span>
   <span class="acts"><button class="btn pri sm" data-c="accept" data-id="${esc(i.id)}">Join</button><button class="btn sm" data-c="decline" data-id="${esc(i.id)}">No thanks</button></span></div>`).join(''):'';
  cos.innerHTML=companies.length?companies.map(c=>`<a class="person" href="#co-${esc(c.id)}"><span class="av co">${initial(c.name)}</span>
-  <span class="nm"><b>${esc(c.name)}</b><small>${c.count?c.count+(c.count===1?' person':' people'):''}${c.role!=='member'?' · you\'re '+(c.role==='owner'?'the owner':'an admin'):''}</small></span>${chev.replace('class="chev"','class="chev" style="transform:rotate(-90deg)"')}</a>`).join('')
+  <span class="nm"><b>${esc(c.name)}</b><small>${c.count?c.count+(c.count===1?' person':' people'):''}${c.role!=='member'?' · you\'re '+(c.role==='owner'?'the owner':'a manager'):''}</small></span>${chev.replace('class="chev"','class="chev" style="transform:rotate(-90deg)"')}</a>`).join('')
   :'<p class="note">No company yet. Create one below, or ask your boss to invite you.</p>'}
 let searchT=null,lastQ='';
 function peopleRow(p,coId){const inCo=coId&&crewCache[coId]&&(crewCache[coId].mem.some(m=>m.user_id===p.id)||crewCache[coId].pend.some(x=>x.user_id===p.id));
@@ -841,14 +845,24 @@ async function searchPeople(q,outId,coId){const out=document.getElementById(outI
 /* ---------- one company ---------- */
 const crewCache={};
 async function loadCompany(id){const {data:co}=await cloud.from('companies').select('id,name,owner_id,join_code').eq('id',id).maybeSingle();if(!co)return null;
- const {data:mem}=await cloud.from('company_members').select('user_id,role,joined_at').eq('company_id',id);
+ const {data:mem}=await cloud.from('company_members').select('user_id,role,joined_at,job_title,can_set_titles').eq('company_id',id);
  const mine=(mem||[]).find(m=>m.user_id===me.id);if(!mine)return null;
- const isAdmin=mine.role!=='member';let pend=[],pendEmail=[];
+ const isAdmin=mine.role!=='member',canTitle=isAdmin||!!mine.can_set_titles;let pend=[],pendEmail=[];
  if(isAdmin){const [{data:p},{data:pe}]=await Promise.all([cloud.from('company_invites').select('id,user_id,created_at').eq('company_id',id),cloud.from('company_email_invites').select('id,email,created_at').eq('company_id',id).order('created_at')]);pend=p||[];pendEmail=pe||[]}
  await profilesFor([...(mem||[]).map(m=>m.user_id),...pend.map(p=>p.user_id)]);
  const rank={owner:0,admin:1,member:2};
- return {co,isAdmin,isOwner:co.owner_id===me.id,pend,pendEmail,mem:(mem||[]).sort((a,b)=>rank[a.role]-rank[b.role]||(profCache[a.user_id]?.display_name||'').localeCompare(profCache[b.user_id]?.display_name||''))}}
-let confirmCo=null;
+ return {co,isAdmin,canTitle,isOwner:co.owner_id===me.id,pend,pendEmail,mem:(mem||[]).sort((a,b)=>rank[a.role]-rank[b.role]||(profCache[a.user_id]?.display_name||'').localeCompare(profCache[b.user_id]?.display_name||''))}}
+let confirmCo=null,titleEdit=null;
+const JOB_TITLES=[['Leadership',['Owner','Master Electrician','Superintendent','Project Manager','Assistant Project Manager','General Foreman','Foreman','Lead Electrician']],
+ ['In the field',['Journeyman Electrician','Apprentice - 1st Year','Apprentice - 2nd Year','Apprentice - 3rd Year','Apprentice - 4th Year','Apprentice - 5th Year','Electrician Helper','Service Technician','Low Voltage Technician','Controls Technician','Fire Alarm Technician','Solar Installer','Lineman']],
+ ['Office',['Estimator','Office Manager','Dispatcher','Safety Manager','Purchasing']]];
+function titleEditor(c,m,id){const cur=m.job_title||'',preset=!cur||JOB_TITLES.some(g=>g[1].includes(cur));
+ const opts=JOB_TITLES.map(([g,l])=>`<optgroup label="${g}">${l.map(t=>`<option${t===cur?' selected':''}>${esc(t)}</option>`).join('')}</optgroup>`).join('');
+ let perm='';if(m.role==='admin')perm='<p class="note" style="margin:0">Managers can always change job titles.</p>';
+ else if(m.role==='member'&&c.isOwner)perm=`<label class="tperm"><input type="checkbox" id="tPerm"${m.can_set_titles?' checked':''}><span>Let them change job titles for everyone</span></label>`;
+ return `<div class="tedit"><label class="tlab">Job title<select id="tSel" class="pplq"><option value=""${cur?'':' selected'}>No job title</option>${opts}<option value="__other"${preset?'':' selected'}>Other (type it)…</option></select></label>
+  <input id="tOther" class="pplq" maxlength="40" placeholder="Type a job title" value="${preset?'':esc(cur)}"${preset?' hidden':''}>${perm}
+  <div class="btns"><button class="btn pri sm" data-c="savetitle" data-u="${esc(m.user_id)}" data-co="${esc(id)}">Save</button><button class="btn sm" data-c="canceltitle" data-co="${esc(id)}">Cancel</button></div></div>`}
 function renderCompany(id){const c=crewCache[id];top.innerHTML=backTop('Crew',c?c.co.name:'Company','#crew');
  if(!cloud){view.innerHTML=notReady;return}
  if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
@@ -860,10 +874,12 @@ function renderCompany(id){const c=crewCache[id];top.innerHTML=backTop('Crew',c?
 function fillCompany(id){const c=crewCache[id];const body=document.getElementById('coBody');if(!c||!body)return;
  body.innerHTML=`<p class="sub">${c.mem.length} ${c.mem.length===1?'person':'people'} in ${esc(c.co.name)}</p>`+c.mem.map(m=>{const p=profCache[m.user_id],you=m.user_id===me.id;
   let acts='';
+  if(c.canTitle&&(m.role!=='owner'||c.isOwner))acts+=`<button class="btn sm" data-c="title" data-u="${esc(m.user_id)}" data-co="${esc(id)}">${m.job_title?'Job title':'Add job title'}</button>`;
   if(!you&&m.role!=='owner'&&(c.isOwner||(c.isAdmin&&m.role==='member'))){
-   if(c.isOwner)acts+=`<button class="btn sm" data-c="role" data-u="${esc(m.user_id)}" data-r="${m.role==='admin'?'member':'admin'}" data-co="${esc(id)}">${m.role==='admin'?'Make member':'Make admin'}</button>`;
+   if(c.isOwner)acts+=`<button class="btn sm" data-c="role" data-u="${esc(m.user_id)}" data-r="${m.role==='admin'?'member':'admin'}" data-co="${esc(id)}">${m.role==='admin'?'Make member':'Make manager'}</button>`;
    acts+=`<button class="btn warn sm" data-c="remove" data-u="${esc(m.user_id)}" data-co="${esc(id)}">Remove</button>`}
-  return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${p?`<b>${esc(p.display_name)}${you?' (you)':''}${m.role!=='member'?`<span class="role">${m.role}</span>`:''}</b>${p.trade?`<small>${esc(p.trade)}</small>`:''}`:who(null)}</span>${acts?`<span class="acts">${acts}</span>`:''}</div>`}).join('');
+  const sub=[m.job_title||p?.trade||'',m.role==='member'&&m.can_set_titles?'Can change job titles':''].filter(Boolean);
+  return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${p?`<b>${esc(p.display_name)}${you?' (you)':''}${m.role!=='member'?`<span class="role">${m.role==='admin'?'manager':m.role}</span>`:''}</b>${sub.length?`<small>${sub.map(esc).join(' · ')}</small>`:''}`:who(null)}</span>${acts?`<span class="acts">${acts}</span>`:''}${titleEdit===m.user_id&&c.canTitle?titleEditor(c,m,id):''}</div>`}).join('');
  const adm=document.getElementById('coAdmin');
  if(c.isAdmin&&!adm.dataset.ready){adm.dataset.ready='1';adm.innerHTML=`<div class="grp">Invite by name</div><input class="pplq" id="coQ" type="search" placeholder="Search by name" autocomplete="off" data-co="${esc(id)}"><div id="coRes" style="margin-top:10px"></div>
   <div class="grp">Invite by email</div><form class="custom" id="coEm" data-co="${esc(id)}" style="margin-top:0"><input id="coEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="their.email@gmail.com" style="flex:1 1 200px"><button class="btn pri" type="submit">Invite</button></form>
@@ -881,6 +897,7 @@ function fillCompany(id){const c=crewCache[id];const body=document.getElementByI
   ${confirmCo===id?`<div class="confirm"><b style="flex:1">Delete ${esc(c.co.name)} for everyone?</b><button class="btn warn" data-c="delco" data-co="${esc(id)}">Yes, delete</button><button class="btn" data-c="nodelco">Keep</button></div>`
    :`<button class="btn warn" data-c="askdelco" data-co="${esc(id)}">Delete company…</button>`}`
   :`<button class="btn warn" data-c="leave" data-co="${esc(id)}">Leave ${esc(c.co.name)}</button>`)}
+view.addEventListener('change',e=>{if(e.target.id!=='tSel')return;const o=document.getElementById('tOther');if(!o)return;o.hidden=e.target.value!=='__other';if(!o.hidden)o.focus()});
 async function refreshCo(id){const x=await loadCompany(id);if(x){crewCache[id]=x;fillCompany(id)}else if(location.hash==='#co-'+id)location.hash='#crew'}
 
 /* ---------- crew and account events ---------- */
@@ -930,6 +947,14 @@ view.addEventListener('click',async e=>{
  if(c==='offcode'){b.disabled=true;const {error}=await cloud.rpc('clear_join_code',{c:co});b.disabled=false;if(error)return toast(friendly(error));
   if(crewCache[co])crewCache[co].co.join_code=null;fillCompany(co);toast('Invite code turned off');return}
  if(c==='invite')return invite(b.dataset.u,co,b);
+ if(c==='title'){titleEdit=titleEdit===b.dataset.u?null:b.dataset.u;fillCompany(co);const s=document.getElementById('tSel');if(s)s.focus();return}
+ if(c==='canceltitle'){titleEdit=null;fillCompany(co);return}
+ if(c==='savetitle'){const s=document.getElementById('tSel').value,t=(s==='__other'?document.getElementById('tOther').value:s).replace(/\s+/g,' ').trim(),pm=document.getElementById('tPerm'),u=b.dataset.u;
+  if(s==='__other'&&!t)return toast('Type a job title, or pick one from the list.');
+  const m=crewCache[co]?.mem.find(x=>x.user_id===u);b.disabled=true;let r={error:null},msg=[];
+  if(!m||(m.job_title||'')!==t){r=await cloud.rpc('set_job_title',{c:co,u,t});if(!r.error)msg.push(t?'Job title saved':'Job title removed')}
+  if(!r.error&&pm&&m&&pm.checked!==!!m.can_set_titles){r=await cloud.rpc('set_title_permission',{c:co,u,allow:pm.checked});if(!r.error)msg.push(pm.checked?'They can now change job titles':'They can no longer change job titles')}
+  b.disabled=false;if(r.error)return toast(friendly(r.error));titleEdit=null;toast(msg.join('. ')||'No changes');return refreshCo(co)}
  b.disabled=true;let error=null;
  if(c==='accept'){const r=await cloud.rpc('accept_invite',{invite:b.dataset.id});error=r.error;if(!error){toast('You joined the company!');invites=invites.filter(i=>i.id!==b.dataset.id);badge();await loadCompanies();location.hash='#co-'+r.data;return}}
  // Blocked by the database rules = no rows changed (not an error from Supabase), so check what came back.
@@ -937,7 +962,7 @@ view.addEventListener('click',async e=>{
  if(c==='unemail'){error=did(await cloud.from('company_email_invites').delete().eq('id',b.dataset.id).select('id'));if(!error){toast('Email invite cancelled');return refreshCo(co)}}
  if(c==='decline'){error=did(await cloud.from('company_invites').delete().eq('id',b.dataset.id).select('id'));if(!error){invites=invites.filter(i=>i.id!==b.dataset.id);badge();fillCrew();toast('Invite declined');return}}
  if(c==='uninvite'){error=did(await cloud.from('company_invites').delete().eq('id',b.dataset.id).select('id'));if(!error){toast('Invite cancelled');return refreshCo(co)}}
- if(c==='role'){error=did(await cloud.from('company_members').update({role:b.dataset.r}).eq('company_id',co).eq('user_id',b.dataset.u).select('user_id'));if(!error){toast(b.dataset.r==='admin'?'They can now invite people':'Now a member');return refreshCo(co)}}
+ if(c==='role'){error=did(await cloud.from('company_members').update({role:b.dataset.r}).eq('company_id',co).eq('user_id',b.dataset.u).select('user_id'));if(!error){toast(b.dataset.r==='admin'?'Now a manager. They can invite people and change job titles.':'Now a member');return refreshCo(co)}}
  if(c==='remove'){error=did(await cloud.from('company_members').delete().eq('company_id',co).eq('user_id',b.dataset.u).select('user_id'));if(!error){toast('Removed from the company');return refreshCo(co)}}
  if(c==='leave'){error=did(await cloud.from('company_members').delete().eq('company_id',co).eq('user_id',me.id).select('user_id'));if(!error){delete crewCache[co];await loadCompanies();toast('You left the company');location.hash='#crew';return}}
  if(c==='askdelco'){confirmCo=co;fillCompany(co);return}
@@ -970,8 +995,8 @@ function defaultItems(kind){
  if(kind==='todo')return st.todo.filter(t=>!t.done).map(t=>t.text).join('\n');
  const out=[];CATS.forEach(c=>Object.keys(st.items).filter(k=>PART[k.split('|')[0]]?.cat===c).forEach(k=>{const [id,sz]=k.split('|');out.push(`${st.items[k]} x ${sz} ${nm(PART[id])}`)}));
  st.custom.forEach(c=>out.push(`${c.qty||1} x ${c.name}`));return out.join('\n')}
-async function membersOf(coId){const {data}=await cloud.from('company_members').select('user_id,role').eq('company_id',coId);await profilesFor((data||[]).map(m=>m.user_id));
- return (data||[]).filter(m=>m.user_id!==me.id&&profCache[m.user_id]).map(m=>profCache[m.user_id]).sort((a,b)=>a.display_name.localeCompare(b.display_name))}
+async function membersOf(coId){const {data}=await cloud.from('company_members').select('user_id,role,job_title').eq('company_id',coId);await profilesFor((data||[]).map(m=>m.user_id));
+ return (data||[]).filter(m=>m.user_id!==me.id&&profCache[m.user_id]).map(m=>({...profCache[m.user_id],job_title:m.job_title})).sort((a,b)=>a.display_name.localeCompare(b.display_name))}
 function renderSend(kind){top.innerHTML=backTop('Back',kind==='material'?'Send checklist':'Make checklist',kind==='material'?'#list':'#todo');
  sendState={kind,people:new Set()};
  view.innerHTML=`<p class="note">${kind==='material'?'Pick who gets this list. Each person can check items off as they grab them, and everyone sees what\'s been grabbed.':'Pick who gets this checklist. Anyone on it can check things off as they get them done, and everyone sees the progress.'}</p>
@@ -985,7 +1010,7 @@ function renderSend(kind){top.innerHTML=backTop('Back',kind==='material'?'Send c
   sel.innerHTML=companies.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');sendPeople(sel.value)})}
 async function sendPeople(coId){const box=document.getElementById('sPeople');if(!box)return;box.innerHTML='<p class="note">Loading…</p>';sendState.people=new Set();
  const ppl=await membersOf(coId);if(document.getElementById('sCo')?.value!==coId)return;
- box.innerHTML=ppl.length?ppl.map(p=>`<label class="task pick"><input type="checkbox" data-sp="${esc(p.id)}"><span><b>${esc(p.display_name)}</b>${p.trade?`<small>${esc(p.trade)}</small>`:''}</span></label>`).join('')
+ box.innerHTML=ppl.length?ppl.map(p=>`<label class="task pick"><input type="checkbox" data-sp="${esc(p.id)}"><span><b>${esc(p.display_name)}</b>${p.job_title||p.trade?`<small>${esc(p.job_title||p.trade)}</small>`:''}</span></label>`).join('')
   :'<p class="note">No one else is in this company yet. Invite people from the Crew tab first.</p>'}
 async function sendChecklist(f){const kind=sendState.kind,title=document.getElementById('sTitle').value.trim().slice(0,80),coId=document.getElementById('sCo').value;
  const items=document.getElementById('sItems').value.split('\n').map(s=>s.trim().slice(0,200)).filter(Boolean).slice(0,300);
