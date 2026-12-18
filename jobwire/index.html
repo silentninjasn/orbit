@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -88,6 +88,15 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card
 nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600;position:relative}
 nav.tabs a.on{color:var(--accInk)}
 nav.tabs a[hidden]{display:none}
+nav.tabs[hidden]{display:none}
+.gate{text-align:center;padding:36px 8px 24px;display:grid;gap:14px;justify-items:center}
+.gate h2{margin:0;font-size:26px}
+.gate .note{max-width:340px;margin:0}
+.gate .note.small{font-size:13px}
+.bolt.big{width:84px;height:84px}
+.btn.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;width:100%;max-width:340px;background:#fff;color:#1f1f1f;border:0;font-weight:700;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:340px){.two{grid-template-columns:1fr}}
 nav.tabs svg{width:26px;height:26px}
 nav.tabs i{position:absolute;top:4px;left:calc(50% + 6px);background:var(--acc);color:#fff;font-style:normal;font-size:12px;border-radius:99px;padding:0 6px;min-width:20px;text-align:center}
 .listhead{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -174,7 +183,7 @@ a.person{cursor:pointer}a.person:hover{border-color:var(--acc)}
 
 <header><div class="wrap">
   <div class="top" id="top"></div>
-  <div class="search" id="searchBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Search any part: LB, strap, 3/4 coupling…" autocomplete="off"></div>
+  <div class="search" id="searchBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Search any part: LB, strap, 3/4 couplingâ€¦" autocomplete="off"></div>
 </div></header>
 <main><div class="wrap" id="view"></div></main>
 <nav class="tabs">
@@ -307,9 +316,9 @@ const AWG=['14','12','10','8','6','4','3','2','1','1/0','2/0','3/0','4/0','250 k
 const ROD=['1/4"','3/8"','1/2"'];
 const p=(id,name,kind,sizes,desc,o={},grp)=>({id,name,kind,sizes,desc,o,grp});
 const CATS=[
-{id:'emt',name:'EMT',pic:['conduit'],tip:'<b>Code:</b> strap within 3 ft of every box/fitting and every 10 ft. Max 360° of bends between pull points. Use compression fittings in wet or damp locations.',parts:[
+{id:'emt',name:'EMT',pic:['conduit'],tip:'<b>Code:</b> strap within 3 ft of every box/fitting and every 10 ft. Max 360Â° of bends between pull points. Use compression fittings in wet or damp locations.',parts:[
  p('emt-pipe','EMT conduit (10 ft stick)','conduit',E,'Thin-wall steel tube',{},'Conduit'),
- p('emt-90','EMT 90° elbow (factory)','elbow',E,'Pre-bent sweep, common on 1-1/4" and up',{},'Conduit'),
+ p('emt-90','EMT 90Â° elbow (factory)','elbow',E,'Pre-bent sweep, common on 1-1/4" and up',{},'Conduit'),
  p('emt-ssc','Set-screw connector','ssConn',E,'Dry locations, indoor',{},'Connectors'),
  p('emt-cc','Compression connector','compConn',E,'Raintight; wet or damp locations',{},'Connectors'),
  p('emt-ssc-ins','Set-screw connector, insulated throat','insConn',E,'Protects wire on pulls; #4 and larger needs bushing',{},'Connectors'),
@@ -327,11 +336,11 @@ const CATS=[
  p('emt-cad','Conduit clip to rod / wire (Caddy)','caddyClip',['1/2"','3/4"','1"'],'Snap-on clip for rod or ceiling wire',{},'Support'),
  p('emt-bsh','Plastic bushing','bushing',E,'Snaps on connector threads',{},'Bushings & nuts'),
  p('emt-ln','Locknut','locknut',E,'Steel locknut',{},'Bushings & nuts'),
- p('emt-rw','Reducing washers (pair)','washer',['3/4"→1/2"','1"→1/2"','1"→3/4"','1-1/4"→1"','2"→1-1/2"'],'Fit a small fitting to a large knockout',{},'Bushings & nuts')]},
+ p('emt-rw','Reducing washers (pair)','washer',['3/4"â†’1/2"','1"â†’1/2"','1"â†’3/4"','1-1/4"â†’1"','2"â†’1-1/2"'],'Fit a small fitting to a large knockout',{},'Bushings & nuts')]},
 {id:'rigid',name:'Rigid / IMC',pic:['rigidCoup'],tip:'<b>Tip:</b> threaded fittings are raintight. Use an Erickson to join two pipes when neither can turn.',parts:[
  p('rmc-pipe','Rigid conduit (RMC, 10 ft)','conduit',E6,'Heavy wall, threaded both ends',{band:'#d42a1f'},'Conduit'),
  p('imc-pipe','IMC conduit (10 ft)','conduit',E,'Intermediate wall, threaded',{band:'#f2c200'},'Conduit'),
- p('rmc-90','Rigid 90° elbow','elbow',E6,'Factory threaded 90',{},'Conduit'),
+ p('rmc-90','Rigid 90Â° elbow','elbow',E6,'Factory threaded 90',{},'Conduit'),
  p('rmc-k','Threaded coupling','rigidCoup',E6,'Standard rigid coupling',{},'Couplings'),
  p('rmc-er','Erickson (3-piece) coupling','erickson',E,'Join pipes that cannot turn',{},'Couplings'),
  p('rmc-un','Union','union',E,'Malleable iron union',{},'Couplings'),
@@ -350,7 +359,7 @@ const CATS=[
 {id:'pvc',name:'PVC',pic:['pvc'],tip:'<b>Tip:</b> allow expansion fittings on long outdoor runs. Glue with PVC cement; run a separate ground wire.',parts:[
  p('pvc-40','PVC Schedule 40 (10 ft)','pvc',E6,'Belled end, standard wall',{t:'SCH40'},'Conduit'),
  p('pvc-80','PVC Schedule 80 (10 ft)','pvc',E6,'Heavy wall, exposed to damage',{t:'SCH80'},'Conduit'),
- p('pvc-90','PVC 90° elbow','elbow',E6,'Standard radius 90',{f:'#a8adb3'},'Conduit'),
+ p('pvc-90','PVC 90Â° elbow','elbow',E6,'Standard radius 90',{f:'#a8adb3'},'Conduit'),
  p('pvc-k','PVC coupling','expCoup',E6,'Glue-on coupling',{},'Couplings & adapters'),
  p('pvc-ma','Male adapter (TA)','maleAd',E6,'Threads into box or hub',{},'Couplings & adapters'),
  p('pvc-fa','Female adapter','femAd',E6,'Accepts male threads',{},'Couplings & adapters'),
@@ -366,10 +375,10 @@ const CATS=[
  p('fmc-rw','Reduced-wall flex','flex',F,'Lighter wall steel flex',{},'Flex'),
  p('lfmc','Liquid-tight flex (Sealtite)','flex',F,'Jacketed, wet locations, motors',{f:'#3b3e44',s:'#0008'},'Flex'),
  p('fmc-sq','Squeeze connector, straight','squeeze',F,'For FMC',{},'Flex connectors'),
- p('fmc-sq90','Squeeze connector, 90°','lt90',F,'For FMC',{},'Flex connectors'),
+ p('fmc-sq90','Squeeze connector, 90Â°','lt90',F,'For FMC',{},'Flex connectors'),
  p('fmc-ssc','Screw-in flex connector','snapIn',F.slice(0,4),'Twist-in, small flex',{},'Flex connectors'),
  p('lt-s','Liquid-tight connector, straight','ltStraight',F,'With sealing ring',{},'Flex connectors'),
- p('lt-90','Liquid-tight connector, 90°','lt90',F,'With sealing ring',{},'Flex connectors'),
+ p('lt-90','Liquid-tight connector, 90Â°','lt90',F,'With sealing ring',{},'Flex connectors'),
  p('mc-c','MC cable','mc',['14/2','12/2','12/3','12/4','10/2','10/3','12/2/2 (2 ckt)','8/3','6/3'],'Armored cable, 250 ft coil',{},'MC cable'),
  p('mc-hcf','MC-HCF / healthcare','mc',['12/2','12/3','10/2'],'Hospital grade, ground armor',{},'MC cable'),
  p('mc-snap','MC snap-in connector','snapIn',['3/8"','1/2"'],'Push-in, tool-less',{},'MC fittings'),
@@ -412,7 +421,7 @@ const CATS=[
  p('st-full','Strut channel 1-5/8" (10 ft)','strut',['Full (1-5/8" deep)','Half (13/16" deep)','Slotted full','Slotted half'],'Pre-galvanized',{},'Strut'),
  p('st-sn','Spring nut','springNut',ROD,'Long or short spring',{},'Strut'),
  p('st-cl','Strut pipe clamp','strutClamp',E6,'Two-piece clamp',{},'Strut'),
- p('st-90','90° angle / corner fitting','strap2',['2-hole','3-hole','4-hole'],'Joins strut',{},'Strut'),
+ p('st-90','90Â° angle / corner fitting','strap2',['2-hole','3-hole','4-hole'],'Joins strut',{},'Strut'),
  p('st-ec','Strut end cap','box',['1-5/8"'],'Plastic safety cap',{s:40,f:'#ffcf3a',ko:[]},'Strut'),
  p('rod','All-thread rod (10 ft)','rod',ROD,'Zinc threaded rod',{},'Rod & hardware'),
  p('rodc','Rod coupling','rodCoup',ROD,'Joins two rods',{},'Rod & hardware'),
@@ -533,8 +542,8 @@ const PART={};CATS.forEach(c=>c.parts.forEach(pt=>{pt.cat=c;PART[pt.id]=pt;pt.ak
 /* ---------- state ---------- */
 const KEY='jobwire-v1';
 /* Accounts live on JobWire's own Supabase project (anon key: public by design; the database rules protect the data). */
-const SB_URL='__SB_URL__',SB_KEY='__SB_KEY__';
-const cloud=(window.supabase&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SB_URL))?window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'jobwire-auth',persistSession:true,autoRefreshToken:true}}):null;
+const SB_URL='https://nzczfbbxtqgitbyspcsf.supabase.co',SB_KEY='sb_publishable_zAhcNUZ79CgLFLPRKs29kQ_8VyE7GKt';
+const cloud=(window.supabase&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SB_URL))?window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'jobwire-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}}):null;
 if(cloud)document.getElementById('tabCrew').hidden=false;
 const blank=()=>({job:'',items:{},custom:[],names:{},aka:{},photos:{},todo:[]});
 let st=blank();
@@ -570,7 +579,7 @@ const total=()=>Object.values(st.items).reduce((a,b)=>a+(b>0?1:0),0)+st.custom.l
 function badge(){const n=total(),b=document.getElementById('badge');b.hidden=!n;b.textContent=n;const o=st.todo.filter(t=>!t.done).length,bt=document.getElementById('badgeTodo');bt.hidden=!o;bt.textContent=o;const bc=document.getElementById('badgeCrew');bc.hidden=!invites.length;bc.textContent=invites.length}
 function setQty(k,v){v=Math.max(0,Math.min(99999,Math.floor(+v||0)));if(v)st.items[k]=v;else delete st.items[k];save()}
 let toastT;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),1400)}
-const qtyCtl=(k,v)=>`<div class="qty"><button class="minus" data-k="${esc(k)}" aria-label="Less">−</button><input inputmode="numeric" pattern="[0-9]*" data-k="${esc(k)}" value="${v||''}" placeholder="0" class="${v?'has':''}" aria-label="Quantity"><button class="plus" data-k="${esc(k)}" aria-label="More">+</button></div>`;
+const qtyCtl=(k,v)=>`<div class="qty"><button class="minus" data-k="${esc(k)}" aria-label="Less">âˆ’</button><input inputmode="numeric" pattern="[0-9]*" data-k="${esc(k)}" value="${v||''}" placeholder="0" class="${v?'has':''}" aria-label="Quantity"><button class="plus" data-k="${esc(k)}" aria-label="More">+</button></div>`;
 const chev='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>';
 const WQ={emt:'EMT',rigid:'rigid conduit',pvc:'PVC conduit',flex:'',boxes:'electrical',wire:'wire',term:'electrical',strut:'',dev:'',dist:'electrical',gnd:'electrical',light:'',misc:'electrical'};
 const webQ=pt=>{const pre=WQ[pt.cat.id]||'';return (pt.name.toLowerCase().includes(pre.toLowerCase().split(' ')[0])?'':pre+' ')+pt.name.replace(/\(.*?\)/g,'').trim()};
@@ -581,9 +590,9 @@ function editor(pt){const ph=st.photos[pt.id];
  <small style="color:var(--mute)">Original name: ${esc(pt.name)}</small>
  <div class="btns"><button class="btn pri" data-act="save">Save</button><button class="btn" data-act="cancel">Cancel</button><button class="btn" data-act="reset">Reset to original</button></div></div>`}
 function partCard(pt,open,hit){const n=pt.sizes.reduce((a,s)=>a+(st.items[keyOf(pt.id,s)]?1:0),0);open=open||openSet.has(pt.id);
- return `<div class="part${open?' open':''}" data-p="${pt.id}"><button class="phead">${picFor(pt)}<span class="nm"><b>${esc(nm(pt))}</b><small>${esc(pt.desc)} · ${pt.sizes.length} size${pt.sizes.length>1?'s':''}</small>${hit?`<span class="hit">Also called “${esc(hit)}”</span>`:''}</span>${n?`<span class="cnt">${n} on list</span>`:''}${chev}</button>
+ return `<div class="part${open?' open':''}" data-p="${pt.id}"><button class="phead">${picFor(pt)}<span class="nm"><b>${esc(nm(pt))}</b><small>${esc(pt.desc)} Â· ${pt.sizes.length} size${pt.sizes.length>1?'s':''}</small>${hit?`<span class="hit">Also called â€œ${esc(hit)}â€</span>`:''}</span>${n?`<span class="cnt">${n} on list</span>`:''}${chev}</button>
  ${editing===pt.id?editor(pt):''}
- <div class="sizes">${allAka(pt).length?`<div class="aka"><b>Also called:</b> ${esc(allAka(pt).slice(0,10).join(', '))}</div>`:''}<div class="links"><a class="weblink" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(webQ(pt))}" target="_blank" rel="noopener">See real photos online ↗</a><button class="editbtn" data-act="edit">Edit name, other names or photo</button></div>${pt.sizes.map(s=>{const k=keyOf(pt.id,s);return `<div class="row"><span class="sz">${esc(s)}</span>${qtyCtl(k,st.items[k])}</div>`}).join('')}</div></div>`}
+ <div class="sizes">${allAka(pt).length?`<div class="aka"><b>Also called:</b> ${esc(allAka(pt).slice(0,10).join(', '))}</div>`:''}<div class="links"><a class="weblink" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(webQ(pt))}" target="_blank" rel="noopener">See real photos online â†—</a><button class="editbtn" data-act="edit">Edit name, other names or photo</button></div>${pt.sizes.map(s=>{const k=keyOf(pt.id,s);return `<div class="row"><span class="sz">${esc(s)}</span>${qtyCtl(k,st.items[k])}</div>`}).join('')}</div></div>`}
 const groups=parts=>{let out='',g=null;parts.forEach(pt=>{if(pt.grp!==g){g=pt.grp;out+=`<div class="grp">${esc(g)}</div>`}out+=partCard(pt,false)});return out};
 const wireRef=`<div class="ref"><h3>Color code</h3><div class="scroll"><table><tr><th></th><th>120/208V</th><th>277/480V</th></tr>
 <tr><td>Phase A</td><td><span class="dot" style="background:#1d1f22"></span>Black</td><td><span class="dot" style="background:#7a4a24"></span>Brown</td></tr>
@@ -591,7 +600,7 @@ const wireRef=`<div class="ref"><h3>Color code</h3><div class="scroll"><table><t
 <tr><td>Phase C</td><td><span class="dot" style="background:#1d6fd6"></span>Blue</td><td><span class="dot" style="background:#f2c200"></span>Yellow</td></tr>
 <tr><td>Neutral</td><td><span class="dot" style="background:#f4f4f4"></span>White</td><td><span class="dot" style="background:#9aa0a7"></span>Gray</td></tr>
 <tr><td>Ground</td><td colspan="2"><span class="dot" style="background:#1f9d3a"></span>Green or bare</td></tr></table></div>
-<h3 style="margin-top:12px">Ampacity, THHN copper 75°C</h3><div class="scroll"><table><tr><th>#14</th><th>#12</th><th>#10</th><th>#8</th><th>#6</th><th>#4</th><th>#2</th><th>1/0</th></tr><tr><td>15*</td><td>20*</td><td>30*</td><td>50</td><td>65</td><td>85</td><td>115</td><td>150</td></tr></table></div><small style="color:var(--mute)">* breaker limits per NEC 240.4(D). Always check derating and the plans.</small></div>`;
+<h3 style="margin-top:12px">Ampacity, THHN copper 75Â°C</h3><div class="scroll"><table><tr><th>#14</th><th>#12</th><th>#10</th><th>#8</th><th>#6</th><th>#4</th><th>#2</th><th>1/0</th></tr><tr><td>15*</td><td>20*</td><td>30*</td><td>50</td><td>65</td><td>85</td><td>115</td><td>150</td></tr></table></div><small style="color:var(--mute)">* breaker limits per NEC 240.4(D). Always check derating and the plans.</small></div>`;
 
 /* ---------- views ---------- */
 const view=document.getElementById('view'),top=document.getElementById('top'),qIn=document.getElementById('q'),sb=document.getElementById('searchBox');
@@ -601,6 +610,7 @@ function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase(
  document.getElementById('tabList').classList.toggle('on',h==='list');document.getElementById('tabTodo').classList.toggle('on',h==='todo');document.getElementById('tabCrew').classList.toggle('on',crewish);document.getElementById('tabCat').classList.toggle('on',h!=='list'&&h!=='todo'&&!crewish&&h!=='account');
  sb.hidden=h==='list'||h==='todo'||crewish||h==='account';
  if(!cloud&&(h==='account'||h==='crew'||h.startsWith('co-'))){location.replace('#');return}
+ if(gate())return;
  if(h==='account')return renderAccount();
  if(h==='crew')return renderCrew();
  if(h.startsWith('co-'))return renderCompany(h.slice(3));
@@ -616,25 +626,25 @@ function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase(
  <a class="tile listtile" href="#list"><svg class="pic" viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="4" fill="#fff"/><path d="M20 20h24M20 30h24M20 40h16" stroke="#ff4f00" stroke-width="3.5" stroke-linecap="round"/></svg><b>My List</b><span>${n?n+' line'+(n>1?'s':''):'Empty, start adding'}</span></a>
  <a class="tile" href="#todo"><svg class="pic" viewBox="0 0 64 64"><rect x="10" y="6" width="44" height="52" rx="5" fill="url(#gW)" stroke="#43474e" stroke-width="1.2"/><rect x="17" y="16" width="9" height="9" rx="2" fill="#ff4f00"/><path d="m19 20.5 2 2 3.5-4" stroke="#fff" stroke-width="2" fill="none"/><rect x="17" y="31" width="9" height="9" rx="2" fill="none" stroke="#43474e" stroke-width="1.6"/><path d="M31 20.5h16M31 35.5h16M31 49h12" stroke="#43474e" stroke-width="2.4" stroke-linecap="round"/><rect x="17" y="45" width="9" height="9" rx="2" fill="none" stroke="#43474e" stroke-width="1.6"/></svg><b>To Do</b><span>${(()=>{const o=st.todo.filter(t=>!t.done).length;return o?o+' open':'Nothing to do'})()}</span></a></div>`}
 function renderTodo(){top.innerHTML=boltSvg+'<h1>To Do</h1>'+acctBtn();const open=st.todo.filter(t=>!t.done),done=st.todo.filter(t=>t.done);
- const row=t=>{const i=st.todo.indexOf(t);return `<label class="task${t.done?' done':''}"><input type="checkbox" data-ti="${i}"${t.done?' checked':''}><span>${esc(t.text)}</span><button class="x" data-tdel="${i}" aria-label="Delete">×</button></label>`};
+ const row=t=>{const i=st.todo.indexOf(t);return `<label class="task${t.done?' done':''}"><input type="checkbox" data-ti="${i}"${t.done?' checked':''}><span>${esc(t.text)}</span><button class="x" data-tdel="${i}" aria-label="Delete">Ã—</button></label>`};
  view.innerHTML=`<form class="custom" id="todoF" style="margin-top:0"><input id="tText" placeholder="Add a task, e.g. pull wire to panel LP-2" style="flex:1 1 200px"><button class="btn pri" type="submit">Add</button></form>
  ${st.todo.length?'':`<div class="empty"><b>Nothing to do yet</b>Add tasks above, then tick them off as you finish.</div>`}
- ${open.length?`<div class="grp">To do · ${open.length}</div>`+open.map(row).join(''):''}
- ${done.length?`<div class="grp" style="display:flex;justify-content:space-between;align-items:center">Done · ${done.length}<button class="btn warn" id="clrDone" style="min-height:34px;padding:4px 12px">Clear done</button></div>`+done.map(row).join(''):''}`}
+ ${open.length?`<div class="grp">To do Â· ${open.length}</div>`+open.map(row).join(''):''}
+ ${done.length?`<div class="grp" style="display:flex;justify-content:space-between;align-items:center">Done Â· ${done.length}<button class="btn warn" id="clrDone" style="min-height:34px;padding:4px 12px">Clear done</button></div>`+done.map(row).join(''):''}`}
 function renderSearch(q){top.innerHTML=boltSvg+'<h1>JobWire</h1>';
  const clean=s=>s.toLowerCase().replace(/[-_]/g,' ');const words=clean(q).split(/\s+/).filter(Boolean);
  const hits=[];CATS.forEach(c=>c.parts.forEach(pt=>{const names=allAka(pt);const hay=clean([nm(pt),pt.name,pt.desc,pt.grp,c.name,pt.sizes.join(' '),names.join(' ')].join(' '));
   if(words.every(w=>hay.includes(w))){const inName=words.every(w=>clean(nm(pt)+' '+pt.name).includes(w));const hit=inName?null:names.find(a=>words.some(w=>clean(a).includes(w)));hits.push([pt,hit,inName?0:hit?1:2])}}));
  hits.sort((a,b)=>a[2]-b[2]);
- view.innerHTML=`<p class="sub">${hits.length} match${hits.length===1?'':'es'} for “${esc(q)}”</p>`+(hits.length?hits.map(([pt,hit])=>`<div class="grp">${esc(pt.cat.name)} · ${esc(pt.grp)}</div>`+partCard(pt,hits.length<=3,hit)).join(''):`<div class="empty"><b>Nothing found</b>Try fewer words, like “LB” or “strap”. You can add your own names to any part with “Edit”.</div>`)}
+ view.innerHTML=`<p class="sub">${hits.length} match${hits.length===1?'':'es'} for â€œ${esc(q)}â€</p>`+(hits.length?hits.map(([pt,hit])=>`<div class="grp">${esc(pt.cat.name)} Â· ${esc(pt.grp)}</div>`+partCard(pt,hits.length<=3,hit)).join(''):`<div class="empty"><b>Nothing found</b>Try fewer words, like â€œLBâ€ or â€œstrapâ€. You can add your own names to any part with â€œEditâ€.</div>`)}
 let confirmClear=false;
 function renderList(){top.innerHTML=boltSvg+'<h1>My List</h1>'+acctBtn();
  const keys=Object.keys(st.items).filter(k=>PART[k.split('|')[0]]);
  let body='';
  if(!keys.length&&!st.custom.length){body=`<div class="empty"><svg viewBox="0 0 64 64">${D.ssConn()}</svg><b>Your list is empty</b>Open any category, tap a part, then tap + next to a size.<br><br><a class="btn pri" href="#" style="display:inline-block;text-decoration:none">Browse categories</a></div>`}
  else{CATS.forEach(c=>{const ks=keys.filter(k=>PART[k.split('|')[0]].cat===c).sort((a,b)=>{const pa=PART[a.split('|')[0]],pb=PART[b.split('|')[0]];return c.parts.indexOf(pa)-c.parts.indexOf(pb)||pa.sizes.indexOf(a.split('|')[1])-pb.sizes.indexOf(b.split('|')[1])});
-  if(!ks.length)return;body+=`<div class="grp">${esc(c.name)}</div>`+ks.map(k=>{const [id,sz]=k.split('|'),pt=PART[id];return `<div class="li">${picFor(pt)}<span class="nm"><b>${esc(nm(pt))}</b><small>${esc(sz)}</small></span>${qtyCtl(k,st.items[k])}<button class="x" data-del="${esc(k)}" aria-label="Remove">×</button></div>`}).join('')});
-  if(st.custom.length)body+='<div class="grp">Other items</div>'+st.custom.map((c,i)=>`<div class="li">${pic('bolt')}<span class="nm"><b>${esc(c.name)}</b><small>Custom</small></span><div class="qty"><button class="cminus" data-i="${i}">−</button><input inputmode="numeric" data-ci="${i}" value="${c.qty||''}" class="has"><button class="plus cplus" data-i="${i}">+</button></div><button class="x" data-cdel="${i}" aria-label="Remove">×</button></div>`).join('')}
+  if(!ks.length)return;body+=`<div class="grp">${esc(c.name)}</div>`+ks.map(k=>{const [id,sz]=k.split('|'),pt=PART[id];return `<div class="li">${picFor(pt)}<span class="nm"><b>${esc(nm(pt))}</b><small>${esc(sz)}</small></span>${qtyCtl(k,st.items[k])}<button class="x" data-del="${esc(k)}" aria-label="Remove">Ã—</button></div>`}).join('')});
+  if(st.custom.length)body+='<div class="grp">Other items</div>'+st.custom.map((c,i)=>`<div class="li">${pic('bolt')}<span class="nm"><b>${esc(c.name)}</b><small>Custom</small></span><div class="qty"><button class="cminus" data-i="${i}">âˆ’</button><input inputmode="numeric" data-ci="${i}" value="${c.qty||''}" class="has"><button class="plus cplus" data-i="${i}">+</button></div><button class="x" data-cdel="${i}" aria-label="Remove">Ã—</button></div>`).join('')}
  view.innerHTML=`<div class="listhead"><input id="job" placeholder="Job name / location (optional)" value="${esc(st.job)}"><button class="btn pri" id="copy">Copy list</button><button class="btn warn" id="clear">Clear</button></div>
  <p class="sync">${esc(syncMsg)}</p>${confirmClear?`<div class="confirm"><b style="flex:1">Clear every item from the list?</b><button class="btn warn" id="yesClear">Yes, clear</button><button class="btn" id="noClear">Keep</button></div>`:''}
  ${body}<form class="custom" id="customF"><input id="cName" placeholder="Add something not in the catalogue"><input id="cQty" inputmode="numeric" placeholder="Qty"><button class="btn" type="submit">Add</button></form>`}
@@ -668,18 +678,18 @@ view.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.k){t.value=t.value.replace(/\D/g,'');setQty(t.dataset.k,t.value);t.classList.toggle('has',!!st.items[t.dataset.k]);refreshCount(t)}
  else if(t.dataset.ci!==undefined){t.value=t.value.replace(/\D/g,'');st.custom[+t.dataset.ci].qty=+t.value||1;save()}
  else if(t.id==='job'){st.job=t.value.slice(0,80);save()}});
-function redraw(card){const pt=PART[card.dataset.p];const hit=card.querySelector('.hit')?.textContent.replace(/^Also called “|”$/g,'');const tmp=document.createElement('div');tmp.innerHTML=partCard(pt,true,hit);card.replaceWith(tmp.firstElementChild)}
+function redraw(card){const pt=PART[card.dataset.p];const hit=card.querySelector('.hit')?.textContent.replace(/^Also called â€œ|â€$/g,'');const tmp=document.createElement('div');tmp.innerHTML=partCard(pt,true,hit);card.replaceWith(tmp.firstElementChild)}
 async function shrink(file){const bmp=await createImageBitmap(file);const s=Math.min(1,900/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/jpeg',.82))}
 view.addEventListener('change',async e=>{const t=e.target;if(t.id!=='edPhoto'||!t.files[0])return;const card=t.closest('.part'),pt=PART[card.dataset.p];
  if(!cloud||!me){toast('Sign in to add photos (tap the person icon at the top)');return}
- try{toast('Uploading photo…');const blob=await shrink(t.files[0]);const path=`${me.id}/${crypto.randomUUID()}.jpg`;
+ try{toast('Uploading photoâ€¦');const blob=await shrink(t.files[0]);const path=`${me.id}/${crypto.randomUUID()}.jpg`;
   const {error}=await cloud.storage.from('photos').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;
   const {data}=await cloud.storage.from('photos').createSignedUrl(path,604800);if(data&&data.signedUrl)photoUrls[path]=data.signedUrl;
   const old=st.photos[pt.id];st.photos[pt.id]=path;save();if(old)cloud.storage.from('photos').remove([old]).then(()=>{},()=>{});
   const c2=document.querySelector(`.part[data-p="${pt.id}"]`);if(c2)redraw(c2);toast('Photo saved')}
  catch(err){toast('Photo could not be saved')}});
 view.addEventListener('focusin',e=>{if(e.target.dataset.k)e.target.select()});
-view.addEventListener('change',e=>{const t=e.target;if(t.dataset.ti===undefined)return;const task=st.todo[+t.dataset.ti];if(!task)return;task.done=t.checked;save();render();if(t.checked)toast('Done ✓')});
+view.addEventListener('change',e=>{const t=e.target;if(t.dataset.ti===undefined)return;const task=st.todo[+t.dataset.ti];if(!task)return;task.done=t.checked;save();render();if(t.checked)toast('Done âœ“')});
 view.addEventListener('submit',e=>{if(e.target.id!=='todoF'&&e.target.id!=='customF')return;e.preventDefault();if(e.target.id==='todoF'){const v=document.getElementById('tText').value.trim();if(!v)return;st.todo.push({text:v.slice(0,200),done:false});save();render();document.getElementById('tText').focus();return}const n=document.getElementById('cName').value.trim();if(!n)return;st.custom.push({name:n.slice(0,80),qty:Math.max(1,parseInt(document.getElementById('cQty').value)||1)});save();render();document.getElementById('cName').focus()});
 qIn.addEventListener('input',()=>{if(location.hash==='#list')location.hash='';render()});
 window.addEventListener('hashchange',()=>{confirmClear=false;if(location.hash)qIn.value='';render();window.scrollTo(0,0)});
@@ -694,91 +704,76 @@ document.getElementById('top').addEventListener('click',e=>{
  if(e.target.closest('#acctBtn')){location.hash='#account';return}
  const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go}});
 const profCache={};
-const who=p=>p?`<b>${esc(p.display_name)}</b><small>@${esc(p.username)}${p.trade?' · '+esc(p.trade):''}</small>`:'<b>Someone</b><small>Account removed</small>';
+const PF='id,first_name,last_name,display_name,trade';
+const who=p=>p?`<b>${esc(p.display_name)}</b>${p.trade?`<small>${esc(p.trade)}</small>`:''}`:'<b>Someone</b><small>Account removed</small>';
 async function profilesFor(ids){ids=[...new Set(ids.filter(Boolean))].filter(i=>!profCache[i]);if(!ids.length)return;
- const {data}=await cloud.from('profiles').select('id,username,display_name,trade').in('id',ids);(data||[]).forEach(p=>profCache[p.id]=p)}
+ const {data}=await cloud.from('profiles').select(PF).in('id',ids);(data||[]).forEach(p=>profCache[p.id]=p)}
 function friendly(err){const m=String(err&&(err.message||err.error_description)||err||'');
- if(/already registered|already exists/i.test(m))return 'An account with that email already exists. Sign in instead.';
- if(/invalid login|invalid credentials/i.test(m))return 'Wrong email or password.';
- if(/not confirmed/i.test(m))return 'Check your email and tap the confirm link first.';
- if(/password.*(at least|short|weak)/i.test(m))return 'Pick a longer password (8 or more characters).';
  if(/rate|too many|security purposes/i.test(m))return 'Too many tries. Wait a minute and try again.';
  if(/fetch|network|failed to/i.test(m))return 'No internet connection. Try again.';
  return m||'Something went wrong. Try again.'}
 const setMsg=(id,text,ok)=>{const el=document.getElementById(id);if(el){el.className='msg '+(ok?'ok':'err');el.textContent=text}};
-const busy=(form,on,label)=>{const b=form.querySelector('button[type=submit]');if(b){if(on){b.dataset.label=b.textContent;b.textContent=label||'Working…'}else b.textContent=b.dataset.label||b.textContent;b.disabled=on}};
+const busy=(form,on,label)=>{const b=form.querySelector('button[type=submit]');if(b){if(on){b.dataset.label=b.textContent;b.textContent=label||'Workingâ€¦'}else b.textContent=b.dataset.label||b.textContent;b.disabled=on}};
 
 async function onAuth(session){const uid=session&&session.user?session.user.id:null;
  if(authReady&&(me?me.id:null)===uid)return;
- me=uid?{id:uid,email:session.user.email||''}:null;
- if(me){const {data}=await cloud.from('profiles').select('id,username,display_name,trade').eq('id',me.id).maybeSingle();myProfile=data||null;if(data)profCache[data.id]=data;
+ const um=(session&&session.user&&session.user.user_metadata)||{};
+ me=uid?{id:uid,email:session.user.email||'',first:String(um.given_name||(um.full_name||um.name||'').split(' ')[0]||'').slice(0,30),last:String(um.family_name||(um.full_name||um.name||'').split(' ').slice(1).join(' ')||'').slice(0,30)}:null;
+ if(me){const {data}=await cloud.from('profiles').select(PF).eq('id',me.id).maybeSingle();myProfile=data||null;if(data)profCache[data.id]=data;
   syncMsg=CLOUD_MSG;await pull();loadInvites()}
  else{myProfile=null;invites=[];companies=[];syncMsg=LOCAL_MSG}
  authReady=true;badge();render()}
 if(cloud)cloud.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>onAuth(session),0)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me)loadInvites()});
 
-/* ---------- account page ---------- */
-let authMode='in',confirmDelete=false;
+/* ---------- sign-in gate (Google) + account page ---------- */
+let confirmDelete=false;
+const inAppBrowser=/FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
+const googleSvg='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const nameFields=(f,l,t)=>`<div class="two"><label>First name<input id="pFirst" autocomplete="given-name" maxlength="30" value="${esc(f)}" required></label>
+   <label>Last name<input id="pLast" autocomplete="family-name" maxlength="30" value="${esc(l)}" required></label></div>
+   <label>Trade or title (optional)<input id="pTrade" maxlength="40" placeholder="e.g. Journeyman electrician" value="${esc(t)}"></label>`;
+function gate(){const nav=document.querySelector('nav.tabs');
+ const locked=!!cloud&&(!authReady||!me||!myProfile);nav.hidden=locked;if(!locked)return false;sb.hidden=true;
+ top.innerHTML=boltSvg+'<h1>JobWire</h1>';
+ if(!authReady){view.innerHTML='<p class="sub">Loadingâ€¦</p>';return true}
+ if(!me){view.innerHTML=`<div class="gate"><svg class="bolt big" viewBox="0 0 64 64">${D.bolt()}</svg>
+  <h2>Welcome to JobWire</h2><p class="note">Material lists, to-dos and your crew, all in one place. Sign in with your Google account to get started.</p>
+  ${inAppBrowser?`<p class="msg err">Google sign-in doesn't work inside this app's browser. Tap the â€¢â€¢â€¢ menu and choose <b>Open in browser</b> (Safari or Chrome), then sign in there.</p>`:''}
+  <button class="btn gbtn" data-c="google">${googleSvg}Continue with Google</button><p class="msg" id="acMsg"></p>
+  <p class="note small">We only use your Google account to sign you in. Your email stays private. Other people only see your name.</p></div>`;return true}
+ view.innerHTML=`<form class="form" id="acProf"><h3>What's your name?</h3>
+  <p class="note" style="margin:0">Your crew sees this name on jobs, lists and company members, so use your real first and last name.</p>
+  ${nameFields(me.first,me.last,'')}
+  <p class="msg" id="acMsg"></p><button class="btn pri" type="submit">Continue</button></form>
+  <div class="btns"><button class="btn" data-c="signout">Use a different Google account</button></div>`;return true}
+async function googleSignIn(b){b.disabled=true;setMsg('acMsg','Opening Googleâ€¦',true);
+ const {error}=await cloud.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});
+ if(error){b.disabled=false;setMsg('acMsg',friendly(error))}}
 function renderAccount(){top.innerHTML=backTop('Back','Account','#');
- if(!cloud){view.innerHTML='<div class="empty"><b>Accounts are almost ready</b>Check back soon. Your lists still save on this phone.</div>';return}
- if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
- if(!me){view.innerHTML=`<p class="note">An account keeps your list, to-dos and photos on any phone, and lets you join your company's crew.</p>
-  <div class="seg"><button data-mode="in" class="${authMode==='in'?'on':''}">Sign in</button><button data-mode="up" class="${authMode==='up'?'on':''}">Create account</button></div>
-  ${authMode==='in'?`<form class="form" id="acIn" autocomplete="on">
-   <label>Email<input id="aEmail" type="email" autocomplete="email" required></label>
-   <label>Password<input id="aPass" type="password" autocomplete="current-password" required></label>
-   <p class="msg" id="acMsg"></p><button class="btn pri" type="submit">Sign in</button></form>`
-  :`<form class="form" id="acUp" autocomplete="on">
-   <label>Your name<input id="uName" autocomplete="name" maxlength="40" placeholder="e.g. Mike Torres" required></label>
-   <label>Username<input id="uUser" autocomplete="username" maxlength="20" autocapitalize="none" spellcheck="false" placeholder="e.g. mike_t" required></label>
-   <label>Email<input id="uEmail" type="email" autocomplete="email" required></label>
-   <label>Password (8 or more characters)<input id="uPass" type="password" autocomplete="new-password" minlength="8" required></label>
-   <p class="note" style="margin:0">Your name and username are what other people see when they search. Your email stays private.</p>
-   <p class="msg" id="acMsg"></p><button class="btn pri" type="submit">Create account</button></form>`}`;return}
- if(!myProfile){view.innerHTML=`<form class="form" id="acProf"><h3>Finish your profile</h3>
-   <label>Your name<input id="pName" maxlength="40" required></label>
-   <label>Username<input id="pUser" maxlength="20" autocapitalize="none" spellcheck="false" required></label>
-   <p class="msg" id="acMsg"></p><button class="btn pri" type="submit">Save</button></form>
-   <button class="btn" data-c="signout">Sign out</button>`;return}
  view.innerHTML=`<div class="person"><span class="av">${initial(myProfile.display_name)}</span><span class="nm">${who(myProfile)}</span></div>
-  <p class="note">Signed in as ${esc(me.email)}. ${esc(syncMsg)}.</p>
-  <form class="form" id="acEdit"><h3>Your profile</h3>
-   <label>Your name<input id="eName" maxlength="40" value="${esc(myProfile.display_name)}" required></label>
-   <label>Trade or title (optional)<input id="eTrade" maxlength="40" placeholder="e.g. Journeyman electrician" value="${esc(myProfile.trade||'')}"></label>
+  <p class="note">Signed in with Google as ${esc(me.email)}. ${esc(syncMsg)}.</p>
+  <form class="form" id="acEdit"><h3>Your name</h3>
+   ${nameFields(myProfile.first_name,myProfile.last_name,myProfile.trade||'')}
    <p class="msg" id="acMsg"></p><button class="btn pri" type="submit">Save</button></form>
   <div class="btns" style="margin-bottom:24px"><button class="btn" data-c="signout">Sign out</button></div>
   <div class="form danger"><h3>Delete account</h3><p class="note" style="margin:0">Deletes your account, your saved list, to-dos and photos, and any company you own. This can't be undone.</p>
    ${confirmDelete?`<form id="acDel" style="display:grid;gap:10px"><label style="font-size:13px;font-weight:600;color:var(--mute)">Type DELETE to confirm<input id="dWord" autocapitalize="characters" autocomplete="off" style="font:16px Geist,system-ui;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></label>
     <p class="msg" id="delMsg"></p><div class="btns"><button class="btn warn" type="submit">Delete my account</button><button class="btn" type="button" data-c="nodelete">Keep it</button></div></form>`
-   :`<button class="btn warn" data-c="askdelete">Delete my account…</button>`}</div>`}
+   :`<button class="btn warn" data-c="askdelete">Delete my accountâ€¦</button>`}</div>`}
 
-async function signIn(f){const email=document.getElementById('aEmail').value.trim(),password=document.getElementById('aPass').value;
- busy(f,true,'Signing in…');const {error}=await cloud.auth.signInWithPassword({email,password});busy(f,false);
- if(error)return setMsg('acMsg',friendly(error));toast('Signed in');location.hash='#'}
-async function signUp(f){const name=document.getElementById('uName').value.trim(),user=document.getElementById('uUser').value.trim().toLowerCase(),
- email=document.getElementById('uEmail').value.trim(),password=document.getElementById('uPass').value;
- if(!name)return setMsg('acMsg','Enter your name.');
- if(!/^[a-z0-9_]{3,20}$/.test(user))return setMsg('acMsg','Username: 3 to 20 letters, numbers or _ (no spaces).');
- if(password.length<8)return setMsg('acMsg','Pick a password with 8 or more characters.');
- busy(f,true,'Creating…');
- try{const {data:free,error:e1}=await cloud.rpc('username_available',{u:user});if(e1)throw e1;if(!free){busy(f,false);return setMsg('acMsg','That username is taken. Try another.')}
-  const {data,error}=await cloud.auth.signUp({email,password,options:{data:{username:user,display_name:name}}});if(error)throw error;
-  busy(f,false);if(!data.session)return setMsg('acMsg','Almost done: check your email and tap the confirm link, then sign in.',true);
-  toast('Welcome to JobWire!');location.hash='#crew'}
- catch(err){busy(f,false);setMsg('acMsg',friendly(err))}}
-async function saveProfile(f,isNew){busy(f,true,'Saving…');
- try{if(isNew){const name=document.getElementById('pName').value.trim(),user=document.getElementById('pUser').value.trim().toLowerCase();
-   if(!/^[a-z0-9_]{3,20}$/.test(user))throw new Error('Username: 3 to 20 letters, numbers or _ (no spaces).');
-   const {data,error}=await cloud.from('profiles').insert({id:me.id,username:user,display_name:name}).select('id,username,display_name,trade').single();
-   if(error)throw new Error(/duplicate|unique/i.test(error.message)?'That username is taken. Try another.':error.message);myProfile=data}
-  else{const {data,error}=await cloud.from('profiles').update({display_name:document.getElementById('eName').value.trim(),trade:document.getElementById('eTrade').value.trim()}).eq('id',me.id).select('id,username,display_name,trade').single();if(error)throw error;myProfile=data}
-  profCache[me.id]=myProfile;busy(f,false);toast('Profile saved');render()}
+async function saveProfile(f,isNew){const first=document.getElementById('pFirst').value.trim(),last=document.getElementById('pLast').value.trim(),trade=document.getElementById('pTrade').value.trim();
+ if(!first||!last)return setMsg('acMsg','Enter your first and last name.');
+ busy(f,true,'Savingâ€¦');
+ try{const row={first_name:first.slice(0,30),last_name:last.slice(0,30),trade:trade.slice(0,40)};
+  const q=isNew?cloud.from('profiles').insert({id:me.id,...row}):cloud.from('profiles').update(row).eq('id',me.id);
+  const {data,error}=await q.select(PF).single();if(error)throw error;myProfile=data;
+  profCache[me.id]=myProfile;busy(f,false);toast(isNew?`Welcome, ${first}!`:'Saved');if(isNew){loadInvites();location.hash='#'}render()}
  catch(err){busy(f,false);setMsg('acMsg',friendly(err))}}
 async function signOut(){clearTimeout(tmr);await push();await cloud.auth.signOut();st=blank();photoUrls={};try{localStorage.removeItem(KEY)}catch(e){}
  for(const k in profCache)delete profCache[k];toast('Signed out');location.hash='#'}
 async function deleteAccount(f){if(document.getElementById('dWord').value.trim().toUpperCase()!=='DELETE')return setMsg('delMsg','Type DELETE to confirm.');
- busy(f,true,'Deleting…');
+ busy(f,true,'Deletingâ€¦');
  try{const {data:files}=await cloud.storage.from('photos').list(me.id,{limit:1000});if(files&&files.length)await cloud.storage.from('photos').remove(files.map(x=>me.id+'/'+x.name));
   clearTimeout(tmr);const {error}=await cloud.rpc('delete_me');if(error)throw error;await cloud.auth.signOut();st=blank();try{localStorage.removeItem(KEY)}catch(e){}
   confirmDelete=false;toast('Your account was deleted');location.hash='#'}
@@ -797,11 +792,11 @@ function signedOutCrew(){view.innerHTML=`<div class="empty"><svg viewBox="0 0 24
 const notReady='<div class="empty"><b>Accounts are almost ready</b>Check back soon. Your lists still save on this phone.</div>';
 function renderCrew(){top.innerHTML=boltSvg+'<h1>Crew</h1>'+acctBtn();
  if(!cloud){view.innerHTML=notReady;return}
- if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
+ if(!authReady){view.innerHTML='<p class="sub">Loadingâ€¦</p>';return}
  if(!me)return signedOutCrew();
- view.innerHTML=`<div id="crInv"></div><div class="grp">Your companies</div><div id="crCos"><p class="sub">Loading…</p></div>
+ view.innerHTML=`<div id="crInv"></div><div class="grp">Your companies</div><div id="crCos"><p class="sub">Loadingâ€¦</p></div>
   <form class="custom" id="crNew"><input id="crName" maxlength="60" placeholder="New company name" style="flex:1 1 200px"><button class="btn pri" type="submit">Create</button></form>
-  <div class="grp">Find people</div><input class="pplq" id="pplQ" type="search" placeholder="Search by name or username" autocomplete="off">
+  <div class="grp">Find people</div><input class="pplq" id="pplQ" type="search" placeholder="Search by name" autocomplete="off">
   <div id="pplRes" style="margin-top:10px"></div>`;
  fillCrew();loadCompanies().then(fillCrew);loadInvites()}
 function fillCrew(){if(location.hash!=='#crew')return;const inv=document.getElementById('crInv'),cos=document.getElementById('crCos');if(!inv||!cos)return;
@@ -809,7 +804,7 @@ function fillCrew(){if(location.hash!=='#crew')return;const inv=document.getElem
   <span class="nm"><b>${esc(i.companies.name)}</b><small>Invited by ${esc(profCache[i.invited_by]?.display_name||'someone')}</small></span>
   <span class="acts"><button class="btn pri sm" data-c="accept" data-id="${esc(i.id)}">Join</button><button class="btn sm" data-c="decline" data-id="${esc(i.id)}">No thanks</button></span></div>`).join(''):'';
  cos.innerHTML=companies.length?companies.map(c=>`<a class="person" href="#co-${esc(c.id)}"><span class="av co">${initial(c.name)}</span>
-  <span class="nm"><b>${esc(c.name)}</b><small>${c.count?c.count+(c.count===1?' person':' people'):''}${c.role!=='member'?' · you\'re '+(c.role==='owner'?'the owner':'an admin'):''}</small></span>${chev.replace('class="chev"','class="chev" style="transform:rotate(-90deg)"')}</a>`).join('')
+  <span class="nm"><b>${esc(c.name)}</b><small>${c.count?c.count+(c.count===1?' person':' people'):''}${c.role!=='member'?' Â· you\'re '+(c.role==='owner'?'the owner':'an admin'):''}</small></span>${chev.replace('class="chev"','class="chev" style="transform:rotate(-90deg)"')}</a>`).join('')
   :'<p class="note">No company yet. Create one below, or ask your boss to invite you.</p>'}
 let searchT=null,lastQ='';
 function peopleRow(p,coId){const inCo=coId&&crewCache[coId]&&(crewCache[coId].mem.some(m=>m.user_id===p.id)||crewCache[coId].pend.some(x=>x.user_id===p.id));
@@ -817,14 +812,14 @@ function peopleRow(p,coId){const inCo=coId&&crewCache[coId]&&(crewCache[coId].me
  let act='';if(p.id===me.id)act='<span class="role">You</span>';
  else if(coId)act=inCo?'<span class="role">Added</span>':`<button class="btn pri sm" data-c="invite" data-u="${esc(p.id)}" data-co="${esc(coId)}">Invite</button>`;
  else if(targets.length===1)act=`<button class="btn pri sm" data-c="invite" data-u="${esc(p.id)}" data-co="${esc(targets[0].id)}">Invite</button>`;
- else if(targets.length>1)act=`<select class="pplq" style="width:auto;padding:8px" data-pick="${esc(p.id)}"><option value="">Invite to…</option>${targets.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>`;
+ else if(targets.length>1)act=`<select class="pplq" style="width:auto;padding:8px" data-pick="${esc(p.id)}"><option value="">Invite toâ€¦</option>${targets.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>`;
  return `<div class="person"><span class="av">${initial(p.display_name)}</span><span class="nm">${who(p)}</span><span class="acts">${act}</span></div>`}
 async function searchPeople(q,outId,coId){const out=document.getElementById(outId);if(!out)return;q=q.trim();lastQ=q;
- if(q.length<2){out.innerHTML=q?'<p class="note">Keep typing…</p>':'';return}
+ if(q.length<2){out.innerHTML=q?'<p class="note">Keep typingâ€¦</p>':'';return}
  const {data,error}=await cloud.rpc('search_profiles',{q});if(q!==lastQ||!document.getElementById(outId))return;
  if(error){out.innerHTML=`<p class="msg err">${esc(friendly(error))}</p>`;return}
  (data||[]).forEach(p=>profCache[p.id]=p);
- out.innerHTML=(data||[]).length?data.map(p=>peopleRow(p,coId)).join(''):`<p class="note">No one found for “${esc(q)}”. Check the spelling, or ask them to create a JobWire account.</p>`}
+ out.innerHTML=(data||[]).length?data.map(p=>peopleRow(p,coId)).join(''):`<p class="note">No one found for â€œ${esc(q)}â€. Check the spelling, or ask them to create a JobWire account.</p>`}
 
 /* ---------- one company ---------- */
 const crewCache={};
@@ -839,9 +834,9 @@ async function loadCompany(id){const {data:co}=await cloud.from('companies').sel
 let confirmCo=null;
 function renderCompany(id){const c=crewCache[id];top.innerHTML=backTop('Crew',c?c.co.name:'Company','#crew');
  if(!cloud){view.innerHTML=notReady;return}
- if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
+ if(!authReady){view.innerHTML='<p class="sub">Loadingâ€¦</p>';return}
  if(!me)return signedOutCrew();
- view.innerHTML=`<div id="coBody"><p class="sub">Loading…</p></div><div id="coAdmin"></div><div id="coFoot"></div>`;
+ view.innerHTML=`<div id="coBody"><p class="sub">Loadingâ€¦</p></div><div id="coAdmin"></div><div id="coFoot"></div>`;
  if(c)fillCompany(id);
  loadCompany(id).then(x=>{if(!x){if(location.hash==='#co-'+id){view.innerHTML='<div class="empty"><b>This company isn\'t available</b>You may have left it or been removed.</div>'}return}
   crewCache[id]=x;if(location.hash==='#co-'+id){top.querySelector('h1').textContent=x.co.name;fillCompany(id)}})}
@@ -851,22 +846,22 @@ function fillCompany(id){const c=crewCache[id];const body=document.getElementByI
   if(!you&&m.role!=='owner'&&(c.isOwner||(c.isAdmin&&m.role==='member'))){
    if(c.isOwner)acts+=`<button class="btn sm" data-c="role" data-u="${esc(m.user_id)}" data-r="${m.role==='admin'?'member':'admin'}" data-co="${esc(id)}">${m.role==='admin'?'Make member':'Make admin'}</button>`;
    acts+=`<button class="btn warn sm" data-c="remove" data-u="${esc(m.user_id)}" data-co="${esc(id)}">Remove</button>`}
-  return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${p?`<b>${esc(p.display_name)}${you?' (you)':''}${m.role!=='member'?`<span class="role">${m.role}</span>`:''}</b><small>@${esc(p.username)}${p.trade?' · '+esc(p.trade):''}</small>`:who(null)}</span>${acts?`<span class="acts">${acts}</span>`:''}</div>`}).join('');
+  return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${p?`<b>${esc(p.display_name)}${you?' (you)':''}${m.role!=='member'?`<span class="role">${m.role}</span>`:''}</b>${p.trade?`<small>${esc(p.trade)}</small>`:''}`:who(null)}</span>${acts?`<span class="acts">${acts}</span>`:''}</div>`}).join('');
  const adm=document.getElementById('coAdmin');
- if(c.isAdmin&&!adm.dataset.ready){adm.dataset.ready='1';adm.innerHTML=`<div class="grp">Invite people</div><input class="pplq" id="coQ" type="search" placeholder="Search by name or username" autocomplete="off" data-co="${esc(id)}"><div id="coRes" style="margin-top:10px"></div><div id="coPend"></div>`}
+ if(c.isAdmin&&!adm.dataset.ready){adm.dataset.ready='1';adm.innerHTML=`<div class="grp">Invite people</div><input class="pplq" id="coQ" type="search" placeholder="Search by name" autocomplete="off" data-co="${esc(id)}"><div id="coRes" style="margin-top:10px"></div><div id="coPend"></div>`}
  const pend=document.getElementById('coPend');if(pend)pend.innerHTML=c.pend.length?'<div class="grp">Waiting to accept</div>'+c.pend.map(x=>{const p=profCache[x.user_id];
   return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${who(p)}</span><span class="acts"><button class="btn sm" data-c="uninvite" data-id="${esc(x.id)}" data-co="${esc(id)}">Cancel</button></span></div>`}).join(''):'';
  const foot=document.getElementById('coFoot');
  foot.innerHTML=`<div class="grp">&nbsp;</div>`+(c.isOwner?`<form class="custom" id="coRen" data-co="${esc(id)}"><input id="coName" maxlength="60" value="${esc(c.co.name)}" style="flex:1 1 200px"><button class="btn" type="submit">Rename</button></form>
   ${confirmCo===id?`<div class="confirm"><b style="flex:1">Delete ${esc(c.co.name)} for everyone?</b><button class="btn warn" data-c="delco" data-co="${esc(id)}">Yes, delete</button><button class="btn" data-c="nodelco">Keep</button></div>`
-   :`<button class="btn warn" data-c="askdelco" data-co="${esc(id)}">Delete company…</button>`}`
+   :`<button class="btn warn" data-c="askdelco" data-co="${esc(id)}">Delete companyâ€¦</button>`}`
   :`<button class="btn warn" data-c="leave" data-co="${esc(id)}">Leave ${esc(c.co.name)}</button>`)}
 async function refreshCo(id){const x=await loadCompany(id);if(x){crewCache[id]=x;fillCompany(id)}else if(location.hash==='#co-'+id)location.hash='#crew'}
 
 /* ---------- crew and account events ---------- */
-view.addEventListener('submit',async e=>{const f=e.target;if(!['acIn','acUp','acProf','acEdit','acDel','crNew','coRen'].includes(f.id))return;e.preventDefault();
- if(f.id==='acIn')return signIn(f);if(f.id==='acUp')return signUp(f);if(f.id==='acProf')return saveProfile(f,true);if(f.id==='acEdit')return saveProfile(f,false);if(f.id==='acDel')return deleteAccount(f);
- if(f.id==='crNew'){const name=document.getElementById('crName').value.trim();if(!name)return;busy(f,true,'Creating…');
+view.addEventListener('submit',async e=>{const f=e.target;if(!['acProf','acEdit','acDel','crNew','coRen'].includes(f.id))return;e.preventDefault();
+ if(f.id==='acProf')return saveProfile(f,true);if(f.id==='acEdit')return saveProfile(f,false);if(f.id==='acDel')return deleteAccount(f);
+ if(f.id==='crNew'){const name=document.getElementById('crName').value.trim();if(!name)return;busy(f,true,'Creatingâ€¦');
   const {data,error}=await cloud.from('companies').insert({name:name.slice(0,60),owner_id:me.id}).select('id').single();busy(f,false);
   if(error)return toast(friendly(error));toast(name+' created');await loadCompanies();location.hash='#co-'+data.id;return}
  if(f.id==='coRen'){const id=f.dataset.co,name=document.getElementById('coName').value.trim();if(!name)return;
@@ -882,8 +877,9 @@ async function invite(userId,coId,el){if(el)el.disabled=true;
  if(error){if(el)el.disabled=false;return toast(/duplicate|unique/i.test(error.message)?name+' is already invited':/row-level|policy/i.test(error.message)?name+' is already in that company':friendly(error))}
  toast(name+' invited. They\'ll see it in their Crew tab.');if(el){const s=document.createElement('span');s.className='role';s.textContent='Invited';el.replaceWith(s)}
  if(crewCache[coId])refreshCo(coId)}
-view.addEventListener('click',async e=>{const m=e.target.closest('[data-mode]');if(m){authMode=m.dataset.mode;render();return}
+view.addEventListener('click',async e=>{
  const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c,co=b.dataset.co;
+ if(c==='google')return googleSignIn(b);
  if(c==='signout')return signOut();
  if(c==='askdelete'){confirmDelete=true;render();return}
  if(c==='nodelete'){confirmDelete=false;render();return}
