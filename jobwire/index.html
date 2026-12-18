@@ -170,6 +170,11 @@ a.person{cursor:pointer}a.person:hover{border-color:var(--acc)}
 .person .nm{flex:1 1 150px;min-width:0}
 .person .nm b{display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 .person .nm small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.jdet{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:15px}
+.donejobs summary{cursor:pointer;color:var(--mute);font-size:13px;font-weight:600;padding:12px 0;min-height:44px;box-sizing:border-box}
+.jobchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--mute)}
+.jobchips .btn{min-height:36px}
+.person .jobpick{flex:1 0 100%;width:100%;min-width:0;padding:8px 10px;font-size:15px;min-height:40px;text-overflow:ellipsis}
 .tedit{flex:1 0 100%;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:12px}
 .tlab{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
 .tperm{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
@@ -622,14 +627,15 @@ const wireRef=`<div class="ref"><h3>Color code</h3><div class="scroll"><table><t
 const view=document.getElementById('view'),top=document.getElementById('top'),qIn=document.getElementById('q'),sb=document.getElementById('searchBox');
 const boltSvg='<svg class="bolt" viewBox="0 0 64 64">'+D.bolt()+'</svg>';
 function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase();
- const crewish=h==='crew'||h.startsWith('co-'),clK=h.startsWith('cl-')?(clCache[h.slice(3)]?.l.kind||''):h.startsWith('send-')?h.slice(5):'',isList=h==='list'||clK==='material',isTodo=h==='todo'||clK==='todo',clish=h.startsWith('cl-')||h.startsWith('send-');
+ const crewish=h==='crew'||h.startsWith('co-')||h.startsWith('job-'),clK=h.startsWith('cl-')?(clCache[h.slice(3)]?.l.kind||''):h.startsWith('send-')?h.slice(5):'',isList=h==='list'||clK==='material',isTodo=h==='todo'||clK==='todo',clish=h.startsWith('cl-')||h.startsWith('send-');
  document.getElementById('tabList').classList.toggle('on',isList);document.getElementById('tabTodo').classList.toggle('on',isTodo);document.getElementById('tabCrew').classList.toggle('on',crewish);document.getElementById('tabCat').classList.toggle('on',!isList&&!isTodo&&!clish&&!crewish&&h!=='account');
  sb.hidden=h==='list'||h==='todo'||crewish||clish||h==='account';
- if(!cloud&&(h==='account'||h==='crew'||h.startsWith('co-')||clish)){location.replace('#');return}
+ if(!cloud&&(h==='account'||crewish||clish)){location.replace('#');return}
  if(gate())return;
  if(h==='account')return renderAccount();
  if(h==='crew')return renderCrew();
  if(h.startsWith('co-'))return renderCompany(h.slice(3));
+ if(h.startsWith('job-'))return renderJob(h.slice(4));
  if(h.startsWith('cl-'))return renderChecklist(h.slice(3));
  if(h==='send-material'||h==='send-todo')return renderSend(h.slice(5));
  if(h==='list')return renderList();
@@ -850,8 +856,9 @@ async function loadCompany(id){const {data:co}=await cloud.from('companies').sel
  const isAdmin=mine.role!=='member',canTitle=isAdmin||!!mine.can_set_titles;let pend=[],pendEmail=[];
  if(isAdmin){const [{data:p},{data:pe}]=await Promise.all([cloud.from('company_invites').select('id,user_id,created_at').eq('company_id',id),cloud.from('company_email_invites').select('id,email,created_at').eq('company_id',id).order('created_at')]);pend=p||[];pendEmail=pe||[]}
  await profilesFor([...(mem||[]).map(m=>m.user_id),...pend.map(p=>p.user_id)]);
+ const {data:jobs}=await cloud.from('company_jobs').select('id,name,details,status,created_at,job_members(user_id)').eq('company_id',id).order('created_at',{ascending:false});
  const rank={owner:0,admin:1,member:2};
- return {co,isAdmin,canTitle,isOwner:co.owner_id===me.id,pend,pendEmail,mem:(mem||[]).sort((a,b)=>rank[a.role]-rank[b.role]||(profCache[a.user_id]?.display_name||'').localeCompare(profCache[b.user_id]?.display_name||''))}}
+ return {co,jobs:jobs||[],isAdmin,canTitle,isOwner:co.owner_id===me.id,pend,pendEmail,mem:(mem||[]).sort((a,b)=>rank[a.role]-rank[b.role]||(profCache[a.user_id]?.display_name||'').localeCompare(profCache[b.user_id]?.display_name||''))}}
 let confirmCo=null,titleEdit=null;
 const JOB_TITLES=[['Leadership',['Owner','Master Electrician','Superintendent','Project Manager','Assistant Project Manager','General Foreman','Foreman','Lead Electrician']],
  ['In the field',['Journeyman Electrician','Apprentice - 1st Year','Apprentice - 2nd Year','Apprentice - 3rd Year','Apprentice - 4th Year','Apprentice - 5th Year','Electrician Helper','Service Technician','Low Voltage Technician','Controls Technician','Fire Alarm Technician','Solar Installer','Lineman']],
@@ -867,19 +874,23 @@ function renderCompany(id){const c=crewCache[id];top.innerHTML=backTop('Crew',c?
  if(!cloud){view.innerHTML=notReady;return}
  if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
  if(!me)return signedOutCrew();
- view.innerHTML=`<div id="coBody"><p class="sub">Loading…</p></div><div id="coAdmin"></div><div id="coFoot"></div>`;
+ view.innerHTML=`<div id="coJobs"></div><div id="coBody"><p class="sub">Loading…</p></div><div id="coAdmin"></div><div id="coFoot"></div>`;
  if(c)fillCompany(id);
  loadCompany(id).then(x=>{if(!x){if(location.hash==='#co-'+id){view.innerHTML='<div class="empty"><b>This company isn\'t available</b>You may have left it or been removed.</div>'}return}
   crewCache[id]=x;if(location.hash==='#co-'+id){top.querySelector('h1').textContent=x.co.name;fillCompany(id)}})}
 function fillCompany(id){const c=crewCache[id];const body=document.getElementById('coBody');if(!c||!body)return;
- body.innerHTML=`<p class="sub">${c.mem.length} ${c.mem.length===1?'person':'people'} in ${esc(c.co.name)}</p>`+c.mem.map(m=>{const p=profCache[m.user_id],you=m.user_id===me.id;
+ const jb=document.getElementById('coJobs');if(jb)jb.innerHTML=jobsHtml(c,id);
+ const active=(c.jobs||[]).filter(j=>j.status==='active');
+ body.innerHTML=`<div class="grp">People</div><p class="sub">${c.mem.length} ${c.mem.length===1?'person':'people'} in ${esc(c.co.name)}</p>`+c.mem.map(m=>{const p=profCache[m.user_id],you=m.user_id===me.id;
+  const onJobs=active.filter(j=>(j.job_members||[]).some(x=>x.user_id===m.user_id)),free=active.filter(j=>!onJobs.includes(j));
   let acts='';
+  const pick=!(c.isAdmin&&free.length)?'':`<select class="pplq jobpick" data-jobpick="${esc(m.user_id)}" data-co="${esc(id)}" aria-label="Add to a job"><option value="">Add to job…</option>${free.map(j=>`<option value="${esc(j.id)}">${esc(j.name)}</option>`).join('')}</select>`;
   if(c.canTitle&&(m.role!=='owner'||c.isOwner))acts+=`<button class="btn sm" data-c="title" data-u="${esc(m.user_id)}" data-co="${esc(id)}">${m.job_title?'Job title':'Add job title'}</button>`;
   if(!you&&m.role!=='owner'&&(c.isOwner||(c.isAdmin&&m.role==='member'))){
    if(c.isOwner)acts+=`<button class="btn sm" data-c="role" data-u="${esc(m.user_id)}" data-r="${m.role==='admin'?'member':'admin'}" data-co="${esc(id)}">${m.role==='admin'?'Make member':'Make manager'}</button>`;
    acts+=`<button class="btn warn sm" data-c="remove" data-u="${esc(m.user_id)}" data-co="${esc(id)}">Remove</button>`}
-  const sub=[m.job_title||p?.trade||'',m.role==='member'&&m.can_set_titles?'Can change job titles':''].filter(Boolean);
-  return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${p?`<b>${esc(p.display_name)}${you?' (you)':''}${m.role!=='member'?`<span class="role">${m.role==='admin'?'manager':m.role}</span>`:''}</b>${sub.length?`<small>${sub.map(esc).join(' · ')}</small>`:''}`:who(null)}</span>${acts?`<span class="acts">${acts}</span>`:''}${titleEdit===m.user_id&&c.canTitle?titleEditor(c,m,id):''}</div>`}).join('');
+  const sub=[m.job_title||p?.trade||'',m.role==='member'&&m.can_set_titles?'Can change job titles':'',onJobs.length?'On '+onJobs.map(j=>j.name).join(', '):''].filter(Boolean);
+  return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${p?`<b>${esc(p.display_name)}${you?' (you)':''}${m.role!=='member'?`<span class="role">${m.role==='admin'?'manager':m.role}</span>`:''}</b>${sub.length?`<small>${sub.map(esc).join(' · ')}</small>`:''}`:who(null)}</span>${acts?`<span class="acts">${acts}</span>`:''}${pick}${titleEdit===m.user_id&&c.canTitle?titleEditor(c,m,id):''}</div>`}).join('');
  const adm=document.getElementById('coAdmin');
  if(c.isAdmin&&!adm.dataset.ready){adm.dataset.ready='1';adm.innerHTML=`<div class="grp">Invite by name</div><input class="pplq" id="coQ" type="search" placeholder="Search by name" autocomplete="off" data-co="${esc(id)}"><div id="coRes" style="margin-top:10px"></div>
   <div class="grp">Invite by email</div><form class="custom" id="coEm" data-co="${esc(id)}" style="margin-top:0"><input id="coEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="their.email@gmail.com" style="flex:1 1 200px"><button class="btn pri" type="submit">Invite</button></form>
@@ -971,6 +982,81 @@ view.addEventListener('click',async e=>{
  b.disabled=false;if(error)toast(friendly(error))});
 
 /* ================= shared checklists (material + to-do) ================= */
+/* ---------- jobs inside a company ---------- */
+const jobCache={};let jobConfirmDel=null,sendJob=null,jobQv='';
+function jobsHtml(c,id){const act=c.jobs.filter(j=>j.status==='active'),done=c.jobs.filter(j=>j.status==='done');
+ const row=j=>{const n=(j.job_members||[]).length,me1=(j.job_members||[]).some(m=>m.user_id===me.id);
+  return `<a class="person" href="#job-${esc(j.id)}"><span class="av co">${initial(j.name)}</span><span class="nm"><b>${esc(j.name)}</b><small>${n} on crew${me1?' · you\'re on it':''}${j.details?' · '+esc(j.details.split('\n')[0]):''}</small></span>${chev.replace('class="chev"','class="chev" style="transform:rotate(-90deg)"')}</a>`};
+ let h=`<div class="grp">${c.isAdmin?'Jobs':'Your jobs'}${act.length?' ('+act.length+')':''}</div>`;
+ h+=act.length?act.map(row).join(''):`<p class="note">${c.isAdmin?'Make a job for each project, then add the crew working it. Crew only see the jobs they\'re on.':'You\'re not on any jobs here yet. Your boss can add you to one.'}</p>`;
+ if(c.isAdmin)h+=`<form class="custom" id="jobNew" data-co="${esc(id)}"><input id="jobName" maxlength="80" placeholder="New job, e.g. Smith house rewire" style="flex:1 1 200px"><button class="btn pri" type="submit">Add job</button></form>`;
+ if(done.length)h+=`<details class="donejobs"><summary>Finished jobs (${done.length})</summary>${done.map(row).join('')}</details>`;
+ return h}
+async function loadJob(id){const {data:j}=await cloud.from('company_jobs').select('id,company_id,name,details,status,created_by,companies(name)').eq('id',id).maybeSingle();if(!j)return null;
+ const [{data:crew},{data:mem}]=await Promise.all([cloud.from('job_members').select('user_id').eq('job_id',id),cloud.from('company_members').select('user_id,role,job_title').eq('company_id',j.company_id)]);
+ const mine=(mem||[]).find(m=>m.user_id===me.id);if(!mine)return null;
+ await profilesFor((mem||[]).map(m=>m.user_id));
+ const on=new Set((crew||[]).map(x=>x.user_id)),byName=(a,b)=>(profCache[a.user_id]?.display_name||'').localeCompare(profCache[b.user_id]?.display_name||'');
+ return {j,coName:j.companies?.name||'Company',isAdmin:mine.role!=='member',crew:(mem||[]).filter(m=>on.has(m.user_id)).sort(byName),others:(mem||[]).filter(m=>!on.has(m.user_id)).sort(byName)}}
+function renderJob(id){const c=jobCache[id];top.innerHTML=backTop('Back',c?c.j.name:'Job',c?'#co-'+c.j.company_id:'#crew');
+ if(!cloud){view.innerHTML=notReady;return}
+ if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
+ if(!me)return signedOutCrew();
+ if(!c)jobQv='';view.innerHTML='<div id="jobBody"><p class="sub">Loading…</p></div>';if(c)fillJob(id);
+ loadJob(id).then(x=>{if(location.hash!=='#job-'+id)return;
+  if(!x){view.innerHTML='<div class="empty"><b>This job isn\'t available</b>It may have been deleted, or you were taken off it.</div>';return}
+  jobCache[id]=x;top.innerHTML=backTop('Back',x.j.name,'#co-'+x.j.company_id);fillJob(id)})}
+async function refreshJob(id){const x=await loadJob(id);if(location.hash!=='#job-'+id)return;if(!x){location.hash='#crew';return}jobCache[id]=x;const h1=top.querySelector('h1');if(h1)h1.textContent=x.j.name;fillJob(id)}
+function fillJob(id){const c=jobCache[id],body=document.getElementById('jobBody');if(!c||!body)return;const {j,isAdmin,crew,others}=c,onIt=crew.some(m=>m.user_id===me.id);
+ const sub=m=>[m.job_title||profCache[m.user_id]?.trade||'',m.role==='owner'?'Owner':m.role==='admin'?'Manager':''].filter(Boolean).map(esc).join(' · ');
+ const prow=(m,act)=>`<div class="person"><span class="av">${initial(profCache[m.user_id]?.display_name)}</span><span class="nm"><b>${esc(profCache[m.user_id]?.display_name||'Someone')}${m.user_id===me.id?' (you)':''}</b>${sub(m)?`<small>${sub(m)}</small>`:''}</span>${act?`<span class="acts">${act}</span>`:''}</div>`;
+ let h=`<p class="sub">${esc(c.coName)}${j.status==='done'?' <span class="role">Finished</span>':''}</p>`;
+ if(j.details)h+=`<p class="jdet">${esc(j.details)}</p>`;
+ h+=`<div class="btns" style="margin:4px 0 4px"><button class="btn pri sm" data-j="send" data-k="material">Send material list to crew</button><button class="btn sm" data-j="send" data-k="todo">Make to-do checklist</button></div>`;
+ h+=`<div class="grp">Crew on this job (${crew.length})</div>`+(crew.length?crew.map(m=>prow(m,isAdmin?`<button class="btn warn sm" data-j="rm" data-u="${esc(m.user_id)}">Remove</button>`:'')).join(''):`<p class="note">No one on this job yet.${isAdmin?' Add people below.':''}</p>`);
+ if(isAdmin){
+  h+=`<div class="grp" style="display:flex;justify-content:space-between;align-items:center">Add crew${others.length>1?'<button class="btn sm" data-j="addall" style="min-height:36px">Add everyone</button>':''}</div>`;
+  h+=others.length?(others.length>6?`<input class="pplq" id="jobQ" type="search" placeholder="Find someone" autocomplete="off" style="margin-bottom:10px" value="${esc(jobQv)}">`:'')+`<div id="jobOthers">${others.map(m=>prow(m,`<button class="btn pri sm" data-j="add" data-u="${esc(m.user_id)}">Add</button>`)).join('')}</div>`
+   :'<p class="note">Everyone in the company is on this job.</p>';
+  h+=`<div class="grp">Job details</div><form class="form" id="jobEdit"><label>Job name<input id="jeName" maxlength="80" value="${esc(j.name)}" required></label><label>Address or notes<textarea id="jeDet" rows="2" maxlength="300" placeholder="e.g. 412 Oak St. Gate code 4411">${esc(j.details||'')}</textarea></label><button class="btn" type="submit">Save details</button></form>`;
+  h+=jobConfirmDel===id?`<div class="confirm" style="margin-top:14px"><b style="flex:1">Delete ${esc(j.name)}? Checklists already sent stay.</b><button class="btn warn" data-j="delyes">Yes, delete</button><button class="btn" data-j="delno">Keep</button></div>`
+   :`<div class="btns" style="margin-top:14px"><button class="btn" data-j="status">${j.status==='done'?'Reopen job':'Mark job finished'}</button><button class="btn warn" data-j="delask">Delete job…</button></div>`}
+ else if(onIt)h+=`<div class="grp">&nbsp;</div><button class="btn warn" data-j="leave">Leave this job</button>`;
+ body.innerHTML=h;filterJobQ()}
+function filterJobQ(){const q=(document.getElementById('jobQ')?.value||'').trim().toLowerCase();document.querySelectorAll('#jobOthers .person').forEach(p=>p.hidden=!!q&&!p.textContent.toLowerCase().includes(q))}
+async function jobAct(b){const a=b.dataset.j,id=location.hash.slice(5),c=jobCache[id];if(!c)return;let r;
+ const nope=r=>r.error||(!r.data||!r.data.length?{message:'You can\'t do that here. Refresh and try again.'}:null);
+ if(a==='send'){sendJob={id,co:c.j.company_id,name:c.j.name,people:c.crew.map(m=>m.user_id).filter(u=>u!==me.id)};location.hash='#send-'+b.dataset.k;return}
+ if(a==='add'||a==='addall'){const us=a==='add'?[b.dataset.u]:c.others.map(m=>m.user_id);b.disabled=true;
+  r=await cloud.from('job_members').insert(us.map(u=>({job_id:id,user_id:u,added_by:me.id})));if(r.error){b.disabled=false;return toast(friendly(r.error))}
+  toast(us.length===1?(profCache[us[0]]?.display_name||'They')+' added to '+c.j.name:us.length+' people added to '+c.j.name);return refreshJob(id)}
+ if(a==='rm'||a==='leave'){const u=a==='rm'?b.dataset.u:me.id;b.disabled=true;
+  const e=nope(await cloud.from('job_members').delete().eq('job_id',id).eq('user_id',u).select('user_id'));if(e){b.disabled=false;return toast(friendly(e))}
+  if(a==='leave'){delete jobCache[id];toast('You left '+c.j.name);location.hash='#co-'+c.j.company_id;return}
+  toast((profCache[u]?.display_name||'They')+' taken off this job');return refreshJob(id)}
+ if(a==='status'){const s=c.j.status==='done'?'active':'done';b.disabled=true;
+  const e=nope(await cloud.from('company_jobs').update({status:s}).eq('id',id).select('id'));if(e){b.disabled=false;return toast(friendly(e))}
+  toast(s==='done'?'Job marked finished. It moved to Finished jobs.':'Job reopened');return refreshJob(id)}
+ if(a==='delask'){jobConfirmDel=id;return fillJob(id)}
+ if(a==='delno'){jobConfirmDel=null;return fillJob(id)}
+ if(a==='delyes'){b.disabled=true;const e=nope(await cloud.from('company_jobs').delete().eq('id',id).select('id'));if(e){b.disabled=false;return toast(friendly(e))}
+  jobConfirmDel=null;delete jobCache[id];toast('Job deleted');location.hash='#co-'+c.j.company_id}}
+view.addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(b){e.preventDefault();jobAct(b);return}
+ const sj=e.target.closest('button[data-sj]');if(sj&&sendState){e.preventDefault();const j=(sendState.jobs||[]).find(x=>x.id===sj.dataset.sj);if(j)tickPeople(j.job_members.map(m=>m.user_id))}});
+view.addEventListener('input',e=>{if(e.target.id==='jobQ'){jobQv=e.target.value;filterJobQ()}});
+view.addEventListener('change',async e=>{const s=e.target;if(s.dataset.jobpick===undefined||!s.value)return;const jid=s.value,u=s.dataset.jobpick,co=s.dataset.co;s.disabled=true;
+ const r=await cloud.from('job_members').insert({job_id:jid,user_id:u,added_by:me.id});s.disabled=false;if(r.error){s.value='';return toast(friendly(r.error))}
+ const j=crewCache[co]?.jobs.find(x=>x.id===jid);toast((profCache[u]?.display_name||'They')+' added to '+(j?.name||'the job'));refreshCo(co)});
+view.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='jobNew'&&f.id!=='jobEdit')return;e.preventDefault();
+ if(f.id==='jobNew'){const name=document.getElementById('jobName').value.replace(/\s+/g,' ').trim().slice(0,80),co=f.dataset.co;if(!name)return toast('Type a name for the job.');busy(f,true,'Adding…');
+  const {data,error}=await cloud.from('company_jobs').insert({company_id:co,name,created_by:me.id}).select('id').single();busy(f,false);if(error)return toast(friendly(error));
+  toast(name+' added. Now add the crew.');location.hash='#job-'+data.id;return}
+ const id=location.hash.slice(5),name=document.getElementById('jeName').value.replace(/\s+/g,' ').trim().slice(0,80),details=document.getElementById('jeDet').value.trim().slice(0,300)||null;
+ if(!name)return toast('Give the job a name.');busy(f,true,'Saving…');
+ const r=await cloud.from('company_jobs').update({name,details}).eq('id',id).select('id');busy(f,false);
+ if(r.error||!r.data?.length)return toast(friendly(r.error||'You can\'t do that here. Refresh and try again.'));toast('Job details saved');refreshJob(id)});
+function tickPeople(ids){let n=0;document.querySelectorAll('[data-sp]').forEach(x=>{if(ids.includes(x.dataset.sp)){if(!x.checked)n++;x.checked=true;sendState.people.add(x.dataset.sp)}});return n}
+
 const clCache={},clSum={material:null,todo:null};let clPoll=null,clConfirmDel=null,sendState=null;
 const KIND_NAME={material:'material checklist',todo:'to-do checklist'};
 const clTime=t=>{if(!t)return '';const d=new Date(t),now=new Date();const same=d.toDateString()===now.toDateString();
@@ -998,20 +1084,25 @@ function defaultItems(kind){
 async function membersOf(coId){const {data}=await cloud.from('company_members').select('user_id,role,job_title').eq('company_id',coId);await profilesFor((data||[]).map(m=>m.user_id));
  return (data||[]).filter(m=>m.user_id!==me.id&&profCache[m.user_id]).map(m=>({...profCache[m.user_id],job_title:m.job_title})).sort((a,b)=>a.display_name.localeCompare(b.display_name))}
 function renderSend(kind){top.innerHTML=backTop('Back',kind==='material'?'Send checklist':'Make checklist',kind==='material'?'#list':'#todo');
- sendState={kind,people:new Set()};
+ const sj=sendJob;sendJob=null;sendState={kind,people:new Set(),job:sj,jobs:[]};
  view.innerHTML=`<p class="note">${kind==='material'?'Pick who gets this list. Each person can check items off as they grab them, and everyone sees what\'s been grabbed.':'Pick who gets this checklist. Anyone on it can check things off as they get them done, and everyone sees the progress.'}</p>
- <form class="form" id="sendF"><label>Checklist name<input id="sTitle" maxlength="80" value="${esc(kind==='material'?(st.job||'Material list'):'To-dos')}" required></label>
+ <form class="form" id="sendF"><label>Checklist name<input id="sTitle" maxlength="80" value="${esc(sj?(sj.name+(kind==='material'?' materials':' to-dos')).slice(0,80):kind==='material'?(st.job||'Material list'):'To-dos')}" required></label>
   <label>Company<select id="sCo" class="pplq" style="width:100%"><option value="">Loading…</option></select></label>
-  <div><div style="font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">Send to<button type="button" class="btn sm" id="sAll" style="min-height:36px">Select all</button></div><div id="sPeople"><p class="note">Loading…</p></div></div>
+  <div><div style="font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">Send to<button type="button" class="btn sm" id="sAll" style="min-height:36px">Select all</button></div><div id="sJobs"></div><div id="sPeople"><p class="note">Loading…</p></div></div>
   <label>Items, one per line<textarea id="sItems" rows="9" placeholder="${kind==='material'?'e.g. 10 x 3/4&quot; EMT conduit':'e.g. Pull wire to panel LP-2'}">${esc(defaultItems(kind))}</textarea></label>
   <p class="msg" id="sMsg"></p><button class="btn pri" type="submit">Send checklist</button></form>`;
  loadCompanies().then(()=>{const sel=document.getElementById('sCo');if(!sel)return;
   if(!companies.length){view.innerHTML=`<div class="empty"><b>Join a company first</b>Checklists go to people in your company. Create one or join one in the Crew tab.<br><br><a class="btn pri" href="#crew" style="display:inline-flex;text-decoration:none">Go to Crew</a></div>`;return}
-  sel.innerHTML=companies.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');sendPeople(sel.value)})}
+  sel.innerHTML=companies.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');if(sj&&companies.some(c=>c.id===sj.co))sel.value=sj.co;sendPeople(sel.value)})}
 async function sendPeople(coId){const box=document.getElementById('sPeople');if(!box)return;box.innerHTML='<p class="note">Loading…</p>';sendState.people=new Set();
  const ppl=await membersOf(coId);if(document.getElementById('sCo')?.value!==coId)return;
  box.innerHTML=ppl.length?ppl.map(p=>`<label class="task pick"><input type="checkbox" data-sp="${esc(p.id)}"><span><b>${esc(p.display_name)}</b>${p.job_title||p.trade?`<small>${esc(p.job_title||p.trade)}</small>`:''}</span></label>`).join('')
-  :'<p class="note">No one else is in this company yet. Invite people from the Crew tab first.</p>'}
+  :'<p class="note">No one else is in this company yet. Invite people from the Crew tab first.</p>';
+ if(sendState.job&&sendState.job.co===coId){tickPeople(sendState.job.people);sendState.job=null}
+ const jb=document.getElementById('sJobs');if(!jb||!ppl.length)return;jb.innerHTML='';
+ const {data:jobs}=await cloud.from('company_jobs').select('id,name,job_members(user_id)').eq('company_id',coId).eq('status','active').order('name');
+ if(document.getElementById('sCo')?.value!==coId)return;sendState.jobs=(jobs||[]).filter(j=>j.job_members.some(m=>m.user_id!==me.id));
+ if(sendState.jobs.length)jb.innerHTML=`<div class="jobchips"><span>Tick a job's crew:</span>${sendState.jobs.map(j=>`<button type="button" class="btn sm" data-sj="${esc(j.id)}">${esc(j.name)}</button>`).join('')}</div>`}
 async function sendChecklist(f){const kind=sendState.kind,title=document.getElementById('sTitle').value.trim().slice(0,80),coId=document.getElementById('sCo').value;
  const items=document.getElementById('sItems').value.split('\n').map(s=>s.trim().slice(0,200)).filter(Boolean).slice(0,300);
  if(!title)return setMsg('sMsg','Give the checklist a name.');if(!coId)return setMsg('sMsg','Pick a company.');
