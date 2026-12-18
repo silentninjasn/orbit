@@ -184,6 +184,45 @@ a.person{cursor:pointer}a.person:hover{border-color:var(--acc)}
 .role{display:inline-block;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--accInk);margin-left:6px;vertical-align:1px}
 .note{font-size:14px;color:var(--mute);margin:0 0 12px}
 .danger{border-color:#e5737388}
+/* v2: offline bar, alerts, clock, hours, photos, sheets, calculators */
+.offbar{background:#7a4a00;color:#fff;font-size:13px;font-weight:600;padding:6px 16px;text-align:center}
+.bell{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.bell svg{width:22px;height:22px}
+.bell i{position:absolute;top:-4px;right:-4px;background:var(--acc);color:#fff;font:700 12px Geist,system-ui;font-style:normal;border-radius:99px;padding:1px 5px;min-width:19px;text-align:center}
+.alrow.unread{border-color:var(--acc)}.alrow.unread .nm b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:2px}
+.pushcard{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft);border:1px solid var(--acc);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.pushcard>span{flex:1 1 200px}.pushcard b{display:block}.pushcard small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.pushcard small b{display:inline}
+.pushcard.on{background:var(--card);border-color:var(--line)}
+.clock{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px}
+.clock.on{border-color:#1f9d3a}
+.ctop{display:flex;align-items:center;gap:8px}.ctop b{font-size:16px}
+.ctime{margin-left:auto;font:700 22px Geist,system-ui;font-variant-numeric:tabular-nums}
+.clock small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.cdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#1f9d3a;box-shadow:0 0 0 3px #1f9d3a33;flex:none}
+.clink{display:inline-flex;align-items:center;min-height:40px;color:var(--accInk);font-weight:600;font-size:14px;text-decoration:none}
+.clkform{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.clkform select{flex:1 1 140px;width:auto;min-width:0}.clkform .btn{flex:1 1 120px}
+.clockline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;margin:6px 0}.clockline a{color:var(--accInk);font-weight:600;padding:8px 0}
+.btn svg{width:18px;height:18px;vertical-align:-4px}
+.wknav{display:flex;align-items:center;gap:10px;margin:4px 0 12px}.wknav div{flex:1;text-align:center}.wknav small{display:block;color:var(--mute);font-size:13px}.wknav .btn{width:52px;flex:none;font-size:22px;padding:4px}
+.hsum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}.hsum b{font-size:28px;display:block}.hsum small{color:var(--mute);font-size:14px}
+.hrow .nm b{display:flex;justify-content:space-between;gap:8px;font-size:15px}.hdur{font-variant-numeric:tabular-nums;white-space:nowrap}.live{color:#1f9d3a}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.pthumb{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;overflow:hidden;padding:0;background:var(--card);cursor:pointer;min-height:44px}
+.pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sheetbg{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.sheet h3{margin:0 0 12px;font-size:19px}
+.sheet .btns{display:flex;gap:8px;flex-wrap:wrap}.sheet .btns .btn{flex:1 1 90px;text-align:center}
+.form.flat{padding:0;border:0;background:none;margin-bottom:12px}
+.pfull{width:100%;max-height:62vh;object-fit:contain;border-radius:12px;background:#000;display:block}
+.pprev{width:100%;max-height:38vh;object-fit:contain;border-radius:12px;background:#000;display:block;margin-bottom:10px}
+body.noscroll{overflow:hidden}
+.result{margin-top:4px}.result p{margin:4px 0}
+.cbig{font:700 40px Geist,system-ui;letter-spacing:-.02em;line-height:1.1}.cbig.ok{color:#1f9d3a}.cbig.warn{color:#c77700}.cbig.bad{color:#d32f2f}
+.cfrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}.cfrow select{flex:1 1 auto;width:auto;min-width:0}.cfrow .cfN{width:72px;flex:none}.cfrow .x{flex:none}
+.bxg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.bxg input{padding:10px 4px;text-align:center}
+.atbl tr.hl td{background:var(--soft);font-weight:700}
+.pend{color:#c77700!important}
 @media(max-width:380px){.person{flex-wrap:wrap}.person .acts{flex:1 0 100%;justify-content:stretch}.person .acts .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.chev,.toast{transition:none}}
 </style>
@@ -200,7 +239,7 @@ a.person{cursor:pointer}a.person:hover{border-color:var(--acc)}
 <header><div class="wrap">
   <div class="top" id="top"></div>
   <div class="search" id="searchBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Search any part: LB, strap, 3/4 coupling…" autocomplete="off"></div>
-</div></header>
+</div><div class="offbar" id="offbar" hidden>No signal. Your changes are saved on this phone and sync when you're back online.</div></header>
 <main><div class="wrap" id="view"></div></main>
 <nav class="tabs">
   <a href="#" id="tabCat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Categories</a>
@@ -566,9 +605,9 @@ const pendingJoin=()=>{try{return localStorage.getItem(JOIN_KEY)||''}catch(e){re
 const joinLink=k=>location.origin+location.pathname+'?join='+encodeURIComponent(k);
 const cloud=(window.supabase&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SB_URL))?window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'jobwire-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}}):null;
 if(cloud)document.getElementById('tabCrew').hidden=false;
-const blank=()=>({job:'',items:{},custom:[],names:{},aka:{},photos:{},todo:[]});
+const blank=()=>({job:'',items:{},custom:[],names:{},aka:{},photos:{},todo:[],supply:{}});
 let st=blank();
-const norm=s=>{s.todo=s.todo||[];s.names=s.names||{};s.aka=s.aka||{};s.photos=s.photos||{};s.custom=s.custom||[];s.items=s.items||{};return s};
+const norm=s=>{s.todo=s.todo||[];s.supply=s.supply||{};s.names=s.names||{};s.aka=s.aka||{};s.photos=s.photos||{};s.custom=s.custom||[];s.items=s.items||{};return s};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.items)st=norm(Object.assign(st,s))}catch(e){}
 let me=null,myProfile=null,authReady=!cloud,invites=[],companies=[],photoUrls={};
 const nm=pt=>st.names[pt.id]||pt.name;
@@ -579,7 +618,7 @@ const LOCAL_MSG='Saved on this phone. Sign in to keep it on any phone.',CLOUD_MS
 let syncMsg=LOCAL_MSG;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tmr=null,writing=false,again=false;
-const pack=()=>({job:st.job,items:st.items,custom:st.custom,names:st.names,aka:st.aka,photos:st.photos,todo:st.todo,at:Date.now()});
+const pack=()=>({job:st.job,items:st.items,custom:st.custom,names:st.names,aka:st.aka,photos:st.photos,todo:st.todo,supply:st.supply,at:Date.now()});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}badge();clearTimeout(tmr);tmr=setTimeout(push,700)}
 async function push(){if(!cloud||!me)return;if(writing){again=true;return}writing=true;
  try{const {error}=await cloud.from('user_data').upsert({user_id:me.id,data:pack(),updated_at:new Date().toISOString()});syncMsg=error?'Not saved to your account yet. It tries again on your next change.':CLOUD_MSG}
@@ -627,12 +666,16 @@ const wireRef=`<div class="ref"><h3>Color code</h3><div class="scroll"><table><t
 const view=document.getElementById('view'),top=document.getElementById('top'),qIn=document.getElementById('q'),sb=document.getElementById('searchBox');
 const boltSvg='<svg class="bolt" viewBox="0 0 64 64">'+D.bolt()+'</svg>';
 function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase();
- const crewish=h==='crew'||h.startsWith('co-')||h.startsWith('job-'),clK=h.startsWith('cl-')?(clCache[h.slice(3)]?.l.kind||''):h.startsWith('send-')?h.slice(5):'',isList=h==='list'||clK==='material',isTodo=h==='todo'||clK==='todo',clish=h.startsWith('cl-')||h.startsWith('send-');
- document.getElementById('tabList').classList.toggle('on',isList);document.getElementById('tabTodo').classList.toggle('on',isTodo);document.getElementById('tabCrew').classList.toggle('on',crewish);document.getElementById('tabCat').classList.toggle('on',!isList&&!isTodo&&!clish&&!crewish&&h!=='account');
- sb.hidden=h==='list'||h==='todo'||crewish||clish||h==='account';
- if(!cloud&&(h==='account'||crewish||clish)){location.replace('#');return}
+ const crewish=h==='crew'||h.startsWith('co-')||h.startsWith('job-')||h==='hours'||h.startsWith('hours-co-'),clK=h.startsWith('cl-')?(clCache[h.slice(3)]?.l.kind||''):h.startsWith('send-')?h.slice(5):'',isList=h==='list'||clK==='material',isTodo=h==='todo'||clK==='todo',clish=h.startsWith('cl-')||h.startsWith('send-');
+ document.getElementById('tabList').classList.toggle('on',isList);document.getElementById('tabTodo').classList.toggle('on',isTodo);document.getElementById('tabCrew').classList.toggle('on',crewish);document.getElementById('tabCat').classList.toggle('on',!isList&&!isTodo&&!clish&&!crewish&&h!=='account'&&h!=='alerts');
+ sb.hidden=h==='list'||h==='todo'||crewish||clish||h==='account'||h==='alerts'||h==='calc'||h.startsWith('calc-');
+ if(!cloud&&(h==='account'||crewish||clish||h==='alerts')){location.replace('#');return}
  if(gate())return;
  if(h==='account')return renderAccount();
+ if(h==='alerts')return renderAlerts();
+ if(h==='hours')return renderHours();
+ if(h.startsWith('hours-co-'))return renderCoHours(h.slice(9));
+ if(h==='calc'||h.startsWith('calc-'))return renderCalc(h.slice(5));
  if(h==='crew')return renderCrew();
  if(h.startsWith('co-'))return renderCompany(h.slice(3));
  if(h.startsWith('job-'))return renderJob(h.slice(4));
@@ -648,7 +691,8 @@ function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase(
  const n=total();
  view.innerHTML=`<div class="grid">${CATS.map(c=>`<a class="tile" href="#c-${c.id}">${pic(c.pic[0],c.pic[1]||{})}<b>${esc(c.name)}</b><span>${c.parts.length} parts</span></a>`).join('')}
  <a class="tile listtile" href="#list"><svg class="pic" viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="4" fill="#fff"/><path d="M20 20h24M20 30h24M20 40h16" stroke="#ff4f00" stroke-width="3.5" stroke-linecap="round"/></svg><b>My List</b><span>${n?n+' line'+(n>1?'s':''):'Empty, start adding'}</span></a>
- <a class="tile" href="#todo"><svg class="pic" viewBox="0 0 64 64"><rect x="10" y="6" width="44" height="52" rx="5" fill="url(#gW)" stroke="#43474e" stroke-width="1.2"/><rect x="17" y="16" width="9" height="9" rx="2" fill="#ff4f00"/><path d="m19 20.5 2 2 3.5-4" stroke="#fff" stroke-width="2" fill="none"/><rect x="17" y="31" width="9" height="9" rx="2" fill="none" stroke="#43474e" stroke-width="1.6"/><path d="M31 20.5h16M31 35.5h16M31 49h12" stroke="#43474e" stroke-width="2.4" stroke-linecap="round"/><rect x="17" y="45" width="9" height="9" rx="2" fill="none" stroke="#43474e" stroke-width="1.6"/></svg><b>To Do</b><span>${(()=>{const o=st.todo.filter(t=>!t.done).length;return o?o+' open':'Nothing to do'})()}</span></a></div>`}
+ <a class="tile" href="#todo"><svg class="pic" viewBox="0 0 64 64"><rect x="10" y="6" width="44" height="52" rx="5" fill="url(#gW)" stroke="#43474e" stroke-width="1.2"/><rect x="17" y="16" width="9" height="9" rx="2" fill="#ff4f00"/><path d="m19 20.5 2 2 3.5-4" stroke="#fff" stroke-width="2" fill="none"/><rect x="17" y="31" width="9" height="9" rx="2" fill="none" stroke="#43474e" stroke-width="1.6"/><path d="M31 20.5h16M31 35.5h16M31 49h12" stroke="#43474e" stroke-width="2.4" stroke-linecap="round"/><rect x="17" y="45" width="9" height="9" rx="2" fill="none" stroke="#43474e" stroke-width="1.6"/></svg><b>To Do</b><span>${(()=>{const o=st.todo.filter(t=>!t.done).length;return o?o+' open':'Nothing to do'})()}</span></a>
+ <a class="tile" href="#calc"><svg class="pic" viewBox="0 0 64 64"><rect x="13" y="5" width="38" height="54" rx="6" fill="#2b2e33" stroke="#43474e" stroke-width="1.2"/><rect x="18" y="11" width="28" height="12" rx="2" fill="#cfe8d4"/><path d="M38 14.5 35 17.5h4L36 21" stroke="#2b2e33" stroke-width="1.6" fill="none"/><g fill="#9aa0a7"><rect x="18" y="28" width="7" height="6" rx="1.5"/><rect x="28.5" y="28" width="7" height="6" rx="1.5"/><rect x="18" y="37" width="7" height="6" rx="1.5"/><rect x="28.5" y="37" width="7" height="6" rx="1.5"/><rect x="18" y="46" width="7" height="6" rx="1.5"/><rect x="28.5" y="46" width="7" height="6" rx="1.5"/></g><rect x="39" y="28" width="7" height="24" rx="1.5" fill="#ff4f00"/></svg><b>Calculators</b><span>Voltage drop, fill, wire size</span></a></div>`}
 function renderTodo(){top.innerHTML=boltSvg+'<h1>To Do</h1>'+acctBtn();const open=st.todo.filter(t=>!t.done),done=st.todo.filter(t=>t.done);
  const row=t=>{const i=st.todo.indexOf(t);return `<label class="task${t.done?' done':''}"><input type="checkbox" data-ti="${i}"${t.done?' checked':''}><span>${esc(t.text)}</span><button class="x" data-tdel="${i}" aria-label="Delete">×</button></label>`};
  view.innerHTML=`${clBox('todo')}<form class="custom" id="todoF" style="margin-top:0"><input id="tText" placeholder="Add a task, e.g. pull wire to panel LP-2" style="flex:1 1 200px"><button class="btn pri" type="submit">Add</button></form>
@@ -669,7 +713,7 @@ function renderList(){top.innerHTML=boltSvg+'<h1>My List</h1>'+acctBtn();
  else{CATS.forEach(c=>{const ks=keys.filter(k=>PART[k.split('|')[0]].cat===c).sort((a,b)=>{const pa=PART[a.split('|')[0]],pb=PART[b.split('|')[0]];return c.parts.indexOf(pa)-c.parts.indexOf(pb)||pa.sizes.indexOf(a.split('|')[1])-pb.sizes.indexOf(b.split('|')[1])});
   if(!ks.length)return;body+=`<div class="grp">${esc(c.name)}</div>`+ks.map(k=>{const [id,sz]=k.split('|'),pt=PART[id];return `<div class="li">${picFor(pt)}<span class="nm"><b>${esc(nm(pt))}</b><small>${esc(sz)}</small></span>${qtyCtl(k,st.items[k])}<button class="x" data-del="${esc(k)}" aria-label="Remove">×</button></div>`}).join('')});
   if(st.custom.length)body+='<div class="grp">Other items</div>'+st.custom.map((c,i)=>`<div class="li">${pic('bolt')}<span class="nm"><b>${esc(c.name)}</b><small>Custom</small></span><div class="qty"><button class="cminus" data-i="${i}">−</button><input inputmode="numeric" data-ci="${i}" value="${c.qty||''}" class="has"><button class="plus cplus" data-i="${i}">+</button></div><button class="x" data-cdel="${i}" aria-label="Remove">×</button></div>`).join('')}
- view.innerHTML=`${clBox('material')}<div class="listhead"><input id="job" placeholder="Job name / location (optional)" value="${esc(st.job)}"><button class="btn pri" id="copy">Copy list</button><button class="btn warn" id="clear">Clear</button></div>
+ view.innerHTML=`${clBox('material')}<div class="listhead"><input id="job" placeholder="Job name / location (optional)" value="${esc(st.job)}"><button class="btn pri" id="order">Order</button><button class="btn" id="copy">Copy list</button><button class="btn warn" id="clear">Clear</button></div>
  <p class="sync">${esc(syncMsg)}</p>${confirmClear?`<div class="confirm"><b style="flex:1">Clear every item from the list?</b><button class="btn warn" id="yesClear">Yes, clear</button><button class="btn" id="noClear">Keep</button></div>`:''}
  ${body}<form class="custom" id="customF"><input id="cName" placeholder="Add something not in the catalogue"><input id="cQty" inputmode="numeric" placeholder="Qty"><button class="btn" type="submit">Add</button></form>`}
 function listText(){let t='MATERIAL LIST'+(st.job?' - '+st.job:'')+'\n';CATS.forEach(c=>{const ks=Object.keys(st.items).filter(k=>PART[k.split('|')[0]]?.cat===c);if(!ks.length)return;t+='\n'+c.name.toUpperCase()+'\n';ks.forEach(k=>{const [id,sz]=k.split('|');t+=`${st.items[k]}  x  ${sz} ${nm(PART[id])}\n`})});if(st.custom.length){t+='\nOTHER\n';st.custom.forEach(c=>t+=`${c.qty}  x  ${c.name}\n`)}return t}
@@ -692,6 +736,7 @@ view.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)retur
  if(t.id==='clrDone'){e.preventDefault();st.todo=st.todo.filter(x=>!x.done);save();render();toast('Cleared finished tasks');return}
  if(t.dataset.cdel){st.custom.splice(+t.dataset.cdel,1);save();render();return}
  if(t.classList.contains('cplus')||t.classList.contains('cminus')){const c=st.custom[+t.dataset.i];c.qty=Math.max(1,(+c.qty||0)+(t.classList.contains('cplus')?1:-1));save();render();return}
+ if(t.id==='order'){openSupply(defaultItems('material').split('\n').filter(Boolean),st.job,companies.length===1?companies[0].name:'');return}
  if(t.id==='copy'){const txt=listText();(navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toast('List copied, paste it in a text or email'),()=>toast('Copy not allowed here'));return}
  if(t.id==='clear'){confirmClear=true;render();return}
  if(t.id==='noClear'){confirmClear=false;render();return}
@@ -703,7 +748,7 @@ view.addEventListener('input',e=>{const t=e.target;
  else if(t.dataset.ci!==undefined){t.value=t.value.replace(/\D/g,'');st.custom[+t.dataset.ci].qty=+t.value||1;save()}
  else if(t.id==='job'){st.job=t.value.slice(0,80);save()}});
 function redraw(card){const pt=PART[card.dataset.p];const hit=card.querySelector('.hit')?.textContent.replace(/^Also called “|”$/g,'');const tmp=document.createElement('div');tmp.innerHTML=partCard(pt,true,hit);card.replaceWith(tmp.firstElementChild)}
-async function shrink(file){const bmp=await createImageBitmap(file);const s=Math.min(1,900/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/jpeg',.82))}
+async function shrink(file,max=900){const bmp=await createImageBitmap(file);const s=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/jpeg',.82))}
 view.addEventListener('change',async e=>{const t=e.target;if(t.id!=='edPhoto'||!t.files[0])return;const card=t.closest('.part'),pt=PART[card.dataset.p];
  if(!cloud||!me){toast('Sign in to add photos (tap the person icon at the top)');return}
  try{toast('Uploading photo…');const blob=await shrink(t.files[0]);const path=`${me.id}/${crypto.randomUUID()}.jpg`;
@@ -722,7 +767,8 @@ window.addEventListener('hashchange',()=>{confirmClear=false;if(location.hash)qI
 const personSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
 const backSvg='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 5-7 7 7 7"/></svg>';
 const initial=s=>esc(((s||'?').trim()[0]||'?').toUpperCase());
-function acctBtn(){if(!cloud)return '';return `<button class="acct${me?' in':''}" id="acctBtn" aria-label="${me?'Your account':'Sign in'}">${me&&myProfile?initial(myProfile.display_name):personSvg}</button>`}
+function acctBtn(){if(!cloud)return '';const n=me?alerts.filter(a=>!a.read_at).length:0;
+ return `${me?`<button class="bell" data-go="#alerts" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><i${n?'':' hidden'}>${n>9?'9+':n}</i></button>`:''}<button class="acct${me?' in':''}" id="acctBtn" aria-label="${me?'Your account':'Sign in'}">${me&&myProfile?initial(myProfile.display_name):personSvg}</button>`}
 const backTop=(label,title,href)=>`<button class="back" data-go="${esc(href)}">${backSvg}${esc(label)}</button><h1>${esc(title)}</h1>`;
 document.getElementById('top').addEventListener('click',e=>{
  if(e.target.closest('#acctBtn')){location.hash='#account';return}
@@ -743,12 +789,12 @@ async function onAuth(session){const uid=session&&session.user?session.user.id:n
  if(authReady&&(me?me.id:null)===uid)return;
  const um=(session&&session.user&&session.user.user_metadata)||{};
  me=uid?{id:uid,email:session.user.email||'',first:String(um.given_name||(um.full_name||um.name||'').split(' ')[0]||'').slice(0,30),last:String(um.family_name||(um.full_name||um.name||'').split(' ').slice(1).join(' ')||'').slice(0,30)}:null;
- if(me){const {data}=await cloud.from('profiles').select(PF).eq('id',me.id).maybeSingle();myProfile=data||null;if(data)profCache[data.id]=data;
-  syncMsg=CLOUD_MSG;await pull();loadInvites()}
- else{myProfile=null;invites=[];companies=[];syncMsg=LOCAL_MSG}
+ if(me){myProfile=null;restoreSnap();const {data,error}=await cloud.from('profiles').select(PF).eq('id',me.id).maybeSingle();if(!error)myProfile=data||null;if(myProfile)profCache[myProfile.id]=myProfile;
+  syncMsg=CLOUD_MSG;await pull();loadInvites();afterSignIn()}
+ else{myProfile=null;invites=[];companies=[];alerts=[];clockOpen=undefined;clockJobs=[];bellBadge();syncMsg=LOCAL_MSG}
  authReady=true;badge();if(myProfile&&pendingJoin()&&location.hash!=='#crew')location.hash='#crew';render()}
 if(cloud)cloud.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>onAuth(session),0)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me)loadInvites()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me){loadInvites();loadAlerts();loadClock();flushOutbox()}});
 
 /* ---------- sign-in gate (Google) + account page ---------- */
 let confirmDelete=false;
@@ -799,17 +845,17 @@ async function signOut(){clearTimeout(tmr);await push();await cloud.auth.signOut
 async function deleteAccount(f){if(document.getElementById('dWord').value.trim().toUpperCase()!=='DELETE')return setMsg('delMsg','Type DELETE to confirm.');
  busy(f,true,'Deleting…');
  try{const {data:files}=await cloud.storage.from('photos').list(me.id,{limit:1000});if(files&&files.length)await cloud.storage.from('photos').remove(files.map(x=>me.id+'/'+x.name));
-  clearTimeout(tmr);const {error}=await cloud.rpc('delete_me');if(error)throw error;await cloud.auth.signOut();st=blank();try{localStorage.removeItem(KEY)}catch(e){}
+  clearTimeout(tmr);const {error}=await cloud.rpc('delete_me');if(error)throw error;try{localStorage.removeItem('jobwire-snap-'+me.id);localStorage.removeItem('jobwire-outbox-'+me.id)}catch(e){}await cloud.auth.signOut();st=blank();try{localStorage.removeItem(KEY)}catch(e){}
   confirmDelete=false;toast('Your account was deleted');location.hash='#'}
  catch(err){busy(f,false);setMsg('delMsg',friendly(err))}}
 
 /* ---------- crew: invites, companies, people search ---------- */
 async function loadInvites(){if(!cloud||!me)return;
  if(myProfile)await cloud.rpc('claim_email_invites').then(()=>{},()=>{});
- const {data}=await cloud.from('company_invites').select('id,company_id,invited_by,created_at,companies(name)').eq('user_id',me.id).order('created_at',{ascending:false});
- invites=(data||[]).filter(i=>i.companies);await profilesFor(invites.map(i=>i.invited_by));badge();if(location.hash==='#crew')fillCrew()}
-async function loadCompanies(){const {data}=await cloud.from('company_members').select('role,companies(id,name,owner_id)').eq('user_id',me.id);
- companies=(data||[]).filter(r=>r.companies).map(r=>({id:r.companies.id,name:r.companies.name,owner:r.companies.owner_id,role:r.role})).sort((a,b)=>a.name.localeCompare(b.name));
+ const {data,error}=await cloud.from('company_invites').select('id,company_id,invited_by,created_at,companies(name)').eq('user_id',me.id).order('created_at',{ascending:false});
+ if(error)return;invites=(data||[]).filter(i=>i.companies);await profilesFor(invites.map(i=>i.invited_by));badge();if(location.hash==='#crew')fillCrew()}
+async function loadCompanies(){const {data,error}=await cloud.from('company_members').select('role,companies(id,name,owner_id)').eq('user_id',me.id);
+ if(error)return;companies=(data||[]).filter(r=>r.companies).map(r=>({id:r.companies.id,name:r.companies.name,owner:r.companies.owner_id,role:r.role})).sort((a,b)=>a.name.localeCompare(b.name));
  if(companies.length){const {data:m}=await cloud.from('company_members').select('company_id').in('company_id',companies.map(c=>c.id));companies.forEach(c=>c.count=(m||[]).filter(x=>x.company_id===c.id).length)}}
 const adminCos=()=>companies.filter(c=>c.role!=='member');
 function signedOutCrew(){view.innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/></svg>
@@ -819,7 +865,7 @@ function renderCrew(){top.innerHTML=boltSvg+'<h1>Crew</h1>'+acctBtn();
  if(!cloud){view.innerHTML=notReady;return}
  if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
  if(!me)return signedOutCrew();
- view.innerHTML=`<div id="crInv"></div><div class="grp">Your companies</div><div id="crCos"><p class="sub">Loading…</p></div>
+ view.innerHTML=`<div id="pushTip"></div><div id="crClock"></div><div id="crInv"></div><div class="grp">Your companies</div><div id="crCos"><p class="sub">Loading…</p></div>
   <form class="custom" id="crNew"><input id="crName" maxlength="60" placeholder="New company name" style="flex:1 1 200px"><button class="btn pri" type="submit">Create</button></form>
   <div class="grp">Have an invite code?</div>${pendingJoin()?'<p class="note" style="margin:0 0 4px">You opened an invite link. Tap <b>Join</b> to join the company.</p>':''}
   <form class="custom" id="crJoin" style="margin-top:0"><input id="crCode" maxlength="12" placeholder="e.g. K7QP-3MXD" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(pendingJoin())}" style="flex:1 1 160px;text-transform:uppercase;letter-spacing:1px"><button class="btn pri" type="submit">Join</button></form>
@@ -827,7 +873,7 @@ function renderCrew(){top.innerHTML=boltSvg+'<h1>Crew</h1>'+acctBtn();
   <div id="pplRes" style="margin-top:10px"></div>
   <div class="grp">Invite someone to JobWire</div><form class="custom" id="crTx" style="margin-top:0"><input id="crPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="24" placeholder="Phone number (optional)" style="flex:1 1 200px"><button class="btn pri" type="submit">Text invite</button></form>
   <p class="note" style="margin-top:-8px">Texts them a link to the app. To put them in your company too, use Invite by text on the company's page.</p>`;
- fillCrew();loadCompanies().then(fillCrew);loadInvites()}
+ fillCrew();fillPushTip();fillClock();loadCompanies().then(()=>{fillCrew();fillClock()});loadInvites();loadClock()}
 function fillCrew(){if(location.hash!=='#crew')return;const inv=document.getElementById('crInv'),cos=document.getElementById('crCos');if(!inv||!cos)return;
  inv.innerHTML=invites.length?'<div class="grp">Invites</div>'+invites.map(i=>`<div class="person"><span class="av co">${initial(i.companies.name)}</span>
   <span class="nm"><b>${esc(i.companies.name)}</b><small>Invited by ${esc(profCache[i.invited_by]?.display_name||'someone')}</small></span>
@@ -852,7 +898,7 @@ async function searchPeople(q,outId,coId){const out=document.getElementById(outI
 
 /* ---------- one company ---------- */
 const crewCache={};
-async function loadCompany(id){const {data:co}=await cloud.from('companies').select('id,name,owner_id,join_code').eq('id',id).maybeSingle();if(!co)return null;
+async function loadCompany(id){const {data:co,error:coErr}=await cloud.from('companies').select('id,name,owner_id,join_code').eq('id',id).maybeSingle();if(coErr)throw coErr;if(!co)return null;
  const {data:mem}=await cloud.from('company_members').select('user_id,role,joined_at,job_title,can_set_titles').eq('company_id',id);
  const mine=(mem||[]).find(m=>m.user_id===me.id);if(!mine)return null;
  const isAdmin=mine.role!=='member',canTitle=isAdmin||!!mine.can_set_titles;let pend=[],pendEmail=[];
@@ -879,9 +925,9 @@ function renderCompany(id){const c=crewCache[id];top.innerHTML=backTop('Crew',c?
  view.innerHTML=`<div id="coJobs"></div><div id="coBody"><p class="sub">Loading…</p></div><div id="coAdmin"></div><div id="coFoot"></div>`;
  if(c)fillCompany(id);
  loadCompany(id).then(x=>{if(!x){if(location.hash==='#co-'+id){view.innerHTML='<div class="empty"><b>This company isn\'t available</b>You may have left it or been removed.</div>'}return}
-  crewCache[id]=x;if(location.hash==='#co-'+id){top.querySelector('h1').textContent=x.co.name;fillCompany(id)}})}
+  crewCache[id]=x;if(location.hash==='#co-'+id){top.querySelector('h1').textContent=x.co.name;fillCompany(id)}}).catch(()=>{if(!crewCache[id]&&location.hash==='#co-'+id)view.innerHTML=offlineHtml})}
 function fillCompany(id){const c=crewCache[id];const body=document.getElementById('coBody');if(!c||!body)return;
- const jb=document.getElementById('coJobs');if(jb)jb.innerHTML=jobsHtml(c,id);
+ const jb=document.getElementById('coJobs');if(jb)jb.innerHTML=jobsHtml(c,id)+(c.isAdmin?`<a class="person" href="#hours-co-${esc(id)}" style="margin-top:10px"><span class="av co">${clockSvg}</span><span class="nm"><b>Hours</b><small>Time clock for everyone in ${esc(c.co.name)}</small></span>${chevR}</a>`:'');
  const active=(c.jobs||[]).filter(j=>j.status==='active');
  body.innerHTML=`<div class="grp">People</div><p class="sub">${c.mem.length} ${c.mem.length===1?'person':'people'} in ${esc(c.co.name)}</p>`+c.mem.map(m=>{const p=profCache[m.user_id],you=m.user_id===me.id;
   const onJobs=active.filter(j=>(j.job_members||[]).some(x=>x.user_id===m.user_id)),free=active.filter(j=>!onJobs.includes(j));
@@ -913,7 +959,7 @@ function fillCompany(id){const c=crewCache[id];const body=document.getElementByI
    :`<button class="btn warn" data-c="askdelco" data-co="${esc(id)}">Delete company…</button>`}`
   :`<button class="btn warn" data-c="leave" data-co="${esc(id)}">Leave ${esc(c.co.name)}</button>`)}
 view.addEventListener('change',e=>{if(e.target.id!=='tSel')return;const o=document.getElementById('tOther');if(!o)return;o.hidden=e.target.value!=='__other';if(!o.hidden)o.focus()});
-async function refreshCo(id){const x=await loadCompany(id);if(x){crewCache[id]=x;fillCompany(id)}else if(location.hash==='#co-'+id)location.hash='#crew'}
+async function refreshCo(id){let x;try{x=await loadCompany(id)}catch(e){return toast(friendly(e))}if(x){crewCache[id]=x;fillCompany(id)}else if(location.hash==='#co-'+id)location.hash='#crew'}
 
 /* ---------- crew and account events ---------- */
 const isPhone=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
@@ -998,7 +1044,9 @@ view.addEventListener('click',async e=>{
  if(c==='leave'){error=did(await cloud.from('company_members').delete().eq('company_id',co).eq('user_id',me.id).select('user_id'));if(!error){delete crewCache[co];await loadCompanies();toast('You left the company');location.hash='#crew';return}}
  if(c==='askdelco'){confirmCo=co;fillCompany(co);return}
  if(c==='nodelco'){confirmCo=null;fillCompany(location.hash.slice(4));return}
- if(c==='delco'){error=did(await cloud.from('companies').delete().eq('id',co).select('id'));if(!error){confirmCo=null;delete crewCache[co];await loadCompanies();toast('Company deleted');location.hash='#crew';return}}
+ if(c==='delco'){b.disabled=true;try{const {data:js}=await cloud.from('company_jobs').select('id').eq('company_id',co);
+   for(const j of js||[]){const {data:fs}=await cloud.storage.from('job-photos').list(j.id,{limit:1000});if(fs&&fs.length)await cloud.storage.from('job-photos').remove(fs.map(f=>j.id+'/'+f.name))}}catch(_){}
+  error=did(await cloud.from('companies').delete().eq('id',co).select('id'));if(!error){confirmCo=null;delete crewCache[co];await loadCompanies();toast('Company deleted');location.hash='#crew';return}}
  b.disabled=false;if(error)toast(friendly(error))});
 
 /* ================= shared checklists (material + to-do) ================= */
@@ -1012,7 +1060,7 @@ function jobsHtml(c,id){const act=c.jobs.filter(j=>j.status==='active'),done=c.j
  if(c.isAdmin)h+=`<form class="custom" id="jobNew" data-co="${esc(id)}"><input id="jobName" maxlength="80" placeholder="New job, e.g. Smith house rewire" style="flex:1 1 200px"><button class="btn pri" type="submit">Add job</button></form>`;
  if(done.length)h+=`<details class="donejobs"><summary>Finished jobs (${done.length})</summary>${done.map(row).join('')}</details>`;
  return h}
-async function loadJob(id){const {data:j}=await cloud.from('company_jobs').select('id,company_id,name,details,status,created_by,companies(name)').eq('id',id).maybeSingle();if(!j)return null;
+async function loadJob(id){const {data:j,error:jErr}=await cloud.from('company_jobs').select('id,company_id,name,details,status,created_by,companies(name)').eq('id',id).maybeSingle();if(jErr)throw jErr;if(!j)return null;
  const [{data:crew},{data:mem}]=await Promise.all([cloud.from('job_members').select('user_id,is_lead').eq('job_id',id),cloud.from('company_members').select('user_id,role,job_title').eq('company_id',j.company_id)]);
  const mine=(mem||[]).find(m=>m.user_id===me.id);if(!mine)return null;
  await profilesFor((mem||[]).map(m=>m.user_id));
@@ -1026,8 +1074,8 @@ function renderJob(id){const c=jobCache[id];top.innerHTML=backTop('Back',c?c.j.n
  if(!c)jobQv='';view.innerHTML='<div id="jobBody"><p class="sub">Loading…</p></div>';if(c)fillJob(id);
  loadJob(id).then(x=>{if(location.hash!=='#job-'+id)return;
   if(!x){view.innerHTML='<div class="empty"><b>This job isn\'t available</b>It may have been deleted, or you were taken off it.</div>';return}
-  jobCache[id]=x;top.innerHTML=backTop('Back',x.j.name,'#co-'+x.j.company_id);fillJob(id)})}
-async function refreshJob(id){const x=await loadJob(id);if(location.hash!=='#job-'+id)return;if(!x){location.hash='#crew';return}jobCache[id]=x;const h1=top.querySelector('h1');if(h1)h1.textContent=x.j.name;fillJob(id)}
+  if(jobCache[id]){x.lists=jobCache[id].lists;x.photos=jobCache[id].photos}jobCache[id]=x;top.innerHTML=backTop('Back',x.j.name,'#co-'+x.j.company_id);fillJob(id);loadJobExtras(id)}).catch(()=>{if(!jobCache[id]&&location.hash==='#job-'+id)view.innerHTML=offlineHtml})}
+async function refreshJob(id){let x;try{x=await loadJob(id)}catch(e){return toast(friendly(e))}if(x&&jobCache[id]){x.lists=jobCache[id].lists;x.photos=jobCache[id].photos}if(location.hash!=='#job-'+id)return;if(!x){location.hash='#crew';return}jobCache[id]=x;const h1=top.querySelector('h1');if(h1)h1.textContent=x.j.name;fillJob(id);loadJobExtras(id)}
 function fillJob(id){const c=jobCache[id],body=document.getElementById('jobBody');if(!c||!body)return;const {j,isAdmin,isLead,canRun,crew,others}=c,onIt=crew.some(m=>m.user_id===me.id);
  const sub=m=>[m.is_lead?'Job lead':'',m.job_title||profCache[m.user_id]?.trade||'',m.role==='owner'?'Owner':m.role==='admin'?'Manager':''].filter(Boolean).map(esc).join(' · ');
  const crewActs=m=>{let a='';const u=esc(m.user_id);
@@ -1038,6 +1086,9 @@ function fillJob(id){const c=jobCache[id],body=document.getElementById('jobBody'
  let h=`<p class="sub">${esc(c.coName)}${j.status==='done'?' <span class="role">Finished</span>':''}</p>`;
  if(j.details)h+=`<p class="jdet">${esc(j.details)}</p>`;
  h+=`<div class="btns" style="margin:4px 0 4px"><button class="btn pri sm" data-j="send" data-k="material">Send material list to crew</button><button class="btn sm" data-j="send" data-k="todo">Make to-do checklist</button></div>`;
+ if(onIt||isAdmin){if(clockOpen&&clockOpen.job_id===id)h+=`<p class="clockline"><span class="cdot"></span><span>You're clocked in to this job · <span data-since="${esc(clockOpen.start_at)}">${dur(Date.now()-new Date(clockOpen.start_at))}</span></span><a href="#crew" style="margin-left:auto">Clock out</a></p>`;
+  else if(clockOpen===null&&j.status==='active')h+=`<button class="btn sm" data-v2="clockjob" data-id="${esc(id)}" data-co="${esc(j.company_id)}" style="margin-bottom:4px">${clockSvg} Clock in to this job</button>`}
+ h+=`<div id="jobLists">${jobListsHtml(c)}</div><div id="jobPhotos">${jobPhotosHtml(c,id)}</div>`;
  if(isLead&&!isAdmin)h+=`<p class="note">You're the job lead. You can add people to this job, take crew off it and change its details.</p>`;
  h+=`<div class="grp">Crew on this job (${crew.length})</div>`+(crew.length?crew.map(m=>prow(m,crewActs(m))).join(''):`<p class="note">No one on this job yet.${canRun?' Add people below.':''}</p>`);
  if(isAdmin&&crew.length&&!crew.some(m=>m.is_lead))h+=`<p class="note">Tip: tap Make lead on someone so they can add crew to this job themselves.</p>`;
@@ -1069,10 +1120,11 @@ async function jobAct(b){const a=b.dataset.j,id=location.hash.slice(5),c=jobCach
   toast(s==='done'?'Job marked finished. It moved to Finished jobs.':'Job reopened');return refreshJob(id)}
  if(a==='delask'){jobConfirmDel=id;return fillJob(id)}
  if(a==='delno'){jobConfirmDel=null;return fillJob(id)}
- if(a==='delyes'){b.disabled=true;const e=nope(await cloud.from('company_jobs').delete().eq('id',id).select('id'));if(e){b.disabled=false;return toast(friendly(e))}
+ if(a==='delyes'){b.disabled=true;try{const {data:fs}=await cloud.storage.from('job-photos').list(id,{limit:1000});if(fs&&fs.length)await cloud.storage.from('job-photos').remove(fs.map(f=>id+'/'+f.name))}catch(_){}
+  const e=nope(await cloud.from('company_jobs').delete().eq('id',id).select('id'));if(e){b.disabled=false;return toast(friendly(e))}
   jobConfirmDel=null;delete jobCache[id];toast('Job deleted');location.hash='#co-'+c.j.company_id}}
 view.addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(b){e.preventDefault();jobAct(b);return}
- const sj=e.target.closest('button[data-sj]');if(sj&&sendState){e.preventDefault();const j=(sendState.jobs||[]).find(x=>x.id===sj.dataset.sj);if(j)tickPeople(j.job_members.map(m=>m.user_id))}});
+ const sj=e.target.closest('button[data-sj]');if(sj&&sendState){e.preventDefault();const j=(sendState.jobs||[]).find(x=>x.id===sj.dataset.sj);if(j){tickPeople(j.job_members.map(m=>m.user_id));const js=document.getElementById('sJob');if(js&&!js.value)js.value=j.id}}});
 view.addEventListener('input',e=>{if(e.target.id==='jobQ'){jobQv=e.target.value;filterJobQ()}});
 view.addEventListener('change',async e=>{const s=e.target;if(s.dataset.jobpick===undefined||!s.value)return;const jid=s.value,u=s.dataset.jobpick,co=s.dataset.co;s.disabled=true;
  const r=await cloud.from('job_members').insert({job_id:jid,user_id:u,added_by:me.id});s.disabled=false;if(r.error){s.value='';return toast(friendly(r.error))}
@@ -1114,10 +1166,11 @@ function defaultItems(kind){
 async function membersOf(coId){const {data}=await cloud.from('company_members').select('user_id,role,job_title').eq('company_id',coId);await profilesFor((data||[]).map(m=>m.user_id));
  return (data||[]).filter(m=>m.user_id!==me.id&&profCache[m.user_id]).map(m=>({...profCache[m.user_id],job_title:m.job_title})).sort((a,b)=>a.display_name.localeCompare(b.display_name))}
 function renderSend(kind){top.innerHTML=backTop('Back',kind==='material'?'Send checklist':'Make checklist',kind==='material'?'#list':'#todo');
- const sj=sendJob;sendJob=null;sendState={kind,people:new Set(),job:sj,jobs:[]};
+ const sj=sendJob;sendJob=null;sendState={kind,people:new Set(),job:sj,jobs:[],jobId:sj?sj.id:null};
  view.innerHTML=`<p class="note">${kind==='material'?'Pick who gets this list. Each person can check items off as they grab them, and everyone sees what\'s been grabbed.':'Pick who gets this checklist. Anyone on it can check things off as they get them done, and everyone sees the progress.'}</p>
  <form class="form" id="sendF"><label>Checklist name<input id="sTitle" maxlength="80" value="${esc(sj?(sj.name+(kind==='material'?' materials':' to-dos')).slice(0,80):kind==='material'?(st.job||'Material list'):'To-dos')}" required></label>
   <label>Company<select id="sCo" class="pplq" style="width:100%"><option value="">Loading…</option></select></label>
+  <label>Job (optional)<select id="sJob" class="pplq" style="width:100%"><option value="">No job</option></select></label>
   <div><div style="font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">Send to<button type="button" class="btn sm" id="sAll" style="min-height:36px">Select all</button></div><div id="sJobs"></div><div id="sPeople"><p class="note">Loading…</p></div></div>
   <label>Items, one per line<textarea id="sItems" rows="9" placeholder="${kind==='material'?'e.g. 10 x 3/4&quot; EMT conduit':'e.g. Pull wire to panel LP-2'}">${esc(defaultItems(kind))}</textarea></label>
   <p class="msg" id="sMsg"></p><button class="btn pri" type="submit">Send checklist</button></form>`;
@@ -1129,40 +1182,43 @@ async function sendPeople(coId){const box=document.getElementById('sPeople');if(
  box.innerHTML=ppl.length?ppl.map(p=>`<label class="task pick"><input type="checkbox" data-sp="${esc(p.id)}"><span><b>${esc(p.display_name)}</b>${p.job_title||p.trade?`<small>${esc(p.job_title||p.trade)}</small>`:''}</span></label>`).join('')
   :'<p class="note">No one else is in this company yet. Invite people from the Crew tab first.</p>';
  if(sendState.job&&sendState.job.co===coId){tickPeople(sendState.job.people);sendState.job=null}
- const jb=document.getElementById('sJobs');if(!jb||!ppl.length)return;jb.innerHTML='';
+ const jb=document.getElementById('sJobs');if(!jb)return;jb.innerHTML='';
  const {data:jobs}=await cloud.from('company_jobs').select('id,name,job_members(user_id)').eq('company_id',coId).eq('status','active').order('name');
- if(document.getElementById('sCo')?.value!==coId)return;sendState.jobs=(jobs||[]).filter(j=>j.job_members.some(m=>m.user_id!==me.id));
+ if(document.getElementById('sCo')?.value!==coId)return;
+ const js=document.getElementById('sJob');if(js){js.innerHTML='<option value="">No job</option>'+(jobs||[]).map(j=>`<option value="${esc(j.id)}">${esc(j.name)}</option>`).join('');if(sendState.jobId&&(jobs||[]).some(j=>j.id===sendState.jobId))js.value=sendState.jobId}
+ if(!ppl.length)return;sendState.jobs=(jobs||[]).filter(j=>j.job_members.some(m=>m.user_id!==me.id));
  if(sendState.jobs.length)jb.innerHTML=`<div class="jobchips"><span>Tick a job's crew:</span>${sendState.jobs.map(j=>`<button type="button" class="btn sm" data-sj="${esc(j.id)}">${esc(j.name)}</button>`).join('')}</div>`}
 async function sendChecklist(f){const kind=sendState.kind,title=document.getElementById('sTitle').value.trim().slice(0,80),coId=document.getElementById('sCo').value;
  const items=document.getElementById('sItems').value.split('\n').map(s=>s.trim().slice(0,200)).filter(Boolean).slice(0,300);
  if(!title)return setMsg('sMsg','Give the checklist a name.');if(!coId)return setMsg('sMsg','Pick a company.');
  if(!sendState.people.size)return setMsg('sMsg','Tick at least one person to send it to.');if(!items.length)return setMsg('sMsg','Add at least one item.');
  busy(f,true,'Sending…');let listId=null;
- try{const {data,error}=await cloud.from('shared_lists').insert({company_id:coId,created_by:me.id,kind,title}).select('id').single();if(error)throw error;listId=data.id;
+ try{const {data,error}=await cloud.from('shared_lists').insert({company_id:coId,created_by:me.id,kind,title,job_id:document.getElementById('sJob')?.value||null}).select('id').single();if(error)throw error;listId=data.id;
   const r1=await cloud.from('shared_list_people').insert([...sendState.people].map(u=>({list_id:listId,user_id:u})));if(r1.error)throw r1.error;
   const r2=await cloud.from('shared_list_items').insert(items.map((t,i)=>({list_id:listId,text:t,pos:i})));if(r2.error)throw r2.error;
   busy(f,false);toast(`Sent to ${sendState.people.size} ${sendState.people.size===1?'person':'people'}`);clSum[kind]=null;location.hash='#cl-'+listId}
  catch(err){if(listId)await cloud.from('shared_lists').delete().eq('id',listId);busy(f,false);setMsg('sMsg',friendly(err))}}
 
 /* ----- one checklist ----- */
-async function loadChecklist(id){const {data:l}=await cloud.from('shared_lists').select('id,title,kind,company_id,created_by,created_at,companies(name)').eq('id',id).maybeSingle();if(!l)return null;
- const [{data:ppl},{data:its}]=await Promise.all([cloud.from('shared_list_people').select('user_id,added_at').eq('list_id',id),cloud.from('shared_list_items').select('id,text,pos,done,done_by,done_at').eq('list_id',id).order('pos').order('id')]);
+async function loadChecklist(id){const {data:l,error:lErr}=await cloud.from('shared_lists').select('id,title,kind,company_id,created_by,created_at,job_id,companies(name)').eq('id',id).maybeSingle();if(lErr)throw lErr;if(!l)return null;
+ const [{data:ppl},{data:its,error:iErr}]=await Promise.all([cloud.from('shared_list_people').select('user_id,added_at').eq('list_id',id),cloud.from('shared_list_items').select('id,text,pos,done,done_by,done_at').eq('list_id',id).order('pos').order('id')]);
  await profilesFor([l.created_by,...(ppl||[]).map(p=>p.user_id),...(its||[]).map(i=>i.done_by)]);
- return {l,people:ppl||[],items:its||[],mine:l.created_by===me.id}}
+ if(iErr)throw iErr;return applyOutbox({l,people:ppl||[],items:its||[],mine:l.created_by===me.id})}
 function renderChecklist(id){const c=clCache[id];top.innerHTML=backTop('Back',c?c.l.title:'Checklist',c&&c.l.kind==='todo'?'#todo':'#list');
  view.innerHTML=`<div id="clBody"><p class="sub">Loading…</p></div>`;if(c)fillChecklist(id);
  const go=()=>loadChecklist(id).then(x=>{if(location.hash!=='#cl-'+id)return;
   if(!x){view.innerHTML='<div class="empty"><b>This checklist isn\'t available</b>It may have been deleted, or you were taken off it.</div>';return}
   const before=clCache[id]?JSON.stringify([clCache[id].items,clCache[id].people,clCache[id].l.title]):'';clCache[id]=x;
-  if(before!==JSON.stringify([x.items,x.people,x.l.title])){const h1=top.querySelector('h1');if(h1)h1.textContent=x.l.title;const back=top.querySelector('[data-go]');if(back)back.dataset.go=x.l.kind==='todo'?'#todo':'#list';fillChecklist(id)}});
+  if(before!==JSON.stringify([x.items,x.people,x.l.title])){const h1=top.querySelector('h1');if(h1)h1.textContent=x.l.title;const back=top.querySelector('[data-go]');if(back)back.dataset.go=x.l.kind==='todo'?'#todo':'#list';fillChecklist(id)}}).catch(()=>{if(!clCache[id]&&location.hash==='#cl-'+id)view.innerHTML=offlineHtml});
  go();clearInterval(clPoll);clPoll=setInterval(()=>{if(location.hash!=='#cl-'+id){clearInterval(clPoll);return}if(!document.hidden&&!clBusy)go()},8000)}
 let clBusy=0;
 function fillChecklist(id){const c=clCache[id],body=document.getElementById('clBody');if(!c||!body)return;const {l,items,people,mine}=c;
  const done=items.filter(i=>i.done).length,pct=items.length?Math.round(done/items.length*100):0,who=u=>profCache[u]?.display_name||'Someone';
- const row=i=>`<label class="task cli${i.done?' done':''}"><input type="checkbox" data-cli="${esc(i.id)}"${i.done?' checked':''}><span><span class="t">${esc(i.text)}</span>${i.done?`<small class="by">✓ ${esc(i.done_by===me.id?'You':who(i.done_by))}${i.done_at?' · '+esc(clTime(i.done_at)):''}</small>`:''}</span>${mine?`<button class="x" data-cl="delitem" data-id="${esc(i.id)}" aria-label="Remove item">×</button>`:''}</label>`;
+ const row=i=>`<label class="task cli${i.done?' done':''}"><input type="checkbox" data-cli="${esc(i.id)}"${i.done?' checked':''}><span><span class="t">${esc(i.text)}</span>${i.done?`<small class="by">✓ ${esc(i.done_by===me.id?'You':who(i.done_by))}${i.done_at?' · '+esc(clTime(i.done_at)):''}</small>`:''}${i.pending?'<small class="by pend">Saved on this phone, syncs when you have signal</small>':''}</span>${mine?`<button class="x" data-cl="delitem" data-id="${esc(i.id)}" aria-label="Remove item">×</button>`:''}</label>`;
  const open=items.filter(i=>!i.done),fin=items.filter(i=>i.done);
  body.innerHTML=`<p class="sub" style="margin-bottom:6px">${mine?'You sent this':'From '+esc(who(l.created_by))} · ${esc(l.companies?.name||'')}</p>
   <div class="prog"><div class="bar"><i style="width:${pct}%"></i></div><b>${done} of ${items.length} done</b></div>
+  ${l.kind==='material'&&items.length?'<button class="btn sm" data-cl="supply" style="margin:0 0 6px">Send to supply house</button>':''}
   ${items.length?'':'<p class="note">No items yet.</p>'}
   ${open.length?`<div class="grp">${l.kind==='material'?'Still to grab':'Still to do'} · ${open.length}</div>`+open.map(row).join(''):(items.length?'<div class="tip" style="margin:14px 0">Everything is checked off. Nice work!</div>':'')}
   ${fin.length?`<div class="grp">${l.kind==='material'?'Grabbed':'Done'} · ${fin.length}</div>`+fin.map(row).join(''):''}
@@ -1175,6 +1231,7 @@ function fillChecklist(id){const c=clCache[id],body=document.getElementById('clB
   ${mine?(clConfirmDel===id?`<div class="confirm"><b style="flex:1">Delete this checklist for everyone?</b><button class="btn warn" data-cl="delyes">Yes, delete</button><button class="btn" data-cl="delno">Keep</button></div>`:`<button class="btn warn" data-cl="delask">Delete checklist…</button>`)
    :`<button class="btn warn" data-cl="leave">Leave this checklist</button>`}`}
 async function clAct(b){const a=b.dataset.cl,id=location.hash.slice(4),c=clCache[id];if(!c)return;let r;
+ if(a==='supply'){const jn=c.l.job_id&&jobCache[c.l.job_id]?jobCache[c.l.job_id].j.name:c.l.title;return openSupply(c.items.map(i=>i.text),jn,c.l.companies?.name||'')}
  if(a==='delitem'){const it=c.items.find(i=>i.id===b.dataset.id);c.items=c.items.filter(i=>i.id!==b.dataset.id);fillChecklist(id);
   r=await cloud.from('shared_list_items').delete().eq('id',b.dataset.id).select('id');if(r.error||!r.data?.length){if(it)c.items.push(it);c.items.sort((x,y)=>x.pos-y.pos);fillChecklist(id);toast(friendly(r.error||'Couldn\'t remove it'))}return}
  if(a==='rmperson'){r=await cloud.from('shared_list_people').delete().eq('list_id',id).eq('user_id',b.dataset.u).select('user_id');if(r.error||!r.data?.length)return toast(friendly(r.error||'Couldn\'t remove them'));
@@ -1191,8 +1248,13 @@ async function clAct(b){const a=b.dataset.cl,id=location.hash.slice(4),c=clCache
  if(a==='leave'){r=await cloud.from('shared_list_people').delete().eq('list_id',id).eq('user_id',me.id).select('user_id');if(r.error||!r.data?.length)return toast(friendly(r.error||'Couldn\'t leave it'));
   delete clCache[id];clSum[c.l.kind]=null;toast('You left the checklist');location.hash=c.l.kind==='todo'?'#todo':'#list';return}}
 async function clToggle(inp){const id=location.hash.slice(4),c=clCache[id];if(!c)return;const it=c.items.find(i=>i.id===inp.dataset.cli);if(!it)return;
- const was={done:it.done,done_by:it.done_by,done_at:it.done_at};it.done=inp.checked;it.done_by=inp.checked?me.id:null;it.done_at=inp.checked?new Date().toISOString():null;clBusy++;fillChecklist(id);
+ const was={done:it.done,done_by:it.done_by,done_at:it.done_at};it.done=inp.checked;it.done_by=inp.checked?me.id:null;it.done_at=inp.checked?new Date().toISOString():null;
+ const offlineTick=()=>{queueTick(it.id,it.done);it.pending=true;fillChecklist(id);saveSnap();toast('Saved on this phone. It syncs when you have signal.')};
+ if(!navigator.onLine)return offlineTick();
+ clBusy++;fillChecklist(id);
  const r=await cloud.from('shared_list_items').update({done:it.done}).eq('id',it.id).select('id,done,done_by,done_at');clBusy--;
+ if(r.error&&isNetErr(r.error))return offlineTick();
+ delete it.pending;if(!r.error)dropQueued(it.id);
  if(r.error||!r.data?.length){Object.assign(it,was);fillChecklist(id);return toast(friendly(r.error||'Couldn\'t save that. Check your connection.'))}
  Object.assign(it,r.data[0]);fillChecklist(id)}
 view.addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(b){e.preventDefault();clAct(b);return}
@@ -1207,6 +1269,337 @@ view.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='sendF'&&f.i
  const pos=c.items.reduce((m,i)=>Math.max(m,i.pos),-1)+1;busy(f,true,'Adding…');
  const {data,error}=await cloud.from('shared_list_items').insert({list_id:id,text,pos}).select('id,text,pos,done,done_by,done_at').single();busy(f,false);
  if(error)return toast(friendly(error));c.items.push(data);fillChecklist(id);document.getElementById('clNew')?.focus()});
+
+/* ================= v2: offline, alerts, supply house, calculators, job lists + photos, time clock ================= */
+const VAPID='BH6M2uFfJeYFpzzujgerdnP0rkzii53BhXwpRA47MYWzy-CI9RQRCFWhoKALYxwhsNGlMVvNyrfN00rfuxbxs6k';
+const isNetErr=e=>!navigator.onLine||/fetch|network|load failed|timed? ?out|offline/i.test(String(e&&(e.message||e)||''));
+const offlineHtml='<div class="empty"><b>No signal right now</b>This opens once you\'re back online. Your list, to-dos and checklists you\'ve opened before still work.</div>';
+const chevR=chev.replace('class="chev"','class="chev" style="transform:rotate(-90deg)"');
+const clockSvg='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg>';
+const camSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const gv=id=>{const e=document.getElementById(id);return e?e.value:''},gchk=id=>!!document.getElementById(id)?.checked;
+const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const dur=ms=>{const m=Math.max(0,Math.floor(ms/60000));return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'};
+let alerts=[],clockOpen=undefined,clockJobs=[];
+
+/* ----- offline: saved copy of what you've opened, and checklist ticks waiting for signal ----- */
+const snapKey=()=>me?'jobwire-snap-'+me.id:null;
+function saveSnapNow(){const k=snapKey();if(!k||!myProfile)return;
+ try{localStorage.setItem(k,JSON.stringify({myProfile,profCache,companies,crewCache,jobCache,clCache,clSum,alerts,clockOpen:clockOpen===undefined?null:clockOpen,clockJobs}))}catch(e){}}
+let snapT=null;function saveSnap(){clearTimeout(snapT);snapT=setTimeout(saveSnapNow,800)}
+function restoreSnap(){const k=snapKey();if(!k)return;let s;try{s=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}if(!s)return;
+ if(!myProfile&&s.myProfile)myProfile=s.myProfile;for(const id in s.profCache||{})if(!profCache[id])profCache[id]=s.profCache[id];
+ if(!companies.length&&s.companies)companies=s.companies;
+ [[crewCache,s.crewCache],[jobCache,s.jobCache],[clCache,s.clCache]].forEach(([o,v])=>{for(const id in v||{})if(!o[id])o[id]=v[id]});
+ ['material','todo'].forEach(k=>{if(!clSum[k]&&s.clSum&&s.clSum[k])clSum[k]=s.clSum[k]});
+ if(!alerts.length&&s.alerts)alerts=s.alerts;if(clockOpen===undefined&&s.clockOpen!==undefined){clockOpen=s.clockOpen;clockJobs=s.clockJobs||[]}}
+const obKey=()=>me?'jobwire-outbox-'+me.id:null;
+const getOb=()=>{try{return JSON.parse(localStorage.getItem(obKey())||'[]')}catch(e){return []}};
+const setOb=a=>{try{localStorage.setItem(obKey(),JSON.stringify(a))}catch(e){}};
+function queueTick(id,done){const a=getOb().filter(x=>x.id!==id);a.push({id,done});setOb(a)}
+function dropQueued(id){const a=getOb();if(a.some(x=>x.id===id))setOb(a.filter(x=>x.id!==id))}
+function applyOutbox(x){const a=me?getOb():[];if(!x||!a.length)return x;
+ x.items.forEach(i=>{const q=a.find(o=>o.id===i.id);if(q&&i.done!==q.done){i.done=q.done;i.done_by=q.done?me.id:null;i.done_at=null;i.pending=true}});return x}
+let flushing=false;
+async function flushOutbox(){if(!cloud||!me||flushing||!navigator.onLine)return;let a=getOb();if(!a.length)return;flushing=true;let sent=0;
+ try{while(a.length){const x=a[0];const r=await cloud.from('shared_list_items').update({done:x.done}).eq('id',x.id).select('id');
+  if(r.error&&isNetErr(r.error))break;a.shift();setOb(a);if(!r.error)sent++}}finally{flushing=false}
+ if(sent){toast(sent===1?'1 checklist change synced':sent+' checklist changes synced');clSum.material=clSum.todo=null;
+  Object.values(clCache).forEach(c=>c.items.forEach(i=>delete i.pending));if(location.hash.startsWith('#cl-')||location.hash==='#list'||location.hash==='#todo')render()}}
+const offbar=document.getElementById('offbar');
+function netState(){offbar.hidden=navigator.onLine}
+addEventListener('online',()=>{netState();flushOutbox();if(me){loadAlerts();loadClock()}});addEventListener('offline',netState);netState();
+addEventListener('pagehide',saveSnapNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSnapNow()});
+setInterval(()=>{if(me)saveSnapNow()},15000);
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});
+ navigator.serviceWorker.addEventListener('message',e=>{const g=e.data&&e.data.go;if(typeof g==='string'&&/^#[\w-]*$/.test(g)){location.hash=g;loadAlerts()}})}
+function afterSignIn(){loadAlerts();loadClock();flushOutbox();refreshPushSub();saveSnap()}
+setInterval(()=>{if(me&&!document.hidden&&navigator.onLine)loadAlerts()},60000);
+setInterval(()=>document.querySelectorAll('[data-since]').forEach(e=>e.textContent=dur(Date.now()-new Date(e.dataset.since))),20000);
+
+/* ----- alerts + phone notifications ----- */
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const b64u=s=>{const b=atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function loadAlerts(){if(!cloud||!me)return;const {data,error}=await cloud.from('notifications').select('id,kind,title,body,link,created_at,read_at').order('created_at',{ascending:false}).limit(60);
+ if(error)return;alerts=data||[];bellBadge();if(location.hash==='#alerts')fillAlerts()}
+function bellBadge(){const n=alerts.filter(a=>!a.read_at).length;document.querySelectorAll('.bell i').forEach(i=>{i.hidden=!n;i.textContent=n>9?'9+':n});
+ try{if(n)navigator.setAppBadge?.(n)?.catch(()=>{});else navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}}
+async function pushSub(){if(!pushOK())return null;const reg=await navigator.serviceWorker.getRegistration();return reg?reg.pushManager.getSubscription():null}
+const savePushSub=sub=>{const j=sub.toJSON();return cloud.rpc('save_push_sub',{e:j.endpoint,k:j.keys.p256dh,a:j.keys.auth})};
+async function refreshPushSub(){try{if(pushOK()&&Notification.permission==='granted'){const s=await pushSub();if(s)await savePushSub(s)}}catch(e){}}
+async function enablePush(b){if(b)b.disabled=true;
+ try{const perm=await Notification.requestPermission();
+  if(perm!=='granted'){toast(perm==='denied'?'Alerts are blocked. Turn them on for JobWire in your phone settings.':'Alerts not turned on');return}
+  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+  const {error}=await savePushSub(sub);if(error)throw error;try{localStorage.setItem('jobwire-push-ask','on')}catch(e){}toast('Phone alerts are on')}
+ catch(e){toast('Couldn\'t turn on alerts. '+friendly(e))}
+ finally{if(b)b.disabled=false;if(location.hash==='#alerts')fillAlerts();fillPushTip()}}
+async function disablePush(){try{const s=await pushSub();if(s){await cloud.rpc('remove_push_sub',{e:s.endpoint});await s.unsubscribe()}}catch(e){}toast('Phone alerts are off on this phone');fillAlerts()}
+async function pushStateHtml(){
+ if(!pushOK()){if(isIOS&&!standalone())return '<div class="pushcard"><span><b>Want phone alerts?</b><small>On iPhone, alerts work when JobWire is on your Home Screen. Tap the Share button, then <b>Add to Home Screen</b>. Open JobWire from there and turn alerts on.</small></span></div>';
+  return '<p class="note">This browser can\'t show phone alerts. New alerts still show up here.</p>'}
+ if(Notification.permission==='denied')return '<div class="pushcard"><span><b>Phone alerts are blocked</b><small>Turn on notifications for JobWire in your phone\'s settings, then come back here.</small></span></div>';
+ const s=Notification.permission==='granted'?await pushSub().catch(()=>null):null;
+ return s?'<div class="pushcard on"><span><b>Phone alerts are on</b><small>You get an alert when someone sends you a list, adds you to a job or invites you.</small></span><button class="btn sm" data-v2="pushoff">Turn off</button></div>'
+  :'<div class="pushcard"><span><b>Get phone alerts</b><small>Know right away when someone sends you a list, adds you to a job or invites you to a company.</small></span><button class="btn pri sm" data-v2="pushon">Turn on</button></div>'}
+function fillPushTip(){const el=document.getElementById('pushTip');if(!el)return;let ask='';try{ask=localStorage.getItem('jobwire-push-ask')||''}catch(e){}
+ if(ask){el.innerHTML='';return}
+ if(pushOK()&&Notification.permission==='default')el.innerHTML='<div class="pushcard"><span><b>Get phone alerts</b><small>Know right away when someone sends you a list, adds you to a job or invites you.</small></span><div class="btns" style="width:100%"><button class="btn pri sm" data-v2="pushon">Turn on</button><button class="btn sm" data-v2="pushno">Not now</button></div></div>';
+ else if(!pushOK()&&isIOS&&!standalone())el.innerHTML='<div class="pushcard"><span><b>Put JobWire on your Home Screen</b><small>Tap the Share button, then <b>Add to Home Screen</b>. Open it from there to get phone alerts and use it with no signal.</small></span><div class="btns" style="width:100%"><button class="btn sm" data-v2="pushno">Got it</button></div></div>';
+ else el.innerHTML=''}
+const AL_IC={list:'L',listdone:'✓',job:'J',lead:'★',invite:'+'};
+function renderAlerts(){top.innerHTML=backTop('Back','Alerts','#');view.innerHTML='<div id="pushBox"></div><div id="alBody"></div>';fillAlerts();loadAlerts().then(markRead)}
+async function fillAlerts(){const b=document.getElementById('alBody');if(!b)return;
+ b.innerHTML=alerts.length?`<div class="grp" style="display:flex;justify-content:space-between;align-items:center">Recent<button class="btn sm" data-v2="clearal" style="min-height:36px">Clear all</button></div>`+alerts.map(a=>`<a class="person alrow${a.read_at?'':' unread'}" href="${/^#[\w-]+$/.test(a.link||'')?esc(a.link):'#alerts'}"><span class="av">${AL_IC[a.kind]||'!'}</span><span class="nm"><b>${esc(a.title)}</b><small>${a.body?esc(a.body)+' · ':''}${esc(clTime(a.created_at))}</small></span></a>`).join('')
+  :'<div class="empty"><b>No alerts yet</b>You\'ll see it here when someone sends you a list, adds you to a job or invites you.</div>';
+ const pb=document.getElementById('pushBox');if(pb){const h=await pushStateHtml();const p2=document.getElementById('pushBox');if(p2)p2.innerHTML=h}}
+async function markRead(){if(location.hash!=='#alerts'||!alerts.some(a=>!a.read_at))return;const now=new Date().toISOString();
+ const {error}=await cloud.from('notifications').update({read_at:now}).is('read_at',null);if(!error){alerts.forEach(a=>{if(!a.read_at)a.read_at=now});bellBadge()}}
+
+/* ----- bottom sheet + supply house order ----- */
+function sheet(html){closeSheet();const d=document.createElement('div');d.className='sheetbg';d.id='sheet';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(d);document.body.classList.add('noscroll');return d}
+function closeSheet(){const s=document.getElementById('sheet');if(s){s.remove();document.body.classList.remove('noscroll')}}
+document.addEventListener('click',e=>{const s=document.getElementById('sheet');if(s&&(e.target===s||e.target.closest('#sheet [data-close]'))){e.preventDefault();closeSheet()}});
+addEventListener('hashchange',closeSheet);
+let supCtx=null;
+function orderText(){const s=st.supply||{},c=supCtx,from=myProfile?myProfile.display_name:'';
+ return `Hi${s.name?' '+s.name:''}, this is ${from||'me'}${c.co?' with '+c.co:''}. Can you pull this order${c.where?' for '+c.where:''}?\n\n${c.lines.join('\n')}\n\nThanks!`}
+function openSupply(lines,where,co){lines=(lines||[]).map(s=>String(s).trim()).filter(Boolean);if(!lines.length)return toast('Nothing on the list yet');
+ supCtx={lines,where:where||'',co:co||'',edited:false};const s=st.supply||{};
+ sheet(`<h3>Send to the supply house</h3><div class="form flat">
+  <label>Who it's for<input id="supName" maxlength="60" placeholder="e.g. Joe at City Electric" value="${esc(s.name||'')}"></label>
+  <div class="two"><label>Their phone<input id="supPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="24" value="${esc(s.phone||'')}"></label><label>Their email<input id="supEmail" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="off" maxlength="120" value="${esc(s.email||'')}"></label></div>
+  <label>Order · ${lines.length} line${lines.length>1?'s':''}<textarea id="supText" rows="8">${esc(orderText())}</textarea></label>
+  <p class="note" style="margin:0">The name, phone and email are saved for next time.</p></div>
+  <div class="btns"><button class="btn pri" data-sup="text">Text it</button><button class="btn" data-sup="email">Email it</button><button class="btn" data-sup="copy">Copy</button></div>
+  <button class="btn" data-close style="width:100%;margin-top:8px">Close</button>`)}
+document.addEventListener('input',e=>{if(!supCtx)return;if(e.target.id==='supText')supCtx.edited=true;
+ if(e.target.id==='supName'&&!supCtx.edited){st.supply={...st.supply,name:e.target.value.trim().slice(0,60)};const t=document.getElementById('supText');if(t)t.value=orderText()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sup]');if(!b)return;e.preventDefault();
+ const name=gv('supName').trim().slice(0,60),phone=gv('supPhone').trim().slice(0,24),email=gv('supEmail').trim().slice(0,120),body=gv('supText');
+ st.supply={name,phone,email};save();
+ if(b.dataset.sup==='text'){const n=cleanPhone(phone);if(n===null)return toast('Check the phone number');if(isPhone())toast('Opening your texting app…');return openText(n||'',body)}
+ if(b.dataset.sup==='email'){if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast('Check the email address');
+  location.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('Material order'+(supCtx&&supCtx.where?' - '+supCtx.where:''))+'&body='+encodeURIComponent(body);return}
+ (navigator.clipboard?.writeText(body)||Promise.reject()).then(()=>toast('Order copied'),()=>toast('Copy not allowed here'))});
+
+/* ----- calculators (NEC 2023 tables; work offline) ----- */
+const WS=['14','12','10','8','6','4','3','2','1','1/0','2/0','3/0','4/0','250','300','350','400','500'],wl=s=>s.includes('/')?s:+s>=250?s+' kcmil':'#'+s;
+const RCU=[3.07,1.93,1.21,.764,.491,.308,.245,.194,.154,.122,.0967,.0766,.0608,.0515,.0429,.0367,.0321,.0258];
+const RAL=[null,3.18,2.00,1.26,.808,.508,.403,.319,.253,.201,.159,.126,.100,.0847,.0707,.0605,.0529,.0424];
+const THHN=[.0097,.0133,.0211,.0366,.0507,.0824,.0973,.1158,.1562,.1855,.2223,.2679,.3237,.3970,.4608,.5242,.5863,.7073];
+const AMP_CU=[[15,20,25],[20,25,30],[30,35,40],[40,50,55],[55,65,75],[70,85,95],[85,100,115],[95,115,130],[110,130,145],[125,150,170],[145,175,195],[165,200,225],[195,230,260],[215,255,290],[240,285,320],[260,310,350],[280,335,380],[320,380,430]];
+const AMP_AL=[null,[15,20,25],[25,30,35],[35,40,45],[40,50,55],[55,65,75],[65,75,85],[75,90,100],[85,100,115],[100,120,135],[115,135,150],[130,155,175],[150,180,205],[170,205,230],[195,230,260],[210,250,280],[225,270,305],[260,310,350]];
+const OCPD_CU={'14':15,'12':20,'10':30},OCPD_AL={'12':15,'10':25};
+const CONDUIT={'EMT':[['1/2"',.304],['3/4"',.533],['1"',.864],['1-1/4"',1.496],['1-1/2"',2.036],['2"',3.356],['2-1/2"',5.858],['3"',8.846],['3-1/2"',11.545],['4"',14.753]],
+ 'PVC Sch 40':[['1/2"',.285],['3/4"',.508],['1"',.832],['1-1/4"',1.453],['1-1/2"',1.986],['2"',3.291],['2-1/2"',4.695],['3"',7.268],['3-1/2"',9.737],['4"',12.554]],
+ 'Rigid (RMC)':[['1/2"',.314],['3/4"',.549],['1"',.887],['1-1/4"',1.526],['1-1/2"',2.071],['2"',3.408],['2-1/2"',4.866],['3"',7.499],['3-1/2"',10.010],['4"',12.882]]};
+const BOXV={'14':2,'12':2.25,'10':2.5,'8':3,'6':5};
+const BOXES=[['4" square, 1-1/2" deep',21],['4" square, 2-1/8" deep',30.3],['4-11/16" square, 1-1/2" deep',29.5],['4-11/16" square, 2-1/8" deep',42],['4" octagon, 1-1/2" deep',15.5],['4" octagon, 2-1/8" deep',21.5],['Device box 3x2x2-1/2"',12.5],['Device box 3x2x2-3/4"',14],['Device box 3x2x3-1/2"',18],['Handy box 4x2-1/8x1-7/8"',13]];
+const CALCS=[['vd','Voltage drop','Volts lost over a long run, and the wire size to stay under 3%.','V'],['fill','Conduit fill','How many THHN wires fit in EMT, PVC or rigid.','%'],['box','Box fill','Whether your wires and devices fit in the box.','▢'],['amp','Wire size','Wire size for the amps, plus the ampacity table.','A']];
+const calcNote='<p class="note" style="margin-top:16px;max-width:none">For quick checks on the job, based on NEC 2023 tables. Always follow the code your area uses, the plans and your inspector.</p>';
+const sizeOpts=(sel,from=0)=>WS.slice(from).map(s=>`<option value="${s}"${s===sel?' selected':''}>${wl(s)}</option>`).join('');
+const fillRow=(s,n)=>`<div class="cfrow"><select class="cfW pplq" aria-label="Wire size">${sizeOpts(s)}</select><span>×</span><input class="cfN pplq" type="number" inputmode="numeric" min="0" value="${n}" aria-label="How many"><button class="x" type="button" data-v2="cfdel" aria-label="Remove">×</button></div>`;
+const CALC_FORM={
+ vd:()=>`<div class="form"><div class="two"><label>System<select id="vdPh"><option value="1">Single-phase</option><option value="3">Three-phase</option></select></label><label>Volts<select id="vdV">${[120,208,240,277,480].map(x=>`<option>${x}</option>`).join('')}</select></label></div>
+  <div class="two"><label>Amps<input id="vdA" type="number" inputmode="decimal" min="0" step="any" value="16"></label><label>Length one way (ft)<input id="vdL" type="number" inputmode="decimal" min="0" step="any" value="100"></label></div>
+  <div class="two"><label>Wire<select id="vdW">${sizeOpts('12')}</select></label><label>Conductor<select id="vdM"><option value="cu">Copper</option><option value="al">Aluminum</option></select></label></div></div>`,
+ fill:()=>`<div class="form"><div class="two"><label>Conduit<select id="cfT">${Object.keys(CONDUIT).map(t=>`<option>${t}</option>`).join('')}</select></label><label>Size<select id="cfS">${CONDUIT.EMT.map(([s],i)=>`<option value="${i}"${i===1?' selected':''}>${s}</option>`).join('')}</select></label></div>
+  <div class="tlab">Wires (THHN / THWN-2), size and how many</div><div id="cfRows">${fillRow('12',4)}</div><button class="btn sm" type="button" data-v2="cfadd">+ Add another wire size</button></div>`,
+ box:()=>`<div class="form"><label>Box<select id="bxB">${BOXES.map(([n,x])=>`<option value="${x}">${n} · ${x} cu in</option>`).join('')}<option value="custom">Other (type the cu in)</option></select></label>
+  <label id="bxCL" hidden>Box volume in cu in (stamped inside the box)<input id="bxC" type="number" inputmode="decimal" min="0" step="any"></label>
+  <div class="tlab">Wires that end or splice in the box, by size (a wire that passes straight through counts once)</div>
+  <div class="bxg">${['14','12','10','8','6'].map(s=>`<label>#${s}<input class="bxN" data-s="${s}" type="number" inputmode="numeric" min="0" value="${s==='12'?4:0}"></label>`).join('')}</div>
+  <div class="two"><label>Devices (switch, outlet)<input id="bxD" type="number" inputmode="numeric" min="0" value="1"></label><label>Fixture studs or hickeys<input id="bxF" type="number" inputmode="numeric" min="0" value="0"></label></div>
+  <label class="tperm"><input type="checkbox" id="bxG" checked><span>Ground wires in the box</span></label>
+  <label class="tperm"><input type="checkbox" id="bxK"><span>Cable clamps inside the box</span></label></div>`,
+ amp:()=>`<div class="form"><div class="two"><label>Load (amps)<input id="amA" type="number" inputmode="decimal" min="0" step="any" value="40"></label><label>Conductor<select id="amM"><option value="cu">Copper</option><option value="al">Aluminum</option></select></label></div>
+  <label>Terminals rated<select id="amT"><option value="auto">Auto: 60°C up to 100 A, 75°C over</option><option value="1">75°C (marked on breaker and device)</option><option value="0">60°C</option></select></label>
+  <label class="tperm"><input type="checkbox" id="amC"><span>Continuous load (3 hours or more), size at 125%</span></label></div>`};
+const cout=h=>{const o=document.getElementById('cOut');if(o)o.innerHTML=h};
+const CALC_RUN={
+ vd:()=>{const ph=+gv('vdPh'),V=+gv('vdV'),A=+gv('vdA'),L=+gv('vdL'),i=WS.indexOf(gv('vdW')),m=gv('vdM'),T=m==='cu'?RCU:RAL,R=T[i];
+  if(!(A>0&&L>0))return cout('<p class="note">Enter the amps and the length.</p>');
+  if(R==null)return cout('<p class="msg err">Aluminum building wire starts at #12. Pick a bigger size.</p>');
+  const k=ph===3?Math.sqrt(3):2,vd=k*L*A*R/1000,pct=vd/V*100,best=T.findIndex(r=>r!=null&&k*L*A*r/1000/V*100<=3);
+  cout(`<div class="cbig ${pct<=3?'ok':pct<=5?'warn':'bad'}">${pct.toFixed(1)}%</div><p><b>${vd.toFixed(1)} V</b> drop · <b>${(V-vd).toFixed(1)} V</b> at the load</p>
+   <p class="note">${pct<=3?'3% or less. Good for a branch circuit or a feeder.':pct<=5?'Over 3%. Only OK if the feeder plus the branch stay under 5% total.':'Too much drop. Go up a wire size.'}</p>
+   ${best<0?'<p class="note">Even 500 kcmil is over 3% here. Split the load or run parallel sets.</p>':best!==i?`<p class="note">Smallest ${m==='cu'?'copper':'aluminum'} wire under 3%: <b>${wl(WS[best])}</b></p>`:''}<p class="note">The wire still has to be big enough for the amps. Check it in Wire size.</p>`)},
+ fill:()=>{const t=gv('cfT'),sizes=CONDUIT[t]||CONDUIT.EMT;let n=0,ar=0;
+  document.querySelectorAll('.cfrow').forEach(r=>{const c=Math.max(0,Math.floor(+r.querySelector('.cfN').value||0));n+=c;ar+=c*THHN[WS.indexOf(r.querySelector('.cfW').value)]});
+  if(!n)return cout('<p class="note">Add at least one wire.</p>');
+  const lim=n===1?53:n===2?31:40,si=+gv('cfS'),pct=ar/sizes[si][1]*100,best=sizes.findIndex(([,a])=>ar/a*100<=lim);
+  cout(`<div class="cbig ${pct<=lim?'ok':'bad'}">${pct.toFixed(0)}% full</div><p>${n} wire${n>1?'s':''} take ${ar.toFixed(4)} sq in. ${sizes[si][0]} ${esc(t)} has ${sizes[si][1]} sq in.</p>
+   <p class="note">${pct<=lim?'Fits.':'Too full.'} The limit for ${n===1?'1 wire':n===2?'2 wires':'3 or more wires'} is ${lim}%.${best>=0?` Smallest ${esc(t)} that fits: <b>${sizes[best][0]}</b>.`:` Too much for 4" ${esc(t)}.`}</p>`)},
+ box:()=>{const sel=gv('bxB'),cl=document.getElementById('bxCL');if(cl)cl.hidden=sel!=='custom';const have=sel==='custom'?+gv('bxC'):+sel;
+  let req=0,big=0;document.querySelectorAll('.bxN').forEach(x=>{const n=Math.max(0,Math.floor(+x.value||0)),vol=BOXV[x.dataset.s];req+=n*vol;if(n&&vol>big)big=vol});
+  if(!big)return cout('<p class="note">Enter how many wires are in the box.</p>');
+  const d=Math.max(0,Math.floor(+gv('bxD')||0)),f=Math.max(0,Math.floor(+gv('bxF')||0)),parts=['wires '+req.toFixed(2)];
+  if(d){req+=d*2*big;parts.push('devices '+(d*2*big).toFixed(2))}if(f){req+=f*big;parts.push('studs '+(f*big).toFixed(2))}
+  if(gchk('bxG')){req+=big;parts.push('grounds '+big.toFixed(2))}if(gchk('bxK')){req+=big;parts.push('clamps '+big.toFixed(2))}
+  if(!(have>0))return cout(`<p>You need <b>${req.toFixed(2)} cu in</b>.</p><p class="note">${parts.join(' + ')}</p>`);
+  const ok=req<=have+1e-9;cout(`<div class="cbig ${ok?'ok':'bad'}">${ok?'Fits':'Too full'}</div><p>Need <b>${req.toFixed(2)} cu in</b> · the box has <b>${have} cu in</b></p>
+   <p class="note">${parts.join(' + ')}. Devices count as 2 of the largest wire.${ok?'':' Use a deeper box, add an extension ring or a raised cover, or move some splices.'}</p>`)},
+ amp:()=>{const A0=+gv('amA'),m=gv('amM'),T=m==='cu'?AMP_CU:AMP_AL,lim=m==='cu'?OCPD_CU:OCPD_AL,cont=gchk('amC'),A=cont?A0*1.25:A0;
+  const col=gv('amT')==='auto'?(A<=100?0:1):+gv('amT'),cap=j=>Math.min(T[j][col],lim[WS[j]]||Infinity),i=WS.findIndex((s,j)=>T[j]&&cap(j)>=A);
+  const tbl=`<div class="ref" style="margin-top:12px"><h3>${m==='cu'?'Copper':'Aluminum'} THHN / THWN-2</h3><div class="scroll"><table class="atbl"><tr><th>Wire</th><th>60°C</th><th>75°C</th><th>90°C</th></tr>${WS.map((s,j)=>T[j]?`<tr${j===i&&A0>0?' class="hl"':''}><td>${wl(s)}${lim[s]?'*':''}</td>${T[j].map(a=>`<td>${a}</td>`).join('')}</tr>`:'').join('')}</table></div>
+   <small style="color:var(--mute);font-size:13px">* Breaker no bigger than ${m==='cu'?'15 A on #14, 20 A on #12, 30 A on #10':'15 A on #12, 25 A on #10'} (NEC 240.4(D)).</small></div>`;
+  if(!(A0>0))return cout('<p class="note">Enter the load in amps.</p>'+tbl);
+  cout((i<0?`<p class="msg err">Over ${T[T.length-1][col]} A. Use parallel sets.</p>`:`<div class="cbig ok">${wl(WS[i])}</div><p>${m==='cu'?'Copper':'Aluminum'} · good for <b>${cap(i)} A</b> at ${col?'75':'60'}°C</p>
+   <p class="note">${cont?`${A0} A continuous × 125% = ${+A.toFixed(1)} A. `:''}Before derating for more than 3 current-carrying wires in a pipe or hot locations like rooftops.</p>`)+tbl)}};
+function renderCalc(k){const c=CALCS.find(x=>x[0]===k);top.innerHTML=backTop('Back',c?c[1]:'Calculators',c?'#calc':'#');
+ if(!c){view.innerHTML='<p class="sub">Quick checks for the job. They work with no signal.</p>'+CALCS.map(([id,t,d,ic])=>`<a class="person" href="#calc-${id}"><span class="av co">${ic}</span><span class="nm"><b>${t}</b><small>${d}</small></span>${chevR}</a>`).join('')+calcNote;return}
+ view.innerHTML=`<div class="calc" data-calc="${k}">${CALC_FORM[k]()}<div class="result" id="cOut"></div></div>${calcNote}`;calcRun()}
+function calcRun(){const c=document.querySelector('.calc');if(c&&CALC_RUN[c.dataset.calc])CALC_RUN[c.dataset.calc]()}
+view.addEventListener('input',e=>{if(e.target.closest('.calc'))calcRun()});
+view.addEventListener('change',e=>{if(e.target.closest('.calc'))calcRun()});
+
+/* ----- job page: its checklists and photos ----- */
+const photoExp={};
+async function loadJobExtras(id){const c=jobCache[id];if(!c||!cloud)return;
+ const [r1,r2]=await Promise.all([cloud.from('shared_lists').select('id,title,kind,created_by,updated_at').eq('job_id',id).order('updated_at',{ascending:false}),
+  cloud.from('job_photos').select('id,path,caption,taken_by,created_at').eq('job_id',id).order('created_at',{ascending:false}).limit(60)]);
+ if(r1.error||r2.error)return;const ids=(r1.data||[]).map(l=>l.id);let items=[];
+ if(ids.length){const r=await cloud.from('shared_list_items').select('list_id,done').in('list_id',ids);items=r.data||[]}
+ c.lists=(r1.data||[]).map(l=>{const its=items.filter(i=>i.list_id===l.id);return {...l,total:its.length,done:its.filter(i=>i.done).length}});c.photos=r2.data||[];
+ await profilesFor([...c.lists.map(l=>l.created_by),...c.photos.map(p=>p.taken_by)]);
+ const need=c.photos.map(p=>p.path).filter(p=>!photoUrls[p]||(photoExp[p]||0)<Date.now());
+ if(need.length){const {data}=await cloud.storage.from('job-photos').createSignedUrls(need,3600);(data||[]).forEach(x=>{if(x.signedUrl&&x.path){photoUrls[x.path]=x.signedUrl;photoExp[x.path]=Date.now()+3300e3}})}
+ if(location.hash==='#job-'+id){const a=document.getElementById('jobLists');if(a)a.innerHTML=jobListsHtml(c);const b=document.getElementById('jobPhotos');if(b)b.innerHTML=jobPhotosHtml(c,id)}saveSnap()}
+function jobListsHtml(c){const L=c.lists;if(!L||!L.length)return '';
+ return `<div class="grp">Checklists for this job (${L.length})</div>`+L.map(l=>{const all=l.total&&l.done===l.total;
+  return `<a class="person" href="#cl-${esc(l.id)}"><span class="av co">${all?'✓':esc(String(l.total-l.done))}</span><span class="nm"><b>${esc(l.title)}</b><small>${l.kind==='material'?'Materials':'To-dos'} · ${l.created_by===me.id?'You sent this':'From '+esc(profCache[l.created_by]?.display_name||'someone')} · ${l.done} of ${l.total} done</small></span>${chevR}</a>`}).join('')}
+function jobPhotosHtml(c,id){const P=c.photos||[],canAdd=c.isAdmin||c.crew.some(m=>m.user_id===me.id);if(!canAdd&&!P.length)return '';
+ return `<div class="grp">Photos${P.length?' ('+P.length+')':''}</div>`+(P.length?`<div class="pgrid">${P.map(p=>`<button class="pthumb" data-ph="${esc(p.id)}" aria-label="${esc(p.caption||'Open photo')}">${photoUrls[p.path]?`<img src="${esc(photoUrls[p.path])}" alt="" loading="lazy">`:''}</button>`).join('')}</div>`
+  :'<p class="note">Add photos of the panel, the rough-in, problems you find, anything the crew should see.</p>')
+  +(canAdd?`<label class="btn" style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px;cursor:pointer">${camSvg}Add photo<input type="file" accept="image/*" id="jpFile" hidden></label>`:'')}
+async function uploadJobPhoto(id,file,cap){const blob=await shrink(file,1600),path=`${id}/${crypto.randomUUID()}.jpg`;
+ const up=await cloud.storage.from('job-photos').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+ const r=await cloud.from('job_photos').insert({job_id:id,path,caption:cap||null,taken_by:me.id});if(r.error){cloud.storage.from('job-photos').remove([path]).then(()=>{},()=>{});throw r.error}}
+view.addEventListener('change',e=>{if(e.target.id!=='jpFile'||!e.target.files[0])return;const f=e.target.files[0],id=location.hash.slice(5);e.target.value='';
+ const url=URL.createObjectURL(f),d=sheet(`<h3>Add photo</h3><img class="pprev" src="${url}" alt=""><div class="form flat"><label>Caption (optional)<input id="jpCap" maxlength="140" placeholder="e.g. Panel LP-2 before"></label></div><div class="btns"><button class="btn pri" id="jpGo">Upload</button><button class="btn" data-close>Cancel</button></div>`);
+ d.querySelector('#jpGo').addEventListener('click',async ev=>{const b=ev.currentTarget;b.disabled=true;b.textContent='Uploading…';
+  try{await uploadJobPhoto(id,f,gv('jpCap').trim().slice(0,140));closeSheet();URL.revokeObjectURL(url);toast('Photo added');loadJobExtras(id)}
+  catch(err){b.disabled=false;b.textContent='Upload';toast(isNetErr(err)?'No signal. Try again when you\'re back online.':friendly(err))}})});
+function openPhoto(id,phid){const c=jobCache[id],p=c&&(c.photos||[]).find(x=>x.id===phid);if(!p)return;const mine=p.taken_by===me.id;
+ sheet(`<img class="pfull" src="${esc(photoUrls[p.path]||'')}" alt="">${p.caption?`<p style="margin:10px 0 2px;font-weight:600">${esc(p.caption)}</p>`:''}<p class="note" style="margin-top:6px">${esc(mine?'You':profCache[p.taken_by]?.display_name||'Someone')} · ${esc(clTime(p.created_at))}</p>
+  <div class="btns">${mine||c.isAdmin?`<button class="btn warn" data-delph="${esc(p.id)}">Delete photo</button>`:''}<a class="btn" href="${esc(photoUrls[p.path]||'#')}" target="_blank" rel="noopener" style="text-decoration:none">Full size</a><button class="btn" data-close>Close</button></div>`)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-delph]');if(!b)return;e.preventDefault();
+ if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Tap again to delete';return}
+ const id=location.hash.slice(5),c=jobCache[id],p=c&&(c.photos||[]).find(x=>x.id===b.dataset.delph);if(!p)return;b.disabled=true;
+ const r=await cloud.from('job_photos').delete().eq('id',p.id).select('id');if(r.error||!r.data?.length){b.disabled=false;return toast(friendly(r.error||'Couldn\'t delete it'))}
+ cloud.storage.from('job-photos').remove([p.path]).then(()=>{},()=>{});c.photos=c.photos.filter(x=>x.id!==p.id);closeSheet();toast('Photo deleted');
+ const el=document.getElementById('jobPhotos');if(el)el.innerHTML=jobPhotosHtml(c,id)});
+
+/* ----- time clock + hours ----- */
+async function loadClock(){if(!cloud||!me)return;
+ const [a,b]=await Promise.all([cloud.from('time_entries').select('id,company_id,job_id,start_at').eq('user_id',me.id).is('end_at',null).maybeSingle(),cloud.from('company_jobs').select('id,name,company_id').eq('status','active').order('name')]);
+ if(a.error||b.error)return;const before=JSON.stringify([clockOpen,clockJobs]);clockOpen=a.data||null;clockJobs=b.data||[];
+ if(location.hash==='#crew')fillClock();else if(location.hash.startsWith('#job-')&&before!==JSON.stringify([clockOpen,clockJobs]))fillJob(location.hash.slice(5))}
+const jobOpts=co=>'<option value="">No job</option>'+clockJobs.filter(j=>j.company_id===co).map(j=>`<option value="${esc(j.id)}">${esc(j.name)}</option>`).join('');
+function fillClock(){const el=document.getElementById('crClock');if(!el)return;if(!companies.length||clockOpen===undefined){el.innerHTML='';return}const o=clockOpen;
+ if(o){const co=companies.find(c=>c.id===o.company_id),j=clockJobs.find(x=>x.id===o.job_id),where=[j?j.name:'',co?co.name:''].filter(Boolean).join(' · ');
+  el.innerHTML=`<div class="clock on"><div class="ctop"><span class="cdot"></span><b>On the clock</b><span class="ctime" data-since="${esc(o.start_at)}">${dur(Date.now()-new Date(o.start_at))}</span></div>
+   <small>${esc(where)}${where?' · ':''}since ${esc(clTime(o.start_at))}</small>
+   <form class="custom" id="clkOut" style="margin:10px 0 0"><input id="clkNote" maxlength="200" placeholder="Note (optional)" style="flex:1 1 170px"><button class="btn pri" type="submit">Clock out</button></form>
+   <a class="clink" href="#hours">My hours</a></div>`;return}
+ const prev=gv('clkCo'),cur=companies.some(c=>c.id===prev)?prev:companies[0].id;
+ el.innerHTML=`<div class="clock"><div class="ctop"><b>Time clock</b><a class="clink" href="#hours" style="margin-left:auto">My hours</a></div>
+  <form id="clkIn" class="clkform">${companies.length>1?`<select id="clkCo" class="pplq" aria-label="Company">${companies.map(c=>`<option value="${esc(c.id)}"${c.id===cur?' selected':''}>${esc(c.name)}</option>`).join('')}</select>`:''}<select id="clkJob" class="pplq" aria-label="Job">${jobOpts(cur)}</select><button class="btn pri" type="submit">Clock in</button></form></div>`}
+async function clockIn(c,j,b){if(b)b.disabled=true;const {error}=await cloud.rpc('clock_in',{c,j:j||null});if(b)b.disabled=false;
+ if(error)return toast(isNetErr(error)?'No signal. Clock in when you\'re back online.':friendly(error));
+ toast('Clocked in at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}));await loadClock()}
+view.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='clkIn'&&f.id!=='clkOut'&&f.id!=='hForm')return;e.preventDefault();
+ if(f.id==='hForm')return saveHourForm(f);
+ if(f.id==='clkIn')return clockIn(gv('clkCo')||companies[0]?.id,gv('clkJob'),f.querySelector('button'));
+ const s0=clockOpen?.start_at;busy(f,true,'Clocking out…');const {error}=await cloud.rpc('clock_out',{n:gv('clkNote').trim()});busy(f,false);
+ if(error)return toast(isNetErr(error)?'No signal. Clock out when you\'re back online.':friendly(error));
+ toast('Clocked out'+(s0?' after '+dur(Date.now()-new Date(s0)):''));loadClock()});
+view.addEventListener('change',e=>{if(e.target.id==='clkCo'){const j=document.getElementById('clkJob');if(j)j.innerHTML=jobOpts(e.target.value)}});
+let hrWeek=0,coHrEdit=null;const coHr={};
+const weekStart=off=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+off*7);return d};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmtT=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const fmtD=t=>new Date(t).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
+const entMs=r=>(r.end_at?new Date(r.end_at):new Date())-new Date(r.start_at);
+const decH=ms=>(Math.round(ms/36e5*100)/100).toFixed(2);
+function weekNav(){const s=weekStart(hrWeek),md=d=>d.toLocaleDateString([],{month:'short',day:'numeric'});
+ return `<div class="wknav"><button class="btn sm" data-v2="wk" data-d="-1" aria-label="Earlier week">‹</button><div><b>${esc(md(s)+' – '+md(addDays(s,6)))}</b><small>${hrWeek===0?'This week':hrWeek===-1?'Last week':Math.abs(hrWeek)+' weeks ago'}</small></div><button class="btn sm" data-v2="wk" data-d="1"${hrWeek>=0?' disabled':''} aria-label="Later week">›</button></div>`}
+const hourRow=(r,label,act,day)=>`<div class="person hrow"><span class="nm"><b><span>${day?esc(fmtD(r.start_at))+' · ':''}${esc(fmtT(r.start_at))} – ${r.end_at?esc(fmtT(r.end_at)):'<span class="live">now</span>'}</span><span class="hdur">${dur(entMs(r))}</span></b><small>${esc(label||'No job')}${r.note?' · '+esc(r.note):''}${r.edited_by?' · edited by a manager':''}</small></span>${act?`<span class="acts">${act}</span>`:''}</div>`;
+function renderHours(){top.innerHTML=backTop('Crew','My hours','#crew');view.innerHTML=weekNav()+'<div id="hrBody"><p class="sub">Loading…</p></div>';loadMyHours()}
+async function loadMyHours(){const s=weekStart(hrWeek),e=addDays(s,7);
+ const {data,error}=await cloud.from('time_entries').select('id,company_id,job_id,start_at,end_at,note,edited_by,company_jobs(name),companies(name)').eq('user_id',me.id).gte('start_at',s.toISOString()).lt('start_at',e.toISOString()).order('start_at');
+ const b=document.getElementById('hrBody');if(!b||location.hash!=='#hours')return;if(error){b.innerHTML=isNetErr(error)?offlineHtml:`<p class="msg err">${esc(friendly(error))}</p>`;return}
+ const rows=data||[],tot=rows.reduce((a,r)=>a+entMs(r),0);
+ let h=`<div class="hsum"><b>${dur(tot)}</b><small>${decH(tot)} hours · ${rows.length} ${rows.length===1?'entry':'entries'}</small></div>`;
+ if(!rows.length)h+='<div class="empty"><b>No hours this week</b>Clock in from the Crew tab or from a job.</div>';
+ for(let i=0;i<7;i++){const d=addDays(s,i),dr=rows.filter(r=>new Date(r.start_at).toDateString()===d.toDateString());if(!dr.length)continue;
+  h+=`<div class="grp">${esc(fmtD(d))} · ${dur(dr.reduce((a,r)=>a+entMs(r),0))}</div>`+dr.map(r=>hourRow(r,[r.company_jobs?.name,r.companies?.name].filter(Boolean).join(' · '))).join('')}
+ b.innerHTML=h}
+function renderCoHours(id){top.innerHTML=backTop('Back','Hours','#co-'+id);const co=companies.find(c=>c.id===id);
+ if(co&&co.role==='member'){view.innerHTML='<div class="empty"><b>Only the owner and managers see everyone\'s hours</b>Your own hours are in My hours.<br><br><a class="btn pri" href="#hours" style="display:inline-flex;text-decoration:none">My hours</a></div>';return}
+ view.innerHTML=weekNav()+'<div id="hrBody"><p class="sub">Loading…</p></div>';if(coHr[id]&&coHr[id].wk===hrWeek)fillCoHours(id);loadCoHours(id)}
+async function loadCoHours(id){const s=weekStart(hrWeek),e=addDays(s,7),q='id,user_id,job_id,start_at,end_at,note,edited_by';
+ const [r1,r2,r3,r4]=await Promise.all([cloud.from('time_entries').select(q).eq('company_id',id).gte('start_at',s.toISOString()).lt('start_at',e.toISOString()).order('start_at'),
+  cloud.from('time_entries').select(q).eq('company_id',id).is('end_at',null),cloud.from('company_members').select('user_id,role').eq('company_id',id),cloud.from('company_jobs').select('id,name,status').eq('company_id',id).order('name')]);
+ const b=document.getElementById('hrBody');if(!b||location.hash!=='#hours-co-'+id)return;const err=r1.error||r2.error||r3.error||r4.error;
+ if(err){if(!coHr[id])b.innerHTML=isNetErr(err)?offlineHtml:`<p class="msg err">${esc(friendly(err))}</p>`;return}
+ const ents=[...r1.data,...(hrWeek===0?r2.data.filter(o=>!r1.data.some(x=>x.id===o.id)):[])];
+ await profilesFor([...r3.data.map(m=>m.user_id),...ents.map(r=>r.user_id)]);
+ coHr[id]={ents,mem:r3.data,jobs:r4.data,s,wk:hrWeek};if(location.hash==='#hours-co-'+id)fillCoHours(id)}
+function fillCoHours(id){const c=coHr[id],b=document.getElementById('hrBody');if(!c||!b)return;const jn=j=>c.jobs.find(x=>x.id===j)?.name||'',name=u=>profCache[u]?.display_name||'Former member';
+ const tot=c.ents.reduce((a,r)=>a+entMs(r),0),users=[...new Set(c.ents.map(r=>r.user_id))].sort((x,y)=>name(x).localeCompare(name(y))),on=c.ents.filter(r=>!r.end_at);
+ let h=`<div class="hsum"><b>${dur(tot)}</b><small>${decH(tot)} hours · ${users.length} ${users.length===1?'person':'people'}</small></div>`;
+ h+=`<div class="btns" style="margin-bottom:6px"><button class="btn pri sm" data-v2="addh" data-co="${esc(id)}">Add hours</button><button class="btn sm" data-v2="csv" data-co="${esc(id)}"${c.ents.length?'':' disabled'}>Export for payroll</button></div>`;
+ if(coHrEdit==='add')h+=hourForm(id,null);
+ if(on.length)h+=`<p class="clockline"><span class="cdot"></span>On the clock now: ${on.map(r=>esc(name(r.user_id))).join(', ')}</p>`;
+ if(!users.length)h+='<div class="empty"><b>No hours this week</b>When your crew clocks in, their hours show up here.</div>';
+ users.forEach(u=>{const ur=c.ents.filter(r=>r.user_id===u);
+  h+=`<div class="grp" style="display:flex;justify-content:space-between;gap:8px"><span>${esc(name(u))}</span><span>${dur(ur.reduce((a,r)=>a+entMs(r),0))} · ${decH(ur.reduce((a,r)=>a+entMs(r),0))} h</span></div>`;
+  ur.forEach(r=>{h+=coHrEdit===r.id?hourForm(id,r):hourRow(r,jn(r.job_id),`<button class="btn sm" data-v2="hedit" data-id="${esc(r.id)}" data-co="${esc(id)}">Edit</button>`,true)})});
+ b.innerHTML=h}
+function hourForm(id,r){const c=coHr[id],d=r?new Date(r.start_at):new Date(),e=r&&r.end_at?new Date(r.end_at):null,hm=x=>String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');
+ const ppl=c.mem.map(m=>m.user_id).sort((x,y)=>(profCache[x]?.display_name||'').localeCompare(profCache[y]?.display_name||''));
+ return `<form class="form" id="hForm" data-co="${esc(id)}" data-id="${r?esc(r.id):''}"><h3>${r?'Edit hours for '+esc(profCache[r.user_id]?.display_name||'Someone'):'Add hours'}</h3>
+  ${r?'':`<label>Person<select id="hU">${ppl.map(u=>`<option value="${esc(u)}">${esc(profCache[u]?.display_name||'Someone')}</option>`).join('')}</select></label>`}
+  <label>Job<select id="hJ"><option value="">No job</option>${c.jobs.map(j=>`<option value="${esc(j.id)}"${r&&r.job_id===j.id?' selected':''}>${esc(j.name)}${j.status==='done'?' (finished)':''}</option>`).join('')}</select></label>
+  <label>Date<input id="hD" type="date" value="${ymd(d)}" required></label>
+  <div class="two"><label>Start<input id="hS" type="time" value="${r?hm(d):'07:00'}" required></label><label>End${r&&!r.end_at?' (blank = still on the clock)':''}<input id="hE" type="time" value="${e?hm(e):r?'':'15:30'}"${r&&!r.end_at?'':' required'}></label></div>
+  <label>Note<input id="hN" maxlength="200" value="${esc(r&&r.note||'')}"></label>
+  <div class="btns"><button class="btn pri" type="submit">${r?'Save':'Add hours'}</button><button class="btn" type="button" data-v2="hcancel" data-co="${esc(id)}">Cancel</button>${r?`<button class="btn warn" type="button" data-v2="hdel" data-id="${esc(r.id)}" data-co="${esc(id)}">Delete</button>`:''}</div></form>`}
+async function saveHourForm(f){const id=f.dataset.co,tid=f.dataset.id,D=gv('hD'),S=gv('hS'),E=gv('hE');if(!D||!S)return toast('Pick a date and a start time.');
+ const s=new Date(`${D}T${S}`);let e=E?new Date(`${D}T${E}`):null;if(e&&e<=s)e=addDays(e,1);
+ if(!tid&&!e)return toast('Add an end time.');busy(f,true,'Saving…');
+ const args={j:gv('hJ')||null,s:s.toISOString(),e:e?e.toISOString():null,n:gv('hN').trim()};
+ const {error}=tid?await cloud.rpc('time_edit',{t:tid,...args}):await cloud.rpc('time_add',{c:id,u:gv('hU'),...args});busy(f,false);
+ if(error)return toast(friendly(error));coHrEdit=null;toast(tid?'Hours saved':'Hours added');loadCoHours(id)}
+function coCsv(id){const c=coHr[id];if(!c)return;const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"',name=u=>profCache[u]?.display_name||'Former member';
+ const rows=[['Name','Date','Start','End','Hours','Job','Note']];
+ [...c.ents].sort((a,b)=>name(a.user_id).localeCompare(name(b.user_id))||new Date(a.start_at)-new Date(b.start_at)).forEach(r=>rows.push([name(r.user_id),ymd(new Date(r.start_at)),fmtT(r.start_at),r.end_at?fmtT(r.end_at):'still clocked in',r.end_at?decH(entMs(r)):'',c.jobs.find(j=>j.id===r.job_id)?.name||'',r.note||'']));
+ const fn=`hours-${(crewCache[id]?.co.name||'company').replace(/[^\w]+/g,'-').toLowerCase()}-${ymd(c.s)}.csv`,blob=new Blob([rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'});
+ try{const file=new File([blob],fn,{type:'text/csv'});if(isPhone()&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Hours'}).catch(()=>{});return}}catch(e){}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Hours file downloaded')}
+
+/* ----- shared button actions for the new screens ----- */
+view.addEventListener('click',async e=>{const ph=e.target.closest('[data-ph]');if(ph){e.preventDefault();return openPhoto(location.hash.slice(5),ph.dataset.ph)}
+ const b=e.target.closest('[data-v2]');if(!b)return;e.preventDefault();const a=b.dataset.v2;
+ if(a==='pushon')return enablePush(b);
+ if(a==='pushoff')return disablePush();
+ if(a==='pushno'){try{localStorage.setItem('jobwire-push-ask','no')}catch(_){}return fillPushTip()}
+ if(a==='clearal'){const {error}=await cloud.from('notifications').delete().eq('user_id',me.id);if(error)return toast(friendly(error));alerts=[];bellBadge();return fillAlerts()}
+ if(a==='clockjob')return clockIn(b.dataset.co,b.dataset.id,b);
+ if(a==='wk'){hrWeek=Math.min(0,hrWeek+(+b.dataset.d||0));coHrEdit=null;return render()}
+ if(a==='addh'){coHrEdit='add';return fillCoHours(b.dataset.co)}
+ if(a==='hedit'){coHrEdit=b.dataset.id;return fillCoHours(b.dataset.co)}
+ if(a==='hcancel'){coHrEdit=null;return fillCoHours(b.dataset.co)}
+ if(a==='hdel'){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Tap again to delete';return}b.disabled=true;const {error}=await cloud.rpc('time_delete',{t:b.dataset.id});
+  if(error){b.disabled=false;return toast(friendly(error))}coHrEdit=null;toast('Hours deleted');return loadCoHours(b.dataset.co)}
+ if(a==='csv')return coCsv(b.dataset.co);
+ if(a==='cfadd'){document.getElementById('cfRows').insertAdjacentHTML('beforeend',fillRow('10',1));return calcRun()}
+ if(a==='cfdel'){if(document.querySelectorAll('.cfrow').length>1)b.closest('.cfrow').remove();else b.closest('.cfrow').querySelector('.cfN').value=0;return calcRun()}});
 
 badge();render();
 }
