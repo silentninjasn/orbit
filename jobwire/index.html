@@ -158,16 +158,16 @@ img.pic{object-fit:cover;display:block}
 .seg button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 15px Geist,system-ui;cursor:pointer}
 .seg button.on{background:var(--card);color:var(--ink);border-color:var(--acc)}
 .msg{font-size:14px;margin:0}.msg.err{color:#d32f2f}.msg.ok{color:#1f9d3a}
-.person{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;color:inherit;text-decoration:none}
+.person{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;color:inherit;text-decoration:none}
 a.person{cursor:pointer}a.person:hover{border-color:var(--acc)}
 .av{width:42px;height:42px;border-radius:50%;background:var(--soft);color:var(--accInk);display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
 .av.co{border-radius:12px;background:var(--acc);color:#fff}
-.person .nm{flex:1;min-width:0}
+.person .nm{flex:1 1 150px;min-width:0}
 .person .nm b{display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 .person .nm small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
-.person .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.person .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
-.role{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--accInk);margin-left:6px;vertical-align:1px}
+.role{display:inline-block;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--accInk);margin-left:6px;vertical-align:1px}
 .note{font-size:14px;color:var(--mute);margin:0 0 12px}
 .danger{border-color:#e5737388}
 @media(max-width:380px){.person{flex-wrap:wrap}.person .acts{flex:1 0 100%;justify-content:stretch}.person .acts .btn{flex:1}}
@@ -637,7 +637,7 @@ function renderTodo(){top.innerHTML=boltSvg+'<h1>To Do</h1>'+acctBtn();const ope
  view.innerHTML=`<form class="custom" id="todoF" style="margin-top:0"><input id="tText" placeholder="Add a task, e.g. pull wire to panel LP-2" style="flex:1 1 200px"><button class="btn pri" type="submit">Add</button></form>
  ${st.todo.length?'':`<div class="empty"><b>Nothing to do yet</b>Add tasks above, then tick them off as you finish.</div>`}
  ${open.length?`<div class="grp">To do · ${open.length}</div>`+open.map(row).join(''):''}
- ${done.length?`<div class="grp" style="display:flex;justify-content:space-between;align-items:center">Done · ${done.length}<button class="btn warn" id="clrDone" style="min-height:34px;padding:4px 12px">Clear done</button></div>`+done.map(row).join(''):''}`}
+ ${done.length?`<div class="grp" style="display:flex;justify-content:space-between;align-items:center">Done · ${done.length}<button class="btn warn" id="clrDone" style="min-height:40px;padding:4px 12px">Clear done</button></div>`+done.map(row).join(''):''}`}
 function renderSearch(q){top.innerHTML=boltSvg+'<h1>JobWire</h1>';
  const clean=s=>s.toLowerCase().replace(/[-_]/g,' ');const words=clean(q).split(/\s+/).filter(Boolean);
  const hits=[];CATS.forEach(c=>c.parts.forEach(pt=>{const names=allAka(pt);const hay=clean([nm(pt),pt.name,pt.desc,pt.grp,c.name,pt.sizes.join(' '),names.join(' ')].join(' '));
