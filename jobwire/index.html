@@ -116,6 +116,8 @@ nav.tabs i{position:absolute;top:4px;left:calc(50% + 6px);background:var(--acc);
 .empty svg{width:120px;height:120px;margin-bottom:10px}
 .empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
 .custom{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.codebox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px}
+.codebox code{font:700 26px ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;color:var(--ink)}
 .custom input{font:16px Geist,system-ui;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 #cName{flex:1 1 180px}#cQty{width:80px}
 .confirm{background:var(--soft);border-radius:12px;padding:12px;margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -543,6 +545,11 @@ const PART={};CATS.forEach(c=>c.parts.forEach(pt=>{pt.cat=c;PART[pt.id]=pt;pt.ak
 const KEY='jobwire-v1';
 /* Accounts live on JobWire's own Supabase project (anon key: public by design; the database rules protect the data). */
 const SB_URL='https://nzczfbbxtqgitbyspcsf.supabase.co',SB_KEY='sb_publishable_zAhcNUZ79CgLFLPRKs29kQ_8VyE7GKt';
+/* invite links: ?join=CODE is kept until the person is signed in and has a name */
+const JOIN_KEY='jobwire-join';
+try{const u=new URL(location.href),j=(u.searchParams.get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(u.searchParams.has('join')){if(j.length===8)localStorage.setItem(JOIN_KEY,j.slice(0,4)+'-'+j.slice(4));u.searchParams.delete('join');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
+const pendingJoin=()=>{try{return localStorage.getItem(JOIN_KEY)||''}catch(e){return ''}};
+const joinLink=k=>location.origin+location.pathname+'?join='+encodeURIComponent(k);
 const cloud=(window.supabase&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SB_URL))?window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'jobwire-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}}):null;
 if(cloud)document.getElementById('tabCrew').hidden=false;
 const blank=()=>({job:'',items:{},custom:[],names:{},aka:{},photos:{},todo:[]});
@@ -722,7 +729,7 @@ async function onAuth(session){const uid=session&&session.user?session.user.id:n
  if(me){const {data}=await cloud.from('profiles').select(PF).eq('id',me.id).maybeSingle();myProfile=data||null;if(data)profCache[data.id]=data;
   syncMsg=CLOUD_MSG;await pull();loadInvites()}
  else{myProfile=null;invites=[];companies=[];syncMsg=LOCAL_MSG}
- authReady=true;badge();render()}
+ authReady=true;badge();if(myProfile&&pendingJoin()&&location.hash!=='#crew')location.hash='#crew';render()}
 if(cloud)cloud.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>onAuth(session),0)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me)loadInvites()});
 
@@ -768,7 +775,7 @@ async function saveProfile(f,isNew){const first=document.getElementById('pFirst'
  try{const row={first_name:first.slice(0,30),last_name:last.slice(0,30),trade:trade.slice(0,40)};
   const q=isNew?cloud.from('profiles').insert({id:me.id,...row}):cloud.from('profiles').update(row).eq('id',me.id);
   const {data,error}=await q.select(PF).single();if(error)throw error;myProfile=data;
-  profCache[me.id]=myProfile;busy(f,false);toast(isNew?`Welcome, ${first}!`:'Saved');if(isNew){loadInvites();location.hash='#'}render()}
+  profCache[me.id]=myProfile;busy(f,false);toast(isNew?`Welcome, ${first}!`:'Saved');if(isNew){loadInvites();location.hash=pendingJoin()?'#crew':'#'}render()}
  catch(err){busy(f,false);setMsg('acMsg',friendly(err))}}
 async function signOut(){clearTimeout(tmr);await push();await cloud.auth.signOut();st=blank();photoUrls={};try{localStorage.removeItem(KEY)}catch(e){}
  for(const k in profCache)delete profCache[k];toast('Signed out');location.hash='#'}
@@ -781,6 +788,7 @@ async function deleteAccount(f){if(document.getElementById('dWord').value.trim()
 
 /* ---------- crew: invites, companies, people search ---------- */
 async function loadInvites(){if(!cloud||!me)return;
+ if(myProfile)await cloud.rpc('claim_email_invites').then(()=>{},()=>{});
  const {data}=await cloud.from('company_invites').select('id,company_id,invited_by,created_at,companies(name)').eq('user_id',me.id).order('created_at',{ascending:false});
  invites=(data||[]).filter(i=>i.companies);await profilesFor(invites.map(i=>i.invited_by));badge();if(location.hash==='#crew')fillCrew()}
 async function loadCompanies(){const {data}=await cloud.from('company_members').select('role,companies(id,name,owner_id)').eq('user_id',me.id);
@@ -796,6 +804,8 @@ function renderCrew(){top.innerHTML=boltSvg+'<h1>Crew</h1>'+acctBtn();
  if(!me)return signedOutCrew();
  view.innerHTML=`<div id="crInv"></div><div class="grp">Your companies</div><div id="crCos"><p class="sub">Loading…</p></div>
   <form class="custom" id="crNew"><input id="crName" maxlength="60" placeholder="New company name" style="flex:1 1 200px"><button class="btn pri" type="submit">Create</button></form>
+  <div class="grp">Have an invite code?</div>${pendingJoin()?'<p class="note" style="margin:0 0 4px">You opened an invite link. Tap <b>Join</b> to join the company.</p>':''}
+  <form class="custom" id="crJoin" style="margin-top:0"><input id="crCode" maxlength="12" placeholder="e.g. K7QP-3MXD" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(pendingJoin())}" style="flex:1 1 160px;text-transform:uppercase;letter-spacing:1px"><button class="btn pri" type="submit">Join</button></form>
   <div class="grp">Find people</div><input class="pplq" id="pplQ" type="search" placeholder="Search by name" autocomplete="off">
   <div id="pplRes" style="margin-top:10px"></div>`;
  fillCrew();loadCompanies().then(fillCrew);loadInvites()}
@@ -823,14 +833,14 @@ async function searchPeople(q,outId,coId){const out=document.getElementById(outI
 
 /* ---------- one company ---------- */
 const crewCache={};
-async function loadCompany(id){const {data:co}=await cloud.from('companies').select('id,name,owner_id').eq('id',id).maybeSingle();if(!co)return null;
+async function loadCompany(id){const {data:co}=await cloud.from('companies').select('id,name,owner_id,join_code').eq('id',id).maybeSingle();if(!co)return null;
  const {data:mem}=await cloud.from('company_members').select('user_id,role,joined_at').eq('company_id',id);
  const mine=(mem||[]).find(m=>m.user_id===me.id);if(!mine)return null;
- const isAdmin=mine.role!=='member';let pend=[];
- if(isAdmin){const {data:p}=await cloud.from('company_invites').select('id,user_id,created_at').eq('company_id',id);pend=p||[]}
+ const isAdmin=mine.role!=='member';let pend=[],pendEmail=[];
+ if(isAdmin){const [{data:p},{data:pe}]=await Promise.all([cloud.from('company_invites').select('id,user_id,created_at').eq('company_id',id),cloud.from('company_email_invites').select('id,email,created_at').eq('company_id',id).order('created_at')]);pend=p||[];pendEmail=pe||[]}
  await profilesFor([...(mem||[]).map(m=>m.user_id),...pend.map(p=>p.user_id)]);
  const rank={owner:0,admin:1,member:2};
- return {co,isAdmin,isOwner:co.owner_id===me.id,pend,mem:(mem||[]).sort((a,b)=>rank[a.role]-rank[b.role]||(profCache[a.user_id]?.display_name||'').localeCompare(profCache[b.user_id]?.display_name||''))}}
+ return {co,isAdmin,isOwner:co.owner_id===me.id,pend,pendEmail,mem:(mem||[]).sort((a,b)=>rank[a.role]-rank[b.role]||(profCache[a.user_id]?.display_name||'').localeCompare(profCache[b.user_id]?.display_name||''))}}
 let confirmCo=null;
 function renderCompany(id){const c=crewCache[id];top.innerHTML=backTop('Crew',c?c.co.name:'Company','#crew');
  if(!cloud){view.innerHTML=notReady;return}
@@ -848,9 +858,17 @@ function fillCompany(id){const c=crewCache[id];const body=document.getElementByI
    acts+=`<button class="btn warn sm" data-c="remove" data-u="${esc(m.user_id)}" data-co="${esc(id)}">Remove</button>`}
   return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${p?`<b>${esc(p.display_name)}${you?' (you)':''}${m.role!=='member'?`<span class="role">${m.role}</span>`:''}</b>${p.trade?`<small>${esc(p.trade)}</small>`:''}`:who(null)}</span>${acts?`<span class="acts">${acts}</span>`:''}</div>`}).join('');
  const adm=document.getElementById('coAdmin');
- if(c.isAdmin&&!adm.dataset.ready){adm.dataset.ready='1';adm.innerHTML=`<div class="grp">Invite people</div><input class="pplq" id="coQ" type="search" placeholder="Search by name" autocomplete="off" data-co="${esc(id)}"><div id="coRes" style="margin-top:10px"></div><div id="coPend"></div>`}
- const pend=document.getElementById('coPend');if(pend)pend.innerHTML=c.pend.length?'<div class="grp">Waiting to accept</div>'+c.pend.map(x=>{const p=profCache[x.user_id];
-  return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${who(p)}</span><span class="acts"><button class="btn sm" data-c="uninvite" data-id="${esc(x.id)}" data-co="${esc(id)}">Cancel</button></span></div>`}).join(''):'';
+ if(c.isAdmin&&!adm.dataset.ready){adm.dataset.ready='1';adm.innerHTML=`<div class="grp">Invite by name</div><input class="pplq" id="coQ" type="search" placeholder="Search by name" autocomplete="off" data-co="${esc(id)}"><div id="coRes" style="margin-top:10px"></div>
+  <div class="grp">Invite by email</div><form class="custom" id="coEm" data-co="${esc(id)}" style="margin-top:0"><input id="coEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="their.email@gmail.com" style="flex:1 1 200px"><button class="btn pri" type="submit">Invite</button></form>
+  <p class="note" style="margin-top:-8px">They'll see the invite when they sign in to JobWire with Google using that email. Your email app opens so you can send them the link.</p>
+  <div class="grp">Invite code</div><div id="coCode"></div><div id="coPend"></div>`}
+ const cb=document.getElementById('coCode');if(cb){const k=c.co.join_code,link=k?joinLink(k):'';
+  cb.innerHTML=k?`<div class="codebox"><code>${esc(k)}</code><span class="note" style="margin:0;flex:1 1 180px">Anyone who enters this code in their Crew tab, or opens the link, joins ${esc(c.co.name)}.</span>
+   <div class="btns" style="width:100%"><button class="btn pri sm" data-c="sharecode" data-co="${esc(id)}">Share link</button><button class="btn sm" data-c="copycode" data-co="${esc(id)}">Copy code</button><button class="btn sm" data-c="newcode" data-co="${esc(id)}">New code</button><button class="btn sm" data-c="offcode" data-co="${esc(id)}">Turn off</button></div></div>`
+   :`<p class="note">Make a code you can text or post for your crew. Anyone with it can join.</p><button class="btn" data-c="newcode" data-co="${esc(id)}">Make invite code</button>`}
+ const pend=document.getElementById('coPend');if(pend)pend.innerHTML=(c.pend.length||c.pendEmail.length)?'<div class="grp">Waiting to accept</div>'+c.pend.map(x=>{const p=profCache[x.user_id];
+  return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${who(p)}</span><span class="acts"><button class="btn sm" data-c="uninvite" data-id="${esc(x.id)}" data-co="${esc(id)}">Cancel</button></span></div>`}).join('')
+  +c.pendEmail.map(x=>`<div class="person"><span class="av">@</span><span class="nm"><b>${esc(x.email)}</b><small>Invited by email · hasn't signed in yet</small></span><span class="acts"><button class="btn sm" data-c="unemail" data-id="${esc(x.id)}" data-co="${esc(id)}">Cancel</button></span></div>`).join(''):'';
  const foot=document.getElementById('coFoot');
  foot.innerHTML=`<div class="grp">&nbsp;</div>`+(c.isOwner?`<form class="custom" id="coRen" data-co="${esc(id)}"><input id="coName" maxlength="60" value="${esc(c.co.name)}" style="flex:1 1 200px"><button class="btn" type="submit">Rename</button></form>
   ${confirmCo===id?`<div class="confirm"><b style="flex:1">Delete ${esc(c.co.name)} for everyone?</b><button class="btn warn" data-c="delco" data-co="${esc(id)}">Yes, delete</button><button class="btn" data-c="nodelco">Keep</button></div>`
@@ -859,8 +877,21 @@ function fillCompany(id){const c=crewCache[id];const body=document.getElementByI
 async function refreshCo(id){const x=await loadCompany(id);if(x){crewCache[id]=x;fillCompany(id)}else if(location.hash==='#co-'+id)location.hash='#crew'}
 
 /* ---------- crew and account events ---------- */
-view.addEventListener('submit',async e=>{const f=e.target;if(!['acProf','acEdit','acDel','crNew','coRen'].includes(f.id))return;e.preventDefault();
+view.addEventListener('submit',async e=>{const f=e.target;if(!['acProf','acEdit','acDel','crNew','coRen','crJoin','coEm'].includes(f.id))return;e.preventDefault();
  if(f.id==='acProf')return saveProfile(f,true);if(f.id==='acEdit')return saveProfile(f,false);if(f.id==='acDel')return deleteAccount(f);
+ if(f.id==='crJoin'){const code=document.getElementById('crCode').value.trim();if(!code)return;busy(f,true,'Joining…');
+  const {data,error}=await cloud.rpc('join_with_code',{code});busy(f,false);
+  if(error)return toast(friendly(error));try{localStorage.removeItem(JOIN_KEY)}catch(e){}await loadCompanies();const co=companies.find(x=>x.id===data);
+  toast('You joined '+(co?co.name:'the company')+'!');location.hash='#co-'+data;return}
+ if(f.id==='coEm'){const id=f.dataset.co,inp=document.getElementById('coEmail'),email=inp.value.trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast('Enter a full email address');
+  if(email===(me.email||'').toLowerCase())return toast("That's your own email");
+  busy(f,true,'Inviting…');const {error}=await cloud.from('company_email_invites').insert({company_id:id,email,invited_by:me.id});busy(f,false);
+  if(error&&!/duplicate|unique/i.test(error.message))return toast(friendly(error));
+  const c=crewCache[id],coName=c?c.co.name:'our company',from=myProfile?myProfile.display_name:'Someone',app=location.origin+location.pathname;
+  const body=`Hi,\n\n${from} invited you to join ${coName} on JobWire, the app for material lists, to-dos and your crew.\n\n1. Open ${app}\n2. Tap "Continue with Google" and sign in with this email address (${email})\n3. Go to the Crew tab and tap Join\n\nSee you on the job!`;
+  inp.value='';toast(error?email+' was already invited. Opening your email app…':'Invite saved. Opening your email app…');refreshCo(id);
+  setTimeout(()=>{location.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('Join '+coName+' on JobWire')+'&body='+encodeURIComponent(body)},350);return}
  if(f.id==='crNew'){const name=document.getElementById('crName').value.trim();if(!name)return;busy(f,true,'Creating…');
   const {data,error}=await cloud.from('companies').insert({name:name.slice(0,60),owner_id:me.id}).select('id').single();busy(f,false);
   if(error)return toast(friendly(error));toast(name+' created');await loadCompanies();location.hash='#co-'+data.id;return}
@@ -883,11 +914,20 @@ view.addEventListener('click',async e=>{
  if(c==='signout')return signOut();
  if(c==='askdelete'){confirmDelete=true;render();return}
  if(c==='nodelete'){confirmDelete=false;render();return}
+ if(c==='copycode'||c==='sharecode'){const x=crewCache[co];if(!x||!x.co.join_code)return;const k=x.co.join_code,link=joinLink(k);
+  const text=`Join ${x.co.name} on JobWire: open ${link} and sign in with Google. Or enter code ${k} in the Crew tab.`;
+  if(c==='sharecode'&&navigator.share){navigator.share({title:'Join '+x.co.name+' on JobWire',text}).catch(()=>{});return}
+  const val=c==='copycode'?k:text;(navigator.clipboard?.writeText(val)||Promise.reject()).then(()=>toast(c==='copycode'?'Code copied':'Invite link copied, paste it in a text'),()=>toast(c==='copycode'?'Code: '+k:link));return}
+ if(c==='newcode'){b.disabled=true;const {data,error}=await cloud.rpc('make_join_code',{c:co});b.disabled=false;if(error)return toast(friendly(error));
+  if(crewCache[co])crewCache[co].co.join_code=data;fillCompany(co);toast(b.textContent.includes('New')?'New code made. The old one no longer works.':'Invite code ready');return}
+ if(c==='offcode'){b.disabled=true;const {error}=await cloud.rpc('clear_join_code',{c:co});b.disabled=false;if(error)return toast(friendly(error));
+  if(crewCache[co])crewCache[co].co.join_code=null;fillCompany(co);toast('Invite code turned off');return}
  if(c==='invite')return invite(b.dataset.u,co,b);
  b.disabled=true;let error=null;
  if(c==='accept'){const r=await cloud.rpc('accept_invite',{invite:b.dataset.id});error=r.error;if(!error){toast('You joined the company!');invites=invites.filter(i=>i.id!==b.dataset.id);badge();await loadCompanies();location.hash='#co-'+r.data;return}}
  // Blocked by the database rules = no rows changed (not an error from Supabase), so check what came back.
  const did=r=>r.error||(!r.data||!r.data.length?{message:'You can\'t do that here. Refresh and try again.'}:null);
+ if(c==='unemail'){error=did(await cloud.from('company_email_invites').delete().eq('id',b.dataset.id).select('id'));if(!error){toast('Email invite cancelled');return refreshCo(co)}}
  if(c==='decline'){error=did(await cloud.from('company_invites').delete().eq('id',b.dataset.id).select('id'));if(!error){invites=invites.filter(i=>i.id!==b.dataset.id);badge();fillCrew();toast('Invite declined');return}}
  if(c==='uninvite'){error=did(await cloud.from('company_invites').delete().eq('id',b.dataset.id).select('id'));if(!error){toast('Invite cancelled');return refreshCo(co)}}
  if(c==='role'){error=did(await cloud.from('company_members').update({role:b.dataset.r}).eq('company_id',co).eq('user_id',b.dataset.u).select('user_id'));if(!error){toast(b.dataset.r==='admin'?'They can now invite people':'Now a member');return refreshCo(co)}}
