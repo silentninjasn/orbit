@@ -283,6 +283,19 @@ input.big{width:24px;height:24px;flex:none;margin-left:auto}
 .findall{display:flex;align-items:center;gap:8px;margin-top:14px;text-decoration:none;justify-content:center;text-align:center}.findall svg{width:18px;height:18px;flex:none}
 .democard,.demobar{border:1px dashed var(--acc);border-radius:14px;padding:12px 14px;margin:12px 0;display:flex;flex-direction:column;gap:8px;background:var(--card)}
 .democard>span,.demobar>span{font-size:14px;opacity:.8}.democard>.btn,.demobar>.btn,.demobar>.btns{align-self:flex-start}
+.jtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.jtab{min-width:0;padding:4px 3px;font-size:13px;line-height:1.15;white-space:normal;overflow-wrap:normal;hyphens:manual;min-height:40px}.jtab.more{color:var(--accInk)}
+.prow5 .nm{min-width:0}.prow5 .nm b,.prow5 .nm small{overflow-wrap:anywhere}.prpick{border-bottom:1px solid var(--line);padding:8px 0}.prpick small{color:var(--mute);overflow-wrap:anywhere}
+.talk .tpts{margin:8px 0 0;padding-left:20px}.talk .tpts li{margin:3px 0}
+.safebar{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--acc);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 12px;margin:0 0 10px;font:inherit;cursor:pointer}.safebar svg{flex:none;color:var(--accInk)}.safebar span{flex:1;display:flex;flex-direction:column}.safebar small{color:var(--mute)}
+.sitebox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}.sitebox p{margin:6px 0;overflow-wrap:anywhere}.sitebox .ctc{border:0;padding:8px 0;margin:0;background:none;flex-wrap:wrap}.sitebox .ctc .acts{flex-wrap:wrap}
+.gatec{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gatec small{color:var(--mute);flex-basis:100%;margin-bottom:-6px}.gatec b{font:700 24px ui-monospace,Consolas,monospace;letter-spacing:2px;flex:1;overflow-wrap:anywhere}
+.punch.done .nm b{text-decoration:line-through;opacity:.65}.v5row{flex-wrap:nowrap!important}.v5row>.x{margin-left:6px}.v5row>.nm{flex:1 1 auto;min-width:0}.v5row .acts{flex:none!important}.pchk{flex:none;width:38px;height:38px;border-radius:8px;border:2px solid var(--acc);background:none;color:#fff;font:700 18px system-ui;cursor:pointer;display:grid;place-items:center}.punch.done .pchk{background:var(--acc)}
+.pthumbb{flex:none;width:44px;height:44px;border-radius:8px;overflow:hidden;border:1px solid var(--line);padding:0;background:none;cursor:pointer}.pthumbb img{width:100%;height:100%;object-fit:cover}
+.bar5{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}.bar5 i{display:block;height:100%;background:#2f9e44}.bar5.hot i{background:#e03131}
+.cost .cline,.cline{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}.cline span{min-width:0;overflow-wrap:anywhere}.cline.tot{font-weight:700}.cline.ok b{color:#2f9e44}.cline.bad b{color:#e03131}.cost small{color:var(--mute)}
+.tcard .ihead{gap:10px}.tcrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-4px 0 8px}
+.lnkc{overflow-wrap:anywhere;font-size:13px}.chk{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-weight:600}
+#printArea .ptab{border-collapse:collapse;width:100%;font-size:12px}#printArea .ptab td,#printArea .ptab th{border:1px solid #999;padding:4px 6px;text-align:left}
 @media(max-width:380px){.person{flex-wrap:wrap}.person .acts{flex:1 0 100%;justify-content:stretch}.person .acts .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.chev,.toast{transition:none}}
 </style>
@@ -726,7 +739,7 @@ const wireRef=`<div class="ref"><h3>Color code</h3><div class="scroll"><table><t
 const view=document.getElementById('view'),top=document.getElementById('top'),qIn=document.getElementById('q'),sb=document.getElementById('searchBox');
 const boltSvg='<svg class="bolt" viewBox="0 0 64 64">'+D.bolt()+'</svg>';
 function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase();
- const crewish=h==='crew'||h.startsWith('co-')||h.startsWith('job-')||h==='hours'||h.startsWith('hours-co-')||h.startsWith('sched-co-')||h.startsWith('tools-co-')||h.startsWith('panel-')||h.startsWith('jobchat-')||h.startsWith('jobreport-')||h.startsWith('jobinsp-')||h.startsWith('jobchg-')||h.startsWith('jobmat-')||h.startsWith('jobfiles-')||h.startsWith('certs-co-'),clK=h.startsWith('cl-')?(clCache[h.slice(3)]?.l.kind||''):h.startsWith('send-')?h.slice(5):'',isList=h==='list'||clK==='material',isTodo=h==='todo'||clK==='todo',clish=h.startsWith('cl-')||h.startsWith('send-');
+ const crewish=h==='crew'||h.startsWith('co-')||h.startsWith('job-')||h==='hours'||h.startsWith('hours-co-')||h.startsWith('sched-co-')||h.startsWith('tools-co-')||h.startsWith('panel-')||h.startsWith('jobchat-')||h.startsWith('jobreport-')||h.startsWith('jobinsp-')||h.startsWith('jobchg-')||h.startsWith('jobmat-')||h.startsWith('jobfiles-')||h.startsWith('certs-co-')||h.startsWith('jobprints-')||h.startsWith('jobsafety-')||h.startsWith('jobpunch-')||h.startsWith('jobcost-')||h.startsWith('safety-co-')||h.startsWith('tpl-co-'),clK=h.startsWith('cl-')?(clCache[h.slice(3)]?.l.kind||''):h.startsWith('send-')?h.slice(5):'',isList=h==='list'||clK==='material',isTodo=h==='todo'||clK==='todo',clish=h.startsWith('cl-')||h.startsWith('send-');
  document.getElementById('tabList').classList.toggle('on',isList);document.getElementById('tabTodo').classList.toggle('on',isTodo);document.getElementById('tabCrew').classList.toggle('on',crewish);document.getElementById('tabCat').classList.toggle('on',!isList&&!isTodo&&!clish&&!crewish&&h!=='account'&&h!=='alerts'&&h!=='find');
  sb.hidden=h==='list'||h==='todo'||crewish||clish||h==='account'||h==='alerts'||h==='find'||h==='calc'||h.startsWith('calc-');
  if(!cloud&&(h==='account'||crewish||clish||h==='alerts'||h==='find')){location.replace('#');return}
@@ -736,8 +749,10 @@ function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase(
  if(h==='find')return renderFind();
  if(h==='hours')return renderHours();
  if(h.startsWith('hours-co-'))return renderCoHours(h.slice(9));
- if(/^job(chat|report|insp|chg|mat|files)-/.test(h)){const i=h.indexOf('-'),jid=h.slice(i+1);jobTab[jid]={jobchat:'chat',jobreport:'reports',jobinsp:'insp',jobchg:'chg',jobmat:'mat',jobfiles:'files'}[h.slice(0,i)];location.replace('#job-'+jid);return}
+ if(/^job(chat|report|insp|chg|mat|files|prints|safety|punch|cost)-/.test(h)){const i=h.indexOf('-'),jid=h.slice(i+1);jobTab[jid]={jobchat:'chat',jobreport:'reports',jobinsp:'insp',jobchg:'chg',jobmat:'mat',jobfiles:'files',jobprints:'prints',jobsafety:'safety',jobpunch:'punch',jobcost:'cost'}[h.slice(0,i)];location.replace('#job-'+jid);return}
  if(h.startsWith('certs-co-'))return renderCerts(h.slice(9));
+ if(h.startsWith('safety-co-'))return renderSafetyCo(h.slice(10));
+ if(h.startsWith('tpl-co-'))return renderTpl(h.slice(7));
  if(h.startsWith('sched-co-'))return renderSched(h.slice(9));
  if(h.startsWith('tools-co-'))return renderTools(h.slice(9));
  if(h.startsWith('panel-'))return renderPanel(h.slice(6));
@@ -1141,7 +1156,7 @@ function jobsHtml(c,id){const act=c.jobs.filter(j=>j.status==='active'),done=c.j
   return `<a class="person" href="#job-${esc(j.id)}"><span class="av co">${initial(j.name)}</span><span class="nm"><b>${esc(j.name)}</b><small>${n} on crew${me1?(me1.is_lead?' · you\'re the lead':' · you\'re on it'):''}${j.details?' · '+esc(j.details.split('\n')[0]):''}</small></span>${chev.replace('class="chev"','class="chev" style="transform:rotate(-90deg)"')}</a>`};
  let h=`<div class="grp">${c.isAdmin?'Jobs':'Your jobs'}${act.length?' ('+act.length+')':''}</div>`;
  h+=act.length?act.map(row).join(''):`<p class="note">${c.isAdmin?'Make a job for each project, then add the crew working it. Crew only see the jobs they\'re on.':'You\'re not on any jobs here yet. Your boss can add you to one.'}</p>`;
- if(c.isAdmin)h+=`<form class="custom" id="jobNew" data-co="${esc(id)}"><input id="jobName" maxlength="80" placeholder="New job, e.g. Smith house rewire" style="flex:1 1 200px"><button class="btn pri" type="submit">Add job</button></form>`;
+ if(c.isAdmin)h+=`<form class="custom" id="jobNew" data-co="${esc(id)}"><input id="jobName" maxlength="80" placeholder="New job, e.g. Smith house rewire" style="flex:1 1 200px"><span id="tplPick" style="display:contents">${tplPickInner(id)}</span><button class="btn pri" type="submit">Add job</button></form>`;
  if(done.length)h+=`<details class="donejobs"><summary>Finished jobs (${done.length})</summary>${done.map(row).join('')}</details>`;
  return h}
 async function loadJob(id){const {data:j,error:jErr}=await cloud.from('company_jobs').select('id,company_id,name,details,address,status,created_by,companies(name)').eq('id',id).maybeSingle();if(jErr)throw jErr;if(!j)return null;
@@ -1167,11 +1182,11 @@ function fillJob(id){const c=jobCache[id],body=document.getElementById('jobBody'
   if(isAdmin||(isLead&&!m.is_lead&&m.user_id!==me.id))a+=`<button class="btn warn sm" data-j="rm" data-u="${u}">Remove</button>`;
   return a};
  const prow=(m,act)=>`<div class="person"><span class="av">${initial(profCache[m.user_id]?.display_name)}</span><span class="nm"><b>${esc(profCache[m.user_id]?.display_name||'Someone')}${m.user_id===me.id?' (you)':''}</b>${sub(m)?`<small>${sub(m)}</small>`:''}</span>${act?`<span class="acts">${act}</span>`:''}</div>`;
- const co=j.company_id,tabs=[['info','Job']];if(featOn(co,'chat'))tabs.push(['chat','Chat']);if(featOn(co,'reports'))tabs.push(['reports','Reports']);
+ const co=j.company_id,tabs=[['info','Job']];if(featOn(co,'prints'))tabs.push(['prints','Prints']);if(featOn(co,'chat'))tabs.push(['chat','Chat']);if(featOn(co,'punch'))tabs.push(['punch','Punch list']);if(featOn(co,'safety'))tabs.push(['safety','Safety']);if(featOn(co,'reports'))tabs.push(['reports','Reports']);
  if(featOn(co,'photos')||featOn(co,'docs'))tabs.push(['files','Files']);if(featOn(co,'panels'))tabs.push(['panels','Panels']);
- if(featOn(co,'materials'))tabs.push(['mat','Materials']);if(featOn(co,'inspections'))tabs.push(['insp','Inspections']);if(featOn(co,'changes'))tabs.push(['chg','Change orders']);
+ if(featOn(co,'materials'))tabs.push(['mat','Materials']);if(featOn(co,'inspections'))tabs.push(['insp','Inspections']);if(featOn(co,'changes'))tabs.push(['chg','Change orders']);if(isAdmin&&featOn(co,'cost'))tabs.push(['cost','Job cost']);
  let tab=jobTab[id]||'info';if(!tabs.some(t=>t[0]===tab))tab='info';
- const bar=tabs.length>1?`<div class="jtabs" role="tablist">${tabs.map(([k,t])=>`<button class="jtab${k===tab?' on':''}" data-jt="${k}" role="tab" aria-selected="${k===tab}">${t}${k==='chat'&&alerts.some(a=>!a.read_at&&a.link==='#jobchat-'+id)?'<i aria-label="new messages"></i>':''}</button>`).join('')}</div>`:'';
+ const bar=jobBar(id,tabs,tab);
  if(tab!=='info'){const tb=document.getElementById('jobTabBody');
   if(body.dataset.tab===tab&&tb){const ob=body.querySelector('.jtabs');if(ob)ob.outerHTML=bar;return}
   body.dataset.tab=tab;body.innerHTML=`<p class="sub">${esc(c.coName)}${j.status==='done'?' <span class="role">Finished</span>':''}</p>${bar}<div id="jobTabBody"></div>`;fillJobTab(id,tab);centerTab();return}
@@ -1179,6 +1194,7 @@ function fillJob(id){const c=jobCache[id],body=document.getElementById('jobBody'
  let h=`<p class="sub">${esc(c.coName)}${j.status==='done'?' <span class="role">Finished</span>':''}</p>`+bar;
  if(j.address)h+=`<div class="jaddr"><span>${pinSvg}<span>${esc(j.address)}</span></span><a class="btn sm pri" href="${esc(dirUrl(j.address))}" target="_blank" rel="noopener">Directions</a></div>`;
  if(j.details)h+=`<p class="jdet">${esc(j.details)}</p>`;
+ h+=jobInfoV5(c,id);
  h+=`<div class="btns" style="margin:4px 0 4px"><button class="btn pri sm" data-j="send" data-k="material">Send material list to crew</button><button class="btn sm" data-j="send" data-k="todo">Make to-do checklist</button></div>`;
  if((onIt||isAdmin)&&companies.find(x=>x.id===j.company_id)?.clock!==false){if(clockOpen&&clockOpen.job_id===id)h+=`<p class="clockline"><span class="cdot"></span><span>You're clocked in to this job · <span data-since="${esc(clockOpen.start_at)}">${dur(Date.now()-new Date(clockOpen.start_at))}</span></span><a href="#crew" style="margin-left:auto">Clock out</a></p>`;
   else if(clockOpen===null&&j.status==='active')h+=`<button class="btn sm" data-v2="clockjob" data-id="${esc(id)}" data-co="${esc(j.company_id)}" style="margin-bottom:4px">${clockSvg} Clock in to this job</button>`}
@@ -1225,8 +1241,8 @@ view.addEventListener('change',async e=>{const s=e.target;if(s.dataset.jobpick==
  const j=crewCache[co]?.jobs.find(x=>x.id===jid);toast((profCache[u]?.display_name||'They')+' added to '+(j?.name||'the job'));refreshCo(co)});
 view.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='jobNew'&&f.id!=='jobEdit')return;e.preventDefault();
  if(f.id==='jobNew'){const name=document.getElementById('jobName').value.replace(/\s+/g,' ').trim().slice(0,80),co=f.dataset.co;if(!name)return toast('Type a name for the job.');busy(f,true,'Adding…');
-  const {data,error}=await cloud.from('company_jobs').insert({company_id:co,name,created_by:me.id}).select('id').single();busy(f,false);if(error)return toast(friendly(error));
-  toast(name+' added. Now add the crew.');location.hash='#job-'+data.id;return}
+  const tpl=gv('jobTpl');const {data,error}=await cloud.from('company_jobs').insert({company_id:co,name,created_by:me.id}).select('id').single();if(error){busy(f,false);return toast(friendly(error))}
+  if(tpl)await applyTpl(data.id,tpl,co);busy(f,false);if(!tpl)toast(name+' added. Now add the crew.');location.hash='#job-'+data.id;return}
  const id=location.hash.slice(5),name=document.getElementById('jeName').value.replace(/\s+/g,' ').trim().slice(0,80),details=document.getElementById('jeDet').value.trim().slice(0,300)||null;
  if(!name)return toast('Give the job a name.');busy(f,true,'Saving…');
  const r=await cloud.rpc('set_job_details',{j:id,n:name,d:details});
@@ -1640,7 +1656,7 @@ async function loadMyHours(){const s=weekStart(hrWeek),e=addDays(s,7);
  if(!rows.length)h+='<div class="empty"><b>No hours this week</b>Clock in from the Crew tab or from a job.</div>';
  for(let i=0;i<7;i++){const d=addDays(s,i),dr=rows.filter(r=>new Date(r.start_at).toDateString()===d.toDateString());if(!dr.length)continue;
   h+=`<div class="grp">${esc(fmtD(d))} · ${dur(dr.reduce((a,r)=>a+entMs(r),0))}</div>`+dr.map(r=>hourRow(r,[r.company_jobs?.name,r.companies?.name].filter(Boolean).join(' · '))).join('')}
- b.innerHTML=h}
+ b.innerHTML=h;myCards(rows)}
 function renderCoHours(id){top.innerHTML=backTop('Back','Hours','#co-'+id);const co=companies.find(c=>c.id===id);
  if(co&&co.clock===false){view.innerHTML=`<div class="empty"><b>The time clock is off for ${esc(co.name)}</b>The owner can turn it back on from the company page.</div>`;return}
  if(co&&co.role==='member'){view.innerHTML='<div class="empty"><b>Only the owner and managers see everyone\'s hours</b>Your own hours are in My hours.<br><br><a class="btn pri" href="#hours" style="display:inline-flex;text-decoration:none">My hours</a></div>';return}
@@ -1661,7 +1677,7 @@ function fillCoHours(id){const c=coHr[id],b=document.getElementById('hrBody');if
  if(on.length)h+=`<p class="clockline"><span class="cdot"></span>On the clock now: ${on.map(r=>esc(name(r.user_id))).join(', ')}</p>`;
  if(!users.length)h+='<div class="empty"><b>No hours this week</b>When your crew clocks in, their hours show up here.</div>';
  users.forEach(u=>{const ur=c.ents.filter(r=>r.user_id===u);
-  h+=`<div class="grp" style="display:flex;justify-content:space-between;gap:8px"><span>${esc(name(u))}</span><span>${dur(ur.reduce((a,r)=>a+entMs(r),0))} · ${decH(ur.reduce((a,r)=>a+entMs(r),0))} h</span></div>`;
+  h+=`<div class="grp" data-tcu="${esc(u)}" style="display:flex;justify-content:space-between;gap:8px"><span>${esc(name(u))}</span><span>${dur(ur.reduce((a,r)=>a+entMs(r),0))} · ${decH(ur.reduce((a,r)=>a+entMs(r),0))} h</span></div>`;
   ur.forEach(r=>{h+=coHrEdit===r.id?hourForm(id,r):hourRow(r,jn(r.job_id),`<button class="btn sm" data-v2="hedit" data-id="${esc(r.id)}" data-co="${esc(id)}">Edit</button>`,true)})});
  b.innerHTML=h}
 function hourForm(id,r){const c=coHr[id],d=r?new Date(r.start_at):new Date(),e=r&&r.end_at?new Date(r.end_at):null,hm=x=>String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');
@@ -2393,6 +2409,327 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-demo
   catch(err){demoBusy=false;fillCrew();toast(friendly(err))}return}
  if(k==='del'){const co=b.dataset.co;b.disabled=true;demoAsk=false;
   const x=document.createElement('button');x.hidden=true;x.dataset.c='delco';x.dataset.co=co;view.appendChild(x);x.click();x.remove()}});
+/* ================= v5: prints, safety talks, punch list, job cost, panel tests, timecards, site info, customer link, templates ================= */
+FEATS.push(['prints','Prints','Drawings for each job, posted by the PM or job lead'],['safety','Safety talks','Toolbox talks with crew sign-in'],['punch','Punch list','Fix-it items by room or area'],['cost','Job cost','Hours, costs and what\'s left (owner and managers only)'],['site','Site info','Gate codes, parking and site contacts'],['report','Customer link','A read-only progress page you can send the customer']);
+Object.assign(AL_IC,{prints:'P',safety:'S',timecard:'H'});
+JX.push('prints','safety','punch','cost','site','contacts','today');
+const printSvg='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11M13 13h5M13 16h3"/></svg>';
+const hardSvg='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h18M5 17v-2a7 7 0 0 1 14 0v2M10 8V5h4v3"/></svg>';
+const tplSvg='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>';
+const v5Now=()=>new Date().toISOString(),noSig='No signal. Try again when you\'re back online.',v5Err=e=>toast(isNetErr(e)?noSig:friendly(e));
+async function readLink(lk){if(!alerts.some(a=>!a.read_at&&a.link===lk))return;const now=v5Now();const {error}=await cloud.from('notifications').update({read_at:now}).eq('link',lk).is('read_at',null);
+ if(!error){alerts.forEach(a=>{if(a.link===lk&&!a.read_at)a.read_at=now});bellBadge();const k=lk.startsWith('#jobprints-')?'prints':lk.startsWith('#jobsafety-')?'safety':'';const t=k&&document.querySelector(`.jtab[data-jt=${k}] i`);if(t)t.remove()}}
+const jobMore={};
+function jobBar(id,tabs,tab){if(tabs.length<2)return '';const unread=k=>alerts.some(a=>!a.read_at&&a.link===({chat:'#jobchat-',prints:'#jobprints-',safety:'#jobsafety-'}[k]||'~')+id);
+ const idx=tabs.findIndex(t=>t[0]===tab),fold=tabs.length>8&&!jobMore[id]&&idx<7,show=fold?tabs.slice(0,7):tabs;
+ return `<div class="jtabs" role="tablist">${show.map(([k,t])=>`<button class="jtab${k===tab?' on':''}" data-jt="${k}" role="tab" aria-selected="${k===tab}">${k==='insp'?(LANG==='es'?'Inspec­ciones':'Inspec­tions'):k==='mat'&&LANG==='es'?'Mate­riales':t}${unread(k)?'<i aria-label="new"></i>':''}</button>`).join('')}${fold?`<button class="jtab more" data-jmore="1">More ▾${tabs.slice(7).some(t=>unread(t[0]))?'<i></i>':''}</button>`:''}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jmore]');if(!b)return;e.preventDefault();const id=location.hash.slice(5);jobMore[id]=true;const bar=document.querySelector('.jtabs');fillJob(id)});
+Object.assign(V4TAB,{
+ prints:(id,el,c)=>{el.innerHTML='<div id="v4Body" data-t="prints"></div>';drawPrints(id);loadPrints(id)},
+ safety:(id,el,c)=>{el.innerHTML='<div id="v4Body" data-t="safety"></div>';drawSafety(id);loadSafety(id)},
+ punch:(id,el,c)=>{el.innerHTML='<div id="v4Body" data-t="punch"></div>';drawPunch(id);loadPunch(id)},
+ cost:(id,el,c)=>{el.innerHTML='<div id="v4Body" data-t="cost"></div>';drawCost(id);loadCost(id)}});
+async function signUrls(bucket,paths,cache,exp){const need=[...new Set(paths.filter(p=>p&&(!cache[p]||(exp[p]||0)<Date.now())))];if(!need.length)return;
+ const {data}=await cloud.storage.from(bucket).createSignedUrls(need,3600);(data||[]).forEach(x=>{if(x.signedUrl&&x.path){cache[x.path]=x.signedUrl;exp[x.path]=Date.now()+3300e3}})}
+const ago3=t=>Date.now()-new Date(t)<3*864e5;
+
+/* ----- prints ----- */
+let prPend=[];
+async function loadPrints(id){const c=jobCache[id];if(!c)return;const {data,error}=await cloud.from('job_prints').select('id,name,rev,path,size,added_by,created_at,replaced_at').eq('job_id',id).order('created_at',{ascending:false});
+ if(error){if(!c.prints)errBox(v4el('prints'),error);return}c.prints=data||[];await profilesFor(c.prints.map(p=>p.added_by));await signUrls('job-docs',c.prints.map(p=>p.path),docUrls,docExp);
+ drawPrints(id);if(location.hash==='#job-'+id&&jobTab[id]==='prints')readLink('#jobprints-'+id)}
+function drawPrints(id){const c=jobCache[id],el=v4el('prints');if(!c||!el)return;const L=c.prints,run=canRunJob(c);if(!L){el.innerHTML='<p class="sub">Loading…</p>';return}
+ const cur=L.filter(p=>!p.replaced_at).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'})),old=L.filter(p=>p.replaced_at);
+ const row=p=>{const pdf=/\.pdf$/i.test(p.path);return `<div class="person prow5 v5row"><span class="av co doc">${pdf?'PDF':'IMG'}</span><a class="nm" href="${esc(docUrls[p.path]||'#')}" target="_blank" rel="noopener"><b><span class="notr">${esc(p.name)}</span>${!p.replaced_at&&ago3(p.created_at)&&p.added_by!==me.id?' <span class="badge ok">New</span>':''}</b><small>${p.rev?'<span class="notr">'+esc(p.rev)+'</span> · ':''}${esc(pname(p.added_by))} · ${esc(clTime(p.created_at))}${p.size?' · '+fsz(p.size):''}</small></a>${run?`<span class="acts"><button class="x" data-v5="prdel" data-id="${esc(p.id)}" aria-label="Delete print">×</button></span>`:''}</div>`};
+ let h=run?`<label class="btn pri wide addfile">${printSvg}Post prints<input type="file" id="prIn" accept="application/pdf,image/*" multiple hidden></label><p class="note" style="margin:8px 0 0">Everyone on this job gets an alert. Posting a sheet with the same name as one here replaces it, and the old one moves to Old revisions.</p>`
+  :'<p class="note" style="margin-top:0">The project manager or job lead posts the prints here. You get an alert when new ones go up.</p>';
+ h+=`<div class="grp">Current prints${cur.length?' ('+cur.length+')':''}</div>`+(cur.length?cur.map(row).join(''):'<p class="note">No prints yet.</p>');
+ if(old.length)h+=`<details class="feats"><summary><b>Old revisions (${old.length})</b><small>Replaced by a newer sheet. Don't build from these.</small></summary>${old.map(row).join('')}</details>`;
+ el.innerHTML=h}
+function prSheet(){sheet(`<h3>Post ${prPend.length} print${prPend.length===1?'':'s'}</h3><p class="note" style="margin-top:0">Check the sheet names. A name that matches a current print replaces it.</p>
+  <div class="form flat" id="prList">${prPend.map((p,i)=>`<div class="prpick"><small>${esc(p.f.name)} · ${fsz(p.f.size)}</small><div class="two"><label>Sheet name<input data-prn="${i}" maxlength="120" value="${esc(p.name)}"></label><label>Revision (optional)<input data-prr="${i}" maxlength="40" placeholder="e.g. Rev 2" value="${esc(p.rev)}"></label></div></div>`).join('')}</div>
+  <div class="btns" style="margin-top:10px"><button class="btn pri" data-v5="prgo">Post and alert the crew</button><button class="btn" data-close>Cancel</button></div>`)}
+document.addEventListener('change',e=>{if(e.target.id!=='prIn')return;const fs=[...e.target.files].slice(0,20);e.target.value='';if(!fs.length)return;
+ const bad=fs.find(f=>!(f.type==='application/pdf'||/\.pdf$/i.test(f.name)||/^image\//.test(f.type)));if(bad)return toast('Pick PDFs or pictures');
+ const big=fs.find(f=>f.size>50*1048576);if(big)return toast(big.name+' is over 50 MB. Split the set or save a smaller copy.');
+ prPend=fs.map(f=>({f,name:f.name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim().slice(0,120)||'Sheet',rev:''}));prSheet()});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.prn!=null)prPend[+t.dataset.prn].name=t.value;if(t.dataset.prr!=null)prPend[+t.dataset.prr].rev=t.value});
+async function postPrints(id,b){const L=prPend.slice();if(L.some(p=>!p.name.trim()))return toast('Give every sheet a name');b.disabled=true;let ok=0,fail=0;
+ for(let i=0;i<L.length;i++){b.textContent=`Uploading ${i+1} of ${L.length}…`;const p=L[i],pdf=p.f.type==='application/pdf'||/\.pdf$/i.test(p.f.name);
+  try{let blob=p.f,ext='pdf',ct='application/pdf';if(!pdf){blob=await shrink(p.f,2400);ext='jpg';ct='image/jpeg'}
+   const path=`${id}/print-${crypto.randomUUID()}.${ext}`,up=await cloud.storage.from('job-docs').upload(path,blob,{contentType:ct});if(up.error)throw up.error;
+   const r=await cloud.from('job_prints').insert({job_id:id,name:p.name.replace(/\s+/g,' ').trim().slice(0,120),rev:p.rev.trim().slice(0,40)||null,path,size:blob.size,added_by:me.id});
+   if(r.error){cloud.storage.from('job-docs').remove([path]).then(()=>{},()=>{});throw r.error}ok++}catch(err){fail++;if(isNetErr(err))break}}
+ prPend=[];closeSheet();toast(fail?`${ok} posted, ${fail} didn't upload. Try those again.`:`${ok} print${ok===1?'':'s'} posted. The crew gets an alert.`);loadPrints(id)}
+
+/* ----- safety talks ----- */
+const TALKS=[['Ladder safety',['Set extension ladders at 4 to 1: one foot out for every 4 feet up.','Keep three points of contact.','Never stand on the top two steps of a step ladder.']],
+ ['Lockout / tagout',['Lock out the breaker and keep the key on you.','Test before you touch: live-dead-live.','One lock per person working the circuit.']],
+ ['Arc flash',['Treat every panel as live until you test it.','Wear the arc-rated PPE the label calls for.','Stand to the side when you open or operate equipment.']],
+ ['PPE check',['Safety glasses and hard hat on the whole time.','Gloves that fit the job: cut, voltage or leather.','Replace anything cracked, torn or worn out.']],
+ ['Fall protection',['Over 6 feet with no guardrail means a harness.','Check the harness and lanyard before every use.','Cover or guard every floor opening.']],
+ ['Heat stress',['Drink water every 15 minutes, even if you\'re not thirsty.','Take breaks in the shade.','Watch each other for dizziness, cramps or confusion.']],
+ ['Housekeeping',['Keep walkways clear of wire, scraps and cords.','Pick up knockouts and screws as you go.','Clean up before you leave each day.']],
+ ['Hand and power tools',['Check cords and guards before use.','Unplug tools before changing bits or blades.','Use the right tool for the job.']],
+ ['Extension cords and GFCI',['Use GFCI protection for every cord and tool.','Don\'t run cords through doors or under traffic.','Throw out cords with cuts or missing ground pins.']],
+ ['Lifting',['Lift with your legs, keep your back straight.','Get help with anything over 50 lb.','Plan your path before you pick it up.']],
+ ['Digging and trenching',['Call 811 before you dig.','Trenches over 5 feet need protection.','Keep spoil piles 2 feet back from the edge.']],
+ ['Silica dust',['Use a drill or saw with a vacuum or water.','Wear a respirator when the dust can\'t be controlled.','Don\'t dry sweep. Vacuum or wet it down.']],
+ ['Fire and hot work',['Know where the nearest extinguisher is.','Clear burnables 35 feet around any hot work.','Keep a fire watch 30 minutes after.']]];
+async function loadSafety(id){const c=jobCache[id];if(!c)return;const {data,error}=await cloud.from('safety_talks').select('id,topic,points,day,led_by,created_at,safety_signins(user_id,signed_at)').eq('job_id',id).order('day',{ascending:false}).order('created_at',{ascending:false}).limit(60);
+ if(error){if(!c.safety)errBox(v4el('safety'),error);return}c.safety=data||[];await profilesFor([...c.safety.map(t=>t.led_by),...c.safety.flatMap(t=>(t.safety_signins||[]).map(s=>s.user_id))]);
+ drawSafety(id);if(location.hash==='#job-'+id&&jobTab[id]==='safety')readLink('#jobsafety-'+id)}
+const talkPts=t=>(t.points||'').split('\n').map(s=>s.trim()).filter(Boolean);
+function talkCard(c,t,full){const S=t.safety_signins||[],mine=S.some(s=>s.user_id===me.id),onIt=c.crew.some(m=>m.user_id===me.id),miss=c.crew.filter(m=>!S.some(s=>s.user_id===m.user_id)&&m.user_id!==t.led_by);
+ return `<div class="icard talk"><div class="ihead"><b>${esc(t.topic)}</b><span class="badge ${S.length?'ok':''}">${S.length} signed</span></div><small>${esc(dayLbl(t.day))} · Led by ${esc(pname(t.led_by))}</small>
+  ${talkPts(t).length?`<ul class="tpts">${talkPts(t).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+  ${full?`<p class="note" style="margin:6px 0 0">${S.length?'Signed in: '+S.map(s=>esc(pname(s.user_id))+' '+esc(fmtT(s.signed_at))).join(', '):'No one has signed in yet.'}</p>${canRunJob(c)&&miss.length&&t.day===todayStr()?`<p class="note" style="margin:4px 0 0">Not signed yet: ${miss.map(m=>esc(pname(m.user_id))).join(', ')}</p>`:''}`:''}
+  <div class="btns" style="margin-top:8px">${mine?'<span class="badge ok">You signed in ✓</span>':onIt||canRunJob(c)?`<button class="btn pri sm" data-v5="tsign" data-id="${esc(t.id)}">I read this · Sign in</button>`:''}${full?'':`<button class="btn sm" data-v5="tview" data-id="${esc(t.id)}">Details</button>`}</div></div>`}
+function drawSafety(id){const c=jobCache[id],el=v4el('safety');if(!c||!el)return;const L=c.safety,run=canRunJob(c);if(!L){el.innerHTML='<p class="sub">Loading…</p>';return}
+ const today=L.filter(t=>t.day===todayStr()),past=L.filter(t=>t.day!==todayStr());
+ let h=run?'<button class="btn pri wide" data-v5="tnew">Start today\'s safety talk</button>':'';
+ h+=`<div class="grp">Today</div>`+(today.length?today.map(t=>talkCard(c,t,true)).join(''):`<p class="note">${run?'Pick a topic, read it to the crew, and have everyone sign in on their phone. You get a dated record of who was there.':'No safety talk yet today. You get an alert when the job lead starts one.'}</p>`);
+ if(past.length)h+=`<div class="grp">Earlier (${past.length})</div>`+past.map(t=>{const n=(t.safety_signins||[]).length;return `<button class="person rrow" data-v5="tview" data-id="${esc(t.id)}"><span class="nm"><b>${esc(t.topic)}</b><small>${esc(dayLbl(t.day))} · ${n} signed · ${esc(pname(t.led_by))}</small></span>${chevR}</button>`}).join('');
+ if(L.length)h+='<div class="btns" style="margin-top:10px"><button class="btn sm" data-v5="tshare">Share sign-in record</button><button class="btn sm" data-v5="tprint">Print record</button></div>';
+ el.innerHTML=h}
+function talkSheet(){const t0=TALKS[0];sheet(`<h3>Start today's safety talk</h3><form class="form flat" id="tkF">
+  <label>Topic<select id="tkT">${TALKS.map(([k],i)=>`<option value="${i}">${k}</option>`).join('')}<option value="__other">Other (type it)</option></select></label>
+  <label id="tkOL" hidden>Topic name<input id="tkO" maxlength="120"></label>
+  <label>What to cover, one point per line<textarea id="tkP" rows="5" maxlength="2000">${esc(t0[1].join('\n'))}</textarea></label>
+  <p class="note" style="margin:0">Everyone on this job gets an alert to read it and sign in.</p>
+  <div class="btns" style="margin-top:10px"><button class="btn pri" type="submit">Start talk</button><button class="btn" type="button" data-close>Cancel</button></div></form>`)}
+document.addEventListener('change',e=>{if(e.target.id!=='tkT')return;const v=e.target.value,o=document.getElementById('tkOL'),p=document.getElementById('tkP');if(o)o.hidden=v!=='__other';if(p)p.value=v==='__other'?'':TALKS[+v][1].join('\n')});
+function talkText(c){return `SAFETY TALK SIGN-IN RECORD\n${c.coName} · ${c.j.name}\n`+(c.safety||[]).map(t=>`\n${dayLbl(t.day)} - ${t.topic} (led by ${pname(t.led_by)})\n`+((t.safety_signins||[]).map(s=>`  ${pname(s.user_id)}, ${fmtT(s.signed_at)}`).join('\n')||'  No one signed in')).join('\n')}
+
+/* ----- punch list ----- */
+async function loadPunch(id){const c=jobCache[id];if(!c)return;const {data,error}=await cloud.from('punch_items').select('id,area,text,photo_path,status,created_by,done_by,done_at,created_at').eq('job_id',id).order('created_at');
+ if(error){if(!c.punch)errBox(v4el('punch'),error);return}c.punch=data||[];await profilesFor([...c.punch.map(p=>p.created_by),...c.punch.map(p=>p.done_by)]);await signUrls('job-photos',c.punch.map(p=>p.photo_path),photoUrls,photoExp);drawPunch(id)}
+const areaOf=p=>p.area||'General';
+function drawPunch(id){const c=jobCache[id],el=v4el('punch');if(!c||!el)return;const L=c.punch;if(!L){el.innerHTML='<p class="sub">Loading…</p>';return}
+ const open=L.filter(p=>p.status!=='done'),done=L.filter(p=>p.status==='done'),areas=[...new Set(open.map(areaOf))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})),all=[...new Set(L.map(p=>p.area).filter(Boolean))];
+ const can=p=>p.created_by===me.id||canRunJob(c);
+ const row=p=>`<div class="person punch v5row${p.status==='done'?' done':''}"><button class="pchk" data-v5="ptick" data-id="${esc(p.id)}" aria-label="${p.status==='done'?'Mark not done':'Mark done'}">${p.status==='done'?'✓':''}</button><span class="nm"><b class="notr">${esc(p.text)}</b><small>${p.status==='done'?'Done by '+esc(pname(p.done_by))+' · '+esc(clTime(p.done_at)):'Added by '+esc(pname(p.created_by))}</small></span>${p.photo_path&&photoUrls[p.photo_path]?`<button class="pthumbb" data-v5="ppic" data-id="${esc(p.id)}" aria-label="See photo"><img src="${esc(photoUrls[p.photo_path])}" alt=""></button>`:''}${can(p)?`<button class="x" data-v5="pdel" data-id="${esc(p.id)}" aria-label="Remove">×</button>`:''}</div>`;
+ let h=`<p class="sub">${open.length} open · ${done.length} done</p>${L.length?`<div class="bar5"><i style="width:${L.length?done.length/L.length*100:0}%"></i></div>`:''}`;
+ h+=areas.map(a=>`<div class="grp notr">${esc(a)} (${open.filter(p=>areaOf(p)===a).length})</div>`+open.filter(p=>areaOf(p)===a).map(row).join('')).join('');
+ if(!open.length)h+=`<p class="note">${L.length?'Everything is done.':'Walk the job and add each fix-it item with the room or area, so the crew can knock them out.'}</p>`;
+ if(done.length)h+=`<details class="feats"><summary><b>Done (${done.length})</b><small>Tap the check again to reopen one</small></summary>${done.map(row).join('')}</details>`;
+ h+=`<form class="form" id="puF" style="margin-top:12px"><label>Room or area<input id="puA" maxlength="80" list="puAl" placeholder="e.g. Room 204, north wall" value="${esc(c.puArea||'')}"><datalist id="puAl">${all.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></label>
+  <label>Items, one per line<textarea id="puT" rows="3" maxlength="3000" placeholder="e.g. Cover plate missing by the door"></textarea></label>
+  <label class="btn addfile" style="margin:0 0 8px">${docSvg}<span id="puPn">Add a photo (optional)</span><input type="file" id="puP" accept="image/*" hidden></label>
+  <button class="btn pri" type="submit">Add to punch list</button></form>`;
+ if(L.length)h+='<div class="btns" style="margin-top:10px"><button class="btn sm" data-v5="pshare">Share punch list</button></div>';
+ el.innerHTML=h}
+document.addEventListener('change',e=>{if(e.target.id!=='puP')return;const f=e.target.files[0],n=document.getElementById('puPn');if(n)n.textContent=f?'Photo: '+f.name.slice(0,30):'Add a photo (optional)'});
+function punchText(c){const L=c.punch||[],open=L.filter(p=>p.status!=='done');return `PUNCH LIST · ${c.j.name}\n${open.length} open, ${L.length-open.length} done\n`+[...new Set(open.map(areaOf))].map(a=>`\n${a}\n`+open.filter(p=>areaOf(p)===a).map(p=>'[ ] '+p.text).join('\n')).join('\n')}
+
+/* ----- job cost (owner + managers) ----- */
+const COST_KINDS=[['material','Materials'],['sub','Subcontractor'],['equipment','Equipment'],['other','Other']];
+async function loadCost(id){const c=jobCache[id];if(!c||!c.isAdmin)return;
+ const [b,k,t,o]=await Promise.all([cloud.from('job_budget').select('contract,labor_rate').eq('job_id',id).maybeSingle(),cloud.from('job_costs').select('id,kind,text,amount,spent_on,created_by').eq('job_id',id).order('spent_on',{ascending:false}),
+  cloud.from('time_entries').select('user_id,start_at,end_at').eq('job_id',id),cloud.from('change_orders').select('amount,status').eq('job_id',id).eq('status','signed')]);
+ const err=b.error||k.error||t.error||o.error;if(err){if(!c.cost)errBox(v4el('cost'),err);return}
+ await profilesFor((t.data||[]).map(r=>r.user_id));c.cost={b:b.data||{},costs:k.data||[],time:t.data||[],co:(o.data||[]).reduce((a,x)=>a+(+x.amount||0),0)};drawCost(id)}
+function drawCost(id){const c=jobCache[id],el=v4el('cost');if(!c||!el)return;if(!c.isAdmin){el.innerHTML='<p class="note">Only the owner and managers see job cost.</p>';return}const K=c.cost;if(!K){el.innerHTML='<p class="sub">Loading…</p>';return}
+ const ms=K.time.reduce((a,r)=>a+entMs(r),0),hrs=ms/36e5,rate=K.b.labor_rate!=null?+K.b.labor_rate:null,labor=rate!=null?hrs*rate:null,spent=K.costs.reduce((a,x)=>a+(+x.amount||0),0);
+ const contract=K.b.contract!=null?+K.b.contract:null,total=contract!=null?contract+K.co:null,cost=spent+(labor||0),left=total!=null?total-cost:null,pct=total?Math.min(100,cost/total*100):0;
+ const line=(l,v,cls)=>`<div class="cline${cls?' '+cls:''}"><span>${l}</span><b>${v}</b></div>`;
+ let h=`<div class="icard cost">${line('Contract',contract!=null?money(contract):'Not set')}${K.co?line('Signed change orders','+'+money(K.co)):''}${total!=null?line('Total job',money(total),'tot'):''}
+  ${line(`Labor · ${decH(ms)} h${rate!=null?' × '+money(rate):''}`,labor!=null?money(labor):'Set a rate')}${line('Materials and other',money(spent))}${line('Cost so far',money(cost),'tot')}
+  ${left!=null?line(left>=0?'Left':'Over by',money(Math.abs(left)),left>=0?'ok':'bad'):''}
+  ${total?`<div class="bar5${pct>=90?' hot':''}"><i style="width:${pct}%"></i></div><small>${Math.round(pct)}% of the job spent</small>`:''}
+  <div class="btns" style="margin-top:8px"><button class="btn sm" data-v5="cbud">Contract and labor rate</button></div></div>`;
+ const byU=[...new Set(K.time.map(r=>r.user_id))].map(u=>[u,K.time.filter(r=>r.user_id===u).reduce((a,r)=>a+entMs(r),0)]).sort((a,b)=>b[1]-a[1]);
+ if(byU.length)h+=`<div class="grp">Hours on this job</div>`+byU.map(([u,m])=>`<div class="cline"><span>${esc(pname(u))}</span><b>${decH(m)} h</b></div>`).join('');
+ h+=`<div class="grp">Costs (${K.costs.length})</div>`+(K.costs.length?K.costs.map(x=>`<div class="person v5row"><span class="nm"><b class="notr">${esc(x.text)}</b><small>${esc(COST_KINDS.find(k=>k[0]===x.kind)?.[1]||'Other')} · ${esc(dayLbl(x.spent_on))}</small></span><b>${money(x.amount)}</b><button class="x" data-v5="kdel" data-id="${esc(x.id)}" aria-label="Remove">×</button></div>`).join(''):'<p class="note">Add receipts and bills as they come in.</p>');
+ h+=`<form class="form" id="kF" style="margin-top:12px"><div class="two"><label>Type<select id="kK">${COST_KINDS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label><label>Amount<input id="kA" type="number" inputmode="decimal" min="0" step="0.01" placeholder="$" required></label></div>
+  <label>What for<input id="kT" maxlength="200" placeholder="e.g. Wire and boxes, City Electric" required></label><label>Date<input id="kD" type="date" value="${todayStr()}"></label><button class="btn pri" type="submit">Add cost</button></form>
+  <p class="note">Only the owner and managers see this tab. Labor uses clocked hours on this job.</p>`;
+ el.innerHTML=h}
+
+/* ----- panel test results ----- */
+const TEST_KINDS=[['megger','Megger (insulation)'],['voltage','Voltage'],['torque','Torque'],['continuity','Continuity'],['gfci','GFCI / AFCI test'],['other','Other']];
+const testCache={};
+{const _fp=fillPanel;fillPanel=function(pid){_fp(pid);const el=document.getElementById('pnBody'),p=panelCache[pid];if(!el||!p)return;let t=document.getElementById('ptBody');
+ if(!t){t=document.createElement('div');t.id='ptBody';el.appendChild(t)}drawTests(pid);if(!testCache[pid]||testCache[pid].stale)loadTests(pid)}}
+async function loadTests(pid){testCache[pid]=testCache[pid]||{L:null};testCache[pid].stale=false;const {data,error}=await cloud.from('panel_tests').select('id,kind,circuit,reading,result,notes,tested_on,tested_by').eq('panel_id',pid).order('tested_on',{ascending:false}).order('created_at',{ascending:false});
+ if(error)return;testCache[pid].L=data||[];await profilesFor(testCache[pid].L.map(x=>x.tested_by));drawTests(pid)}
+const TRES={pass:['Pass','ok'],fail:['Fail','bad'],note:['Note','']};
+function drawTests(pid){const el=document.getElementById('ptBody'),p=panelCache[pid];if(!el||!p)return;const L=testCache[pid]?.L,jc=jobCache[p.job_id];
+ el.innerHTML=`<div class="grp">Test results${L&&L.length?' ('+L.length+')':''}</div>`+(!L?'<p class="sub">Loading…</p>':L.length?L.map(x=>{const [l,cls]=TRES[x.result]||TRES.note;
+  return `<div class="person v5row"><span class="nm"><b>${esc(TEST_KINDS.find(k=>k[0]===x.kind)?.[1]||x.kind)}${x.circuit?' · <span class="notr">'+esc(x.circuit)+'</span>':''}</b><small>${x.reading?'<b class="notr">'+esc(x.reading)+'</b> · ':''}<span class="badge ${cls}">${l}</span> · ${esc(dayLbl(x.tested_on))} · ${esc(pname(x.tested_by))}${x.notes?' · <span class="notr">'+esc(x.notes)+'</span>':''}</small></span>${x.tested_by===me.id||jc?.isAdmin||jc?.isLead?`<button class="x" data-v5="ptdel" data-id="${esc(x.id)}" data-p="${esc(pid)}" aria-label="Remove">×</button>`:''}</div>`}).join(''):'<p class="note">Log megger, voltage and torque readings here so you have them for the inspector.</p>')
+  +`<details class="feats"><summary><b>Add a test result</b><small>Megger, voltage, torque and more</small></summary><form class="form flat" id="ptF" data-p="${esc(pid)}" style="margin-top:10px">
+   <div class="two"><label>Test<select id="ptK">${TEST_KINDS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label><label>Circuit or point<input id="ptC" maxlength="60" placeholder="e.g. 12, Main, Feeder A"></label></div>
+   <div class="two"><label>Reading<input id="ptR" maxlength="60" placeholder="e.g. > 200 MΩ, 241 V"></label><label>Result<select id="ptS"><option value="pass">Pass</option><option value="fail">Fail</option><option value="note">Note</option></select></label></div>
+   <label>Notes (optional)<input id="ptN" maxlength="500" placeholder="e.g. 500 V for 1 minute"></label><label>Date<input id="ptD" type="date" value="${todayStr()}"></label>
+   <button class="btn pri" type="submit">Save result</button></form></details>`+(L&&L.length?'<div class="btns" style="margin-top:8px"><button class="btn sm" data-v5="ptprint" data-p="'+esc(pid)+'">Print test report</button></div>':'')}
+
+/* ----- weekly timecards ----- */
+const coTc={};
+const wkKey=()=>ymd(weekStart(hrWeek));
+async function myCards(rows){const b=document.getElementById('hrBody');if(!b||location.hash!=='#hours')return;const wk=wkKey(),cos=companies.filter(c=>featOn(c.id,'clock'));
+ const {data}=await cloud.from('timecards').select('company_id,hours,signed_at,approved_by,approved_at').eq('user_id',me.id).eq('week_start',wk);if(location.hash!=='#hours'||wkKey()!==wk)return;
+ await profilesFor((data||[]).map(x=>x.approved_by));const C=data||[];
+ const html=cos.map(co=>{const r=rows.filter(x=>x.company_id===co.id),closed=r.filter(x=>x.end_at),h=Math.round(closed.reduce((a,x)=>a+entMs(x),0)/36e5*100)/100,open=r.some(x=>!x.end_at),tc=C.find(x=>x.company_id===co.id);
+  if(!r.length&&!tc)return '';const changed=tc&&Math.abs((+tc.hours)-h)>0.01;
+  let s,act='';if(tc&&!changed&&tc.approved_at)s=`<span class="badge ok">Approved by ${esc(pname(tc.approved_by))}</span>`;else if(tc&&!changed)s=`<span class="badge warn">Signed ${esc(clTime(tc.signed_at))} · waiting for approval</span>`;
+  else{s=changed?'<span class="badge bad">Your hours changed after you signed</span>':'<span class="badge">Not signed yet</span>';act=open?'<p class="note" style="margin:6px 0 0">Clock out first, then sign.</p>':`<button class="btn pri sm" data-v5="tcsign" data-co="${esc(co.id)}">${changed?'Sign again':'Sign my timecard'} · ${h.toFixed(2)} h</button>`}
+  return `<div class="icard tcard"><div class="ihead"><b>Timecard · ${esc(co.name)}</b><b>${(tc&&!changed?+tc.hours:h).toFixed(2)} h</b></div><div style="margin-top:4px">${s}</div>${act?`<div class="btns" style="margin-top:8px">${act}</div>`:''}</div>`}).join('');
+ let el=document.getElementById('tcMine');if(!el){el=document.createElement('div');el.id='tcMine';b.prepend(el)}el.innerHTML=html}
+{const _ch=fillCoHours;fillCoHours=function(id){_ch(id);const b=document.getElementById('hrBody'),c=coHr[id];if(!b||!c)return;const k=id+'|'+wkKey(),T=coTc[k];
+ if(!T){loadCoCards(id);return}
+ b.querySelectorAll('[data-tcu]').forEach(g=>{const u=g.dataset.tcu,tc=T.find(x=>x.user_id===u),h=Math.round(c.ents.filter(r=>r.user_id===u&&r.end_at).reduce((a,r)=>a+entMs(r),0)/36e5*100)/100,changed=tc&&Math.abs(+tc.hours-h)>0.01;
+  const html=!tc?'<span class="badge">Not signed</span>':changed?'<span class="badge bad">Changed after signing</span>':tc.approved_at?'<span class="badge ok">Approved</span>':`<span class="badge warn">Signed</span><button class="btn pri sm" data-v5="tcok" data-co="${esc(id)}" data-u="${esc(u)}">Approve</button>`;
+  let s=g.nextElementSibling;if(!s||!s.classList.contains('tcrow')){s=document.createElement('div');s.className='tcrow';g.after(s)}s.innerHTML=html});
+ const ready=T.filter(x=>x.signed_at&&!x.approved_at);let top5=document.getElementById('tcTop');if(!top5){top5=document.createElement('div');top5.id='tcTop';const sum=b.querySelector('.hsum');if(sum)sum.after(top5);else b.prepend(top5)}
+ top5.innerHTML=`<p class="note" style="margin:0 0 8px">Timecards: ${T.filter(x=>x.signed_at).length} signed · ${T.filter(x=>x.approved_at).length} approved.${ready.length?` <button class="btn pri sm" data-v5="tcall" data-co="${esc(id)}">Approve ${ready.length} signed</button>`:''}</p>`}}
+async function loadCoCards(id){const k=id+'|'+wkKey();const {data,error}=await cloud.from('timecards').select('user_id,hours,signed_at,approved_by,approved_at').eq('company_id',id).eq('week_start',wkKey());if(error)return;coTc[k]=data||[];if(location.hash==='#hours-co-'+id)fillCoHours(id)}
+
+/* ----- job info: site info, contacts, today's talk, owner tools ----- */
+{const _lje=loadJobExtras;loadJobExtras=function(id){loadJobV5(id);return _lje(id)}}
+async function loadJobV5(id){const c=jobCache[id];if(!c)return;const co=c.j.company_id,P=[];
+ P.push(featOn(co,'site')?Promise.all([cloud.from('job_site').select('gate_code,parking,site_hours,notes').eq('job_id',id).maybeSingle(),cloud.from('job_contacts').select('id,role,name,phone,email').eq('job_id',id).order('created_at')]):null);
+ P.push(featOn(co,'safety')?cloud.from('safety_talks').select('id,topic,safety_signins(user_id)').eq('job_id',id).eq('day',todayStr()):null);
+ const [s,t]=await Promise.all(P);const x=jobCache[id];if(!x)return;
+ if(s&&!s[0].error&&!s[1].error){x.site=s[0].data||null;x.contacts=s[1].data||[]}if(t&&!t.error)x.today=t.data||[];
+ const el=document.getElementById('jV5');if(el&&location.hash==='#job-'+id)el.innerHTML=jobInfoInner(x,id)}
+function jobInfoV5(c,id){return `<div id="jV5">${jobInfoInner(c,id)}</div>`}
+const telH=p=>'tel:'+String(p).replace(/[^\d+]/g,''),smsH=p=>'sms:'+String(p).replace(/[^\d+]/g,'');
+function jobInfoInner(c,id){const co=c.j.company_id,run=canRunJob(c);let h='';
+ const tk=(c.today||[]).find(t=>!(t.safety_signins||[]).some(s=>s.user_id===me.id));
+ if(tk&&featOn(co,'safety')&&c.crew.some(m=>m.user_id===me.id))h+=`<button class="safebar" data-jt="safety">${hardSvg}<span><b>Safety talk today: ${esc(tk.topic)}</b><small>Read it and sign in</small></span>${chevR}</button>`;
+ if(featOn(co,'site')){const s=c.site||{},K=c.contacts||[],any=s.gate_code||s.parking||s.site_hours||s.notes;
+  if(any||K.length||run){h+=`<div class="sitebox">${s.gate_code?`<div class="gatec"><small>Gate / door code</small><b class="notr">${esc(s.gate_code)}</b><button class="btn sm" data-v5="copy" data-t="${esc(s.gate_code)}">Copy</button></div>`:''}
+   ${s.parking?`<p><b>Parking</b> <span class="notr">${esc(s.parking)}</span></p>`:''}${s.site_hours?`<p><b>Site hours</b> <span class="notr">${esc(s.site_hours)}</span></p>`:''}${s.notes?`<p class="notr">${esc(s.notes)}</p>`:''}
+   ${K.map(k=>`<div class="person ctc"><span class="nm"><b class="notr">${esc(k.name)}</b><small><span class="notr">${esc([k.role,k.phone].filter(Boolean).join(' · '))}</span></small></span><span class="acts">${k.phone?`<a class="btn sm pri" href="${esc(telH(k.phone))}">Call</a><a class="btn sm" href="${esc(smsH(k.phone))}">Text</a>`:''}${k.email?`<a class="btn sm" href="mailto:${esc(k.email)}">Email</a>`:''}${run?`<button class="btn sm" data-v5="ctedit" data-id="${esc(k.id)}">Edit</button>`:''}</span></div>`).join('')}
+   ${run?`<div class="btns"><button class="btn sm" data-v5="siteedit">${any?'Edit site info':'Add gate code, parking…'}</button><button class="btn sm" data-v5="ctnew">Add contact</button></div>`:''}${!any&&!K.length&&run?'<p class="note" style="margin:6px 0 0">Gate codes, parking and the super\'s number, so the crew doesn\'t have to call you.</p>':''}</div>`}}
+ if(c.isAdmin)h+=`<div class="btns" style="margin:8px 0 4px">${featOn(co,'report')?'<button class="btn sm" data-v5="share">Customer link</button>':''}<button class="btn sm" data-v5="tplsave">Save as template</button></div>`;
+ return h}
+function siteSheet(c){const s=c.site||{};sheet(`<h3>Site info</h3><form class="form flat" id="siF"><label>Gate or door code<input id="siG" maxlength="60" value="${esc(s.gate_code||'')}"></label>
+  <label>Parking<input id="siP" maxlength="300" placeholder="e.g. Back lot, spots marked CONTRACTOR" value="${esc(s.parking||'')}"></label><label>Site hours<input id="siH" maxlength="100" placeholder="e.g. Mon-Fri 7:00-3:30" value="${esc(s.site_hours||'')}"></label>
+  <label>Notes<textarea id="siN" rows="3" maxlength="500" placeholder="e.g. Sign in at the GC trailer first">${esc(s.notes||'')}</textarea></label>
+  <div class="btns" style="margin-top:10px"><button class="btn pri" type="submit">Save</button><button class="btn" type="button" data-close>Cancel</button></div></form>`)}
+function contactSheet(k){sheet(`<h3>${k?'Edit contact':'Add a site contact'}</h3><form class="form flat" id="ctcF" data-id="${k?esc(k.id):''}"><div class="two"><label>Name<input id="ccN" maxlength="80" required value="${esc(k?.name||'')}"></label><label>Role<input id="ccR" maxlength="40" list="ccRl" placeholder="e.g. Superintendent" value="${esc(k?.role||'')}"><datalist id="ccRl"><option value="Superintendent"><option value="Project manager"><option value="Homeowner"><option value="Property manager"><option value="Inspector"><option value="GC office"></datalist></label></div>
+  <div class="two"><label>Phone<input id="ccP" type="tel" inputmode="tel" maxlength="30" value="${esc(k?.phone||'')}"></label><label>Email<input id="ccE" type="email" maxlength="120" value="${esc(k?.email||'')}"></label></div>
+  <div class="btns" style="margin-top:10px"><button class="btn pri" type="submit">Save</button>${k?`<button class="btn warn" type="button" data-v5="ctdel" data-id="${esc(k.id)}">Delete</button>`:''}<button class="btn" type="button" data-close>Cancel</button></div></form>`)}
+const reportUrl=t=>location.origin+location.pathname.replace(/[^/]*$/,'')+'report.html?t='+t;
+async function shareSheet(id){const c=jobCache[id];const {data,error}=await cloud.from('job_shares').select('token').eq('job_id',id).is('revoked_at',null).maybeSingle();if(error)return v5Err(error);
+ const u=data?reportUrl(data.token):'';
+ sheet(`<h3>Customer link</h3><p class="note" style="margin-top:0">A read-only page for the customer, no sign-in. It shows the punch list, inspections, signed change orders and progress photos. It never shows chat, daily reports, costs, prints or your crew.</p>
+  ${u?`<div class="codebox"><code class="lnkc">${esc(u)}</code></div><div class="btns" style="margin-top:10px"><button class="btn pri" data-v5="shcopy" data-t="${esc(u)}">Copy link</button><a class="btn" href="${esc(smsH('')+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent('Here\'s the progress page for '+c.j.name+': '+u))}">Text it</a><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Open</a></div>
+   <div class="btns" style="margin-top:8px"><button class="btn warn" data-v5="shoff">Turn off this link</button><button class="btn" data-close>Close</button></div>`
+  :`<div class="btns"><button class="btn pri" data-v5="shmake">Make the link</button><button class="btn" data-close>Cancel</button></div>`}`)}
+
+/* ----- job templates ----- */
+const tplCache={};
+async function loadTpls(co){const {data,error}=await cloud.from('job_templates').select('id,name,data,created_at').eq('company_id',co).order('name');if(error)return;tplCache[co]=data||[];
+ const s=document.getElementById('tplPick');if(s)s.innerHTML=tplPickInner(co);if(location.hash==='#tpl-co-'+co)fillTpl(co)}
+function tplPickInner(co){const L=tplCache[co]||[];return L.length?`<select id="jobTpl" class="pplq" aria-label="Start from a template" style="flex:1 1 200px"><option value="">Blank job</option>${L.map(t=>`<option value="${esc(t.id)}">From template: ${esc(t.name)}</option>`).join('')}</select>`:''}
+const tplCount=d=>[(d.materials||[]).length&&(d.materials.length+' materials'),(d.inspections||[]).length&&(d.inspections.length+' inspections'),(d.lists||[]).length&&(d.lists.length+' checklists')].filter(Boolean).join(' · ')||'Empty';
+async function tplSaveSheet(id){const c=jobCache[id];toast('Getting the job ready…');
+ const [m,i,l]=await Promise.all([cloud.from('job_materials').select('text').eq('job_id',id).order('created_at'),cloud.from('job_inspections').select('kind').eq('job_id',id).order('created_at'),cloud.from('shared_lists').select('id,kind,title').eq('job_id',id)]);
+ if(m.error||i.error||l.error)return v5Err(m.error||i.error||l.error);let items=[];const lids=(l.data||[]).map(x=>x.id);if(lids.length){const r=await cloud.from('shared_list_items').select('list_id,text,pos').in('list_id',lids).order('pos');items=r.data||[]}
+ const data={materials:[...new Set((m.data||[]).map(x=>x.text))].slice(0,300),inspections:[...new Set((i.data||[]).map(x=>x.kind))].slice(0,30),lists:(l.data||[]).map(x=>({kind:x.kind,title:x.title,items:items.filter(y=>y.list_id===x.id).map(y=>y.text)})).slice(0,20)};
+ c.tplData=data;
+ sheet(`<h3>Save as a template</h3><p class="note" style="margin-top:0">Start your next job like this one. The template keeps the lists, not the people, photos or dates.</p><form class="form flat" id="tpF"><label>Template name<input id="tpN" maxlength="80" required value="${esc(c.j.name)}"></label>
+  <label class="chk"><input type="checkbox" id="tpM"${data.materials.length?' checked':' disabled'}> Materials (${data.materials.length})</label><label class="chk"><input type="checkbox" id="tpI"${data.inspections.length?' checked':' disabled'}> Inspections (${data.inspections.length})</label><label class="chk"><input type="checkbox" id="tpL"${data.lists.length?' checked':' disabled'}> Checklists you can see (${data.lists.length})</label>
+  <div class="btns" style="margin-top:10px"><button class="btn pri" type="submit">Save template</button><button class="btn" type="button" data-close>Cancel</button></div></form>`)}
+async function applyTpl(jid,tid,co){const t=(tplCache[co]||[]).find(x=>x.id===tid);if(!t)return;const d=t.data||{};let bad=0;
+ if((d.materials||[]).length){const r=await cloud.from('job_materials').insert(d.materials.map(x=>({job_id:jid,text:String(x).slice(0,200),status:'needed',created_by:me.id})));if(r.error)bad++}
+ if((d.inspections||[]).length){const r=await cloud.from('job_inspections').insert(d.inspections.map(k=>({job_id:jid,kind:String(k).slice(0,60),created_by:me.id})));if(r.error)bad++}
+ for(const l of d.lists||[]){const r=await cloud.from('shared_lists').insert({company_id:co,created_by:me.id,kind:l.kind==='material'?'material':'todo',title:String(l.title||'Checklist').slice(0,80),job_id:jid}).select('id').single();
+  if(r.error){bad++;continue}if((l.items||[]).length){const r2=await cloud.from('shared_list_items').insert(l.items.slice(0,300).map((x,i)=>({list_id:r.data.id,text:String(x).slice(0,300),pos:i})));if(r2.error)bad++}}
+ toast(bad?'Job made, but part of the template didn\'t copy':'Job made from '+t.name)}
+function renderTpl(co){top.innerHTML=backTop('Back','Job templates','#co-'+co);if(guardCrew())return;view.innerHTML='<div id="tpBody"><p class="sub">Loading…</p></div>';if(tplCache[co])fillTpl(co);loadTpls(co)}
+function fillTpl(co){const b=document.getElementById('tpBody'),L=tplCache[co];if(!b||!L)return;
+ b.innerHTML='<p class="note" style="margin-top:0">To make one, open a job and tap Save as template. Then pick it when you add a new job.</p>'+(L.length?L.map(t=>`<div class="person"><span class="av co">${tplSvg}</span><span class="nm"><b class="notr">${esc(t.name)}</b><small>${esc(tplCount(t.data||{}))}</small></span><span class="acts"><button class="btn sm warn" data-v5="tpdel" data-id="${esc(t.id)}" data-co="${esc(co)}">Delete</button></span></div>`).join(''):'<p class="note">No templates yet.</p>')}
+
+/* ----- company: safety records + template links ----- */
+{const _fc5=fillCompany;fillCompany=function(id){_fc5(id);const c=crewCache[id],jb=document.getElementById('coJobs');if(!c||!jb||!c.isAdmin)return;
+ const lk=(href,ic,t,s)=>`<a class="person v5lk" href="${href}"><span class="av co">${ic}</span><span class="nm"><b>${t}</b><small>${s}</small></span>${chevR}</a>`;jb.querySelectorAll('.v5lk').forEach(a=>a.remove());
+ let h='';if(featOn(id,'safety'))h+=lk(`#safety-co-${esc(id)}`,hardSvg,'Safety talks','Sign-in records for every job');h+=lk(`#tpl-co-${esc(id)}`,tplSvg,'Job templates','Start new jobs from a saved one');
+ if(!jb.querySelector('a.person[href^="#sched-co-"],a.person[href^="#tools-co-"],a.person[href^="#certs-co-"],a.person[href^="#hours-co-"]'))jb.insertAdjacentHTML('beforeend','<div class="grp">Company</div>');jb.insertAdjacentHTML('beforeend',h);
+ if(!tplCache[id])loadTpls(id);else{const s=document.getElementById('tplPick');if(s)s.innerHTML=tplPickInner(id)}}}
+const safeCo={};
+function renderSafetyCo(co){top.innerHTML=backTop('Back','Safety talks','#co-'+co);if(guardCrew())return;view.innerHTML='<div id="sfBody"><p class="sub">Loading…</p></div>';if(safeCo[co])fillSafetyCo(co);loadSafetyCo(co)}
+async function loadSafetyCo(co){const {data,error}=await cloud.from('safety_talks').select('id,topic,day,led_by,job_id,company_jobs!inner(name,company_id),safety_signins(user_id,signed_at)').eq('company_jobs.company_id',co).order('day',{ascending:false}).limit(300);
+ if(location.hash!=='#safety-co-'+co)return;if(error){if(!safeCo[co])errBox(document.getElementById('sfBody'),error);return}
+ await profilesFor([...data.map(t=>t.led_by),...data.flatMap(t=>(t.safety_signins||[]).map(s=>s.user_id))]);safeCo[co]=data;fillSafetyCo(co)}
+function fillSafetyCo(co){const b=document.getElementById('sfBody'),L=safeCo[co];if(!b||!L)return;
+ b.innerHTML=`<p class="sub">${L.length} talk${L.length===1?'':'s'} · ${L.reduce((a,t)=>a+(t.safety_signins||[]).length,0)} sign-ins</p>${L.length?`<div class="btns" style="margin-bottom:8px"><button class="btn pri sm" data-v5="sfcsv" data-co="${esc(co)}">Export sign-ins (CSV)</button></div>`:''}`
+  +(L.length?L.map(t=>`<a class="person" href="#jobsafety-${esc(t.job_id)}"><span class="nm"><b>${esc(t.topic)}</b><small>${esc(dayLbl(t.day))} · <span class="notr">${esc(t.company_jobs?.name||'')}</span> · ${(t.safety_signins||[]).length} signed · ${esc(pname(t.led_by))}</small></span>${chevR}</a>`).join(''):'<p class="note">No safety talks yet. Job leads start them from a job\'s Safety tab.</p>')}
+
+/* ----- clicks ----- */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-v5]');if(!b)return;e.preventDefault();const a=b.dataset.v5,h=location.hash,jid=h.startsWith('#job-')?h.slice(5):null,c=jid?jobCache[jid]:null,bid=b.dataset.id;
+ if(a==='copy'||a==='shcopy'){const t=b.dataset.t;(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('Copied'),()=>toast('Copy not allowed here'));return}
+ if(a==='prgo'&&c)return postPrints(jid,b);
+ if(a==='prdel'&&c){const p=(c.prints||[]).find(x=>x.id===bid);if(!p)return;if(tapTwice(b,'Delete?'))return;const r=await cloud.from('job_prints').delete().eq('id',p.id).select('id');if(r.error||!r.data?.length)return v5Err(r.error||'Only the PM or job lead can delete prints');
+  cloud.storage.from('job-docs').remove([p.path]).then(()=>{},()=>{});c.prints=c.prints.filter(x=>x.id!==p.id);return drawPrints(jid)}
+ if(a==='tnew'&&c)return talkSheet();
+ const tk=c&&bid?(c.safety||[]).find(x=>x.id===bid):null;
+ if(a==='tview'&&tk)return sheet(talkCard(c,tk,true)+`<div class="btns" style="margin-top:10px">${canRunJob(c)?`<button class="btn warn" data-v5="tdel" data-id="${esc(tk.id)}">Delete talk</button>`:''}<button class="btn" data-close>Close</button></div>`);
+ if(a==='tsign'&&tk){b.disabled=true;const r=await cloud.from('safety_signins').insert({talk_id:tk.id,user_id:me.id});if(r.error&&r.error.code!=='23505'){b.disabled=false;return v5Err(r.error)}toast('Signed in ✓');closeSheet();await loadSafety(jid);return loadJobV5(jid)}
+ if(a==='tdel'&&tk){if(tapTwice(b,'Tap again to delete'))return;const r=await cloud.from('safety_talks').delete().eq('id',tk.id).select('id');if(r.error||!r.data?.length)return v5Err(r.error||'Couldn\'t delete it');closeSheet();return loadSafety(jid)}
+ if(a==='tshare'&&c)return shareText('Safety talks - '+c.j.name,talkText(c));
+ if(a==='tprint'&&c)return printHtml(`<pre class="reptxt">${esc(talkText(c))}</pre>`);
+ const pu=c&&bid?(c.punch||[]).find(x=>x.id===bid):null;
+ if(a==='ptick'&&pu){const s=pu.status==='done'?'open':'done';pu.status=s;pu.done_by=s==='done'?me.id:null;pu.done_at=s==='done'?v5Now():null;drawPunch(jid);
+  const r=await cloud.from('punch_items').update({status:s}).eq('id',pu.id).select('id');if(r.error||!r.data?.length){v5Err(r.error||'Couldn\'t change it');return loadPunch(jid)}return}
+ if(a==='pdel'&&pu){if(tapTwice(b,'?'))return;const r=await cloud.from('punch_items').delete().eq('id',pu.id).select('id');if(r.error||!r.data?.length)return v5Err(r.error||'Couldn\'t remove it');if(pu.photo_path)cloud.storage.from('job-photos').remove([pu.photo_path]).then(()=>{},()=>{});c.punch=c.punch.filter(x=>x.id!==pu.id);return drawPunch(jid)}
+ if(a==='ppic'&&pu)return sheet(`<h3 class="notr">${esc(pu.text)}</h3><img class="pfull" src="${esc(photoUrls[pu.photo_path]||'')}" alt=""><div class="btns" style="margin-top:10px"><button class="btn" data-close>Close</button></div>`);
+ if(a==='pshare'&&c)return shareText('Punch list - '+c.j.name,punchText(c));
+ if(a==='cbud'&&c){const B=c.cost?.b||{};return sheet(`<h3>Contract and labor rate</h3><form class="form flat" id="bgF"><label>Contract amount<input id="bgC" type="number" inputmode="decimal" min="0" step="0.01" placeholder="$" value="${B.contract!=null?esc(String(+B.contract)):''}"></label>
+  <label>Labor rate per hour (what an hour costs you)<input id="bgR" type="number" inputmode="decimal" min="0" step="0.01" placeholder="$" value="${B.labor_rate!=null?esc(String(+B.labor_rate)):''}"></label><div class="btns" style="margin-top:10px"><button class="btn pri" type="submit">Save</button><button class="btn" type="button" data-close>Cancel</button></div></form>`)}
+ if(a==='kdel'&&c){if(tapTwice(b,'?'))return;const r=await cloud.from('job_costs').delete().eq('id',bid).select('id');if(r.error||!r.data?.length)return v5Err(r.error||'Couldn\'t remove it');return loadCost(jid)}
+ if(a==='ptdel'){const pid=b.dataset.p;if(tapTwice(b,'?'))return;const r=await cloud.from('panel_tests').delete().eq('id',bid).select('id');if(r.error||!r.data?.length)return v5Err(r.error||'Couldn\'t remove it');return loadTests(pid)}
+ if(a==='ptprint'){const p=panelCache[b.dataset.p],L=testCache[b.dataset.p]?.L||[],jc=jobCache[p.job_id];
+  return printHtml(`<h2>Test results · ${esc(p.name)}</h2><p>${esc([jc?.j.name,p.location,p.volts,p.main].filter(Boolean).join(' · '))}</p><table class="ptab"><tr><th>Date</th><th>Test</th><th>Circuit</th><th>Reading</th><th>Result</th><th>By</th><th>Notes</th></tr>${L.map(x=>`<tr><td>${esc(dayLbl(x.tested_on))}</td><td>${esc(TEST_KINDS.find(k=>k[0]===x.kind)?.[1]||x.kind)}</td><td>${esc(x.circuit||'')}</td><td>${esc(x.reading||'')}</td><td>${esc((TRES[x.result]||TRES.note)[0])}</td><td>${esc(pname(x.tested_by))}</td><td>${esc(x.notes||'')}</td></tr>`).join('')}</table>`)}
+ if(a==='tcsign'){b.disabled=true;const {data,error}=await cloud.rpc('sign_timecard',{c:b.dataset.co,wk:wkKey()});if(error){b.disabled=false;return v5Err(error)}toast('Timecard signed · '+(+data).toFixed(2)+' h. Your boss gets an alert.');return loadMyHours()}
+ if(a==='tcok'||a==='tcall'){const co=b.dataset.co,k=co+'|'+wkKey(),us=a==='tcok'?[b.dataset.u]:(coTc[k]||[]).filter(x=>x.signed_at&&!x.approved_at).map(x=>x.user_id);b.disabled=true;
+  for(const u of us){const {error}=await cloud.rpc('approve_timecard',{c:co,u,wk:wkKey()});if(error){toast(friendly(error));break}}delete coTc[k];toast(us.length===1?'Approved':us.length+' approved');return loadCoCards(co)}
+ if(a==='siteedit'&&c)return siteSheet(c);
+ if(a==='ctnew'&&c)return contactSheet(null);
+ const ct=c&&bid?(c.contacts||[]).find(x=>x.id===bid):null;
+ if(a==='ctedit'&&ct)return contactSheet(ct);
+ if(a==='ctdel'&&ct){if(tapTwice(b,'Tap again to delete'))return;const r=await cloud.from('job_contacts').delete().eq('id',ct.id).select('id');if(r.error||!r.data?.length)return v5Err(r.error||'Couldn\'t delete it');closeSheet();return loadJobV5(jid)}
+ if(a==='share'&&c)return shareSheet(jid);
+ if(a==='shmake'&&c){b.disabled=true;const {error}=await cloud.rpc('make_job_share',{j:jid});if(error){b.disabled=false;return v5Err(error)}return shareSheet(jid)}
+ if(a==='shoff'&&c){if(tapTwice(b,'Tap again: the old link stops working'))return;const {error}=await cloud.rpc('revoke_job_share',{j:jid});if(error)return v5Err(error);toast('Link turned off');return shareSheet(jid)}
+ if(a==='tplsave'&&c)return tplSaveSheet(jid);
+ if(a==='tpdel'){const co=b.dataset.co;if(tapTwice(b,'Delete?'))return;const r=await cloud.from('job_templates').delete().eq('id',bid).select('id');if(r.error||!r.data?.length)return v5Err(r.error||'Couldn\'t delete it');return loadTpls(co)}
+ if(a==='sfcsv'){const co=b.dataset.co,L=safeCo[co]||[],q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const rows=[['Date','Job','Topic','Led by','Person','Signed at'].map(q).join(',')];L.forEach(t=>{const S=t.safety_signins||[];(S.length?S:[null]).forEach(s=>rows.push([t.day,t.company_jobs?.name,t.topic,pname(t.led_by),s?pname(s.user_id):'(no one)',s?new Date(s.signed_at).toLocaleString():''].map(q).join(',')))});
+  const blob=new Blob([rows.join('\r\n')],{type:'text/csv'}),f=new File([blob],'safety-sign-ins.csv',{type:'text/csv'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})&&isPhone())return navigator.share({files:[f],title:'Safety sign-ins'}).catch(()=>{});
+  const u=URL.createObjectURL(blob),x=document.createElement('a');x.href=u;x.download='safety-sign-ins.csv';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return}});
+
+/* ----- forms ----- */
+document.addEventListener('submit',async e=>{const f=e.target,h=location.hash,jid=h.startsWith('#job-')?h.slice(5):null,c=jid?jobCache[jid]:null;
+ if(f.id==='tkF'&&c){e.preventDefault();const v=gv('tkT'),topic=(v==='__other'?gv('tkO'):TALKS[+v][0]).replace(/\s+/g,' ').trim().slice(0,120);if(!topic)return toast('Name the topic');
+  busy(f,true,'Starting…');const r=await cloud.from('safety_talks').insert({job_id:jid,topic,points:gv('tkP').trim().slice(0,2000)||null,day:todayStr(),led_by:me.id}).select('id').single();busy(f,false);if(r.error)return v5Err(r.error);
+  await cloud.from('safety_signins').insert({talk_id:r.data.id,user_id:me.id});closeSheet();toast('Talk started. The crew gets an alert to sign in.');return loadSafety(jid)}
+ if(f.id==='puF'&&c){e.preventDefault();const area=gv('puA').replace(/\s+/g,' ').trim().slice(0,80)||null,lines=gv('puT').split('\n').map(s=>s.trim().slice(0,300)).filter(Boolean).slice(0,100),file=document.getElementById('puP')?.files?.[0];
+  if(!lines.length)return toast('Type what needs fixing');busy(f,true,'Adding…');let photo=null;
+  try{if(file){const blob=await shrink(file,1600),path=`${jid}/punch-${crypto.randomUUID()}.jpg`,up=await cloud.storage.from('job-photos').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;photo=path}
+   const r=await cloud.from('punch_items').insert(lines.map((t,i)=>({job_id:jid,area,text:t,created_by:me.id,photo_path:i===0?photo:null})));if(r.error){if(photo)cloud.storage.from('job-photos').remove([photo]).then(()=>{},()=>{});throw r.error}
+   c.puArea=area||'';toast(lines.length===1?'Added':lines.length+' added');busy(f,false);return loadPunch(jid)}catch(err){busy(f,false);return v5Err(err)}}
+ if(f.id==='kF'&&c){e.preventDefault();const amt=+gv('kA'),t=gv('kT').replace(/\s+/g,' ').trim().slice(0,200);if(!t||!(amt>=0)||gv('kA')==='')return toast('Fill in what it was for and the amount');
+  busy(f,true,'Adding…');const r=await cloud.from('job_costs').insert({job_id:jid,kind:gv('kK')||'material',text:t,amount:amt,spent_on:gv('kD')||todayStr(),created_by:me.id});busy(f,false);if(r.error)return v5Err(r.error);toast('Added');return loadCost(jid)}
+ if(f.id==='bgF'&&c){e.preventDefault();const n=x=>x===''||isNaN(+x)?null:Math.max(0,+x);busy(f,true,'Saving…');
+  const r=await cloud.from('job_budget').upsert({job_id:jid,contract:n(gv('bgC')),labor_rate:n(gv('bgR')),updated_by:me.id,updated_at:v5Now()});busy(f,false);if(r.error)return v5Err(r.error);closeSheet();toast('Saved');return loadCost(jid)}
+ if(f.id==='ptF'){e.preventDefault();const pid=f.dataset.p;busy(f,true,'Saving…');
+  const r=await cloud.from('panel_tests').insert({panel_id:pid,kind:gv('ptK'),circuit:gv('ptC').trim().slice(0,60)||null,reading:gv('ptR').trim().slice(0,60)||null,result:gv('ptS')||'pass',notes:gv('ptN').trim().slice(0,500)||null,tested_on:gv('ptD')||todayStr(),tested_by:me.id});busy(f,false);
+  if(r.error)return v5Err(r.error);toast('Saved');['ptC','ptR','ptN'].forEach(i=>{const x=document.getElementById(i);if(x)x.value=''});return loadTests(pid)}
+ if(f.id==='siF'&&c){e.preventDefault();const v=k=>gv(k).trim()||null;busy(f,true,'Saving…');
+  const r=await cloud.from('job_site').upsert({job_id:jid,gate_code:v('siG')?.slice(0,60)||null,parking:v('siP')?.slice(0,300)||null,site_hours:v('siH')?.slice(0,100)||null,notes:v('siN')?.slice(0,500)||null,updated_by:me.id,updated_at:v5Now()});busy(f,false);
+  if(r.error)return v5Err(r.error);closeSheet();toast('Saved');return loadJobV5(jid)}
+ if(f.id==='ctcF'&&c){e.preventDefault();const v={name:gv('ccN').replace(/\s+/g,' ').trim().slice(0,80),role:gv('ccR').trim().slice(0,40)||null,phone:gv('ccP').trim().slice(0,30)||null,email:gv('ccE').trim().slice(0,120)||null};if(!v.name)return toast('Type their name');
+  busy(f,true,'Saving…');const r=f.dataset.id?await cloud.from('job_contacts').update(v).eq('id',f.dataset.id).select('id'):await cloud.from('job_contacts').insert({job_id:jid,created_by:me.id,...v}).select('id');busy(f,false);
+  if(r.error||!r.data?.length)return v5Err(r.error||'Couldn\'t save it');closeSheet();toast('Saved');return loadJobV5(jid)}
+ if(f.id==='tpF'&&c){e.preventDefault();const n=gv('tpN').replace(/\s+/g,' ').trim().slice(0,80),d=c.tplData||{};if(!n)return toast('Name the template');
+  const data={materials:gchk('tpM')?d.materials:[],inspections:gchk('tpI')?d.inspections:[],lists:gchk('tpL')?d.lists:[]};busy(f,true,'Saving…');
+  const r=await cloud.from('job_templates').insert({company_id:c.j.company_id,name:n,data,created_by:me.id});busy(f,false);if(r.error)return v5Err(r.error);closeSheet();toast('Template saved. Pick it when you add a new job.');delete tplCache[c.j.company_id];return}},true);
+
+FIND_KINDS.splice(3,0,['print','Prints'],['punch','Punch list'],['contact','Site contacts']);Object.assign(FIND_IC,{print:printSvg,punch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></svg>',contact:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'});
 /* ================= Español: personal setting, translates the app's own text on screen ================= */
 const LANG=(()=>{try{return localStorage.getItem('jobwire-lang')||'en'}catch(_){return 'en'}})();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;e.preventDefault();if(b.dataset.lang===LANG)return;try{localStorage.setItem('jobwire-lang',b.dataset.lang)}catch(_){}location.reload()});
@@ -2443,8 +2780,38 @@ for(const [k,v] of Object.entries({"Search":"Buscar","Search everything":"Buscar
  "Try a demo company":"Prueba una compañía de demostración","Look around with sample jobs, crew, chat, a panel, tools and more. It's only on your account and sends no alerts. Delete it any time.":"Explora con trabajos, cuadrilla, chat, un tablero, herramientas y más de ejemplo. Solo está en tu cuenta y no manda alertas. Bórrala cuando quieras.",
  "Make a demo company":"Crear compañía de demostración","Setting up…":"Preparando…","Demo company":"Compañía de demostración","The people and jobs here are samples. Nothing here alerts anyone. Try anything.":"Las personas y trabajos aquí son ejemplos. Nada aquí le manda alertas a nadie. Prueba lo que quieras.",
  "Delete demo…":"Borrar demostración…","Yes, delete demo":"Sí, borrar demostración","Keep":"Conservar","Demo company ready":"Compañía de demostración lista","demo":"demo"}))if(!(k in ES))ES[k]=v;
+for(const [k,v] of Object.entries({"Prints":"Planos","Punch list":"Lista de detalles","Safety":"Seguridad","Job cost":"Costo del trabajo","More ▾":"Más ▾",
+ "Drawings for each job, posted by the PM or job lead":"Planos de cada trabajo, subidos por el PM o el líder","Safety talks":"Charlas de seguridad","Toolbox talks with crew sign-in":"Charlas de seguridad con firma de la cuadrilla","Fix-it items by room or area":"Detalles por arreglar por cuarto o área","Hours, costs and what's left (owner and managers only)":"Horas, gastos y lo que queda (solo dueño y gerentes)","Site info":"Info del sitio","Gate codes, parking and site contacts":"Códigos de entrada, estacionamiento y contactos","Customer link":"Enlace para el cliente","A read-only progress page you can send the customer":"Una página de avance de solo lectura para el cliente",
+ "Post prints":"Subir planos","Everyone on this job gets an alert. Posting a sheet with the same name as one here replaces it, and the old one moves to Old revisions.":"Todos en este trabajo reciben una alerta. Si subes una hoja con el mismo nombre, reemplaza a la anterior y esa pasa a Revisiones viejas.","The project manager or job lead posts the prints here. You get an alert when new ones go up.":"El gerente del proyecto o el líder sube los planos aquí. Te llega una alerta cuando hay nuevos.","No prints yet.":"Todavía no hay planos.","New":"Nuevo","Replaced by a newer sheet. Don't build from these.":"Reemplazados por una hoja más nueva. No construyas con estos.","Check the sheet names. A name that matches a current print replaces it.":"Revisa los nombres. Un nombre igual a un plano actual lo reemplaza.","Sheet name":"Nombre de la hoja","Revision (optional)":"Revisión (opcional)","Post and alert the crew":"Subir y avisar a la cuadrilla","Delete?":"¿Borrar?",
+ "Start today's safety talk":"Empezar la charla de seguridad de hoy","Today":"Hoy","I read this · Sign in":"Lo leí · Firmar","You signed in ✓":"Ya firmaste ✓","Details":"Detalles","Share sign-in record":"Compartir registro de firmas","Print record":"Imprimir registro","Pick a topic, read it to the crew, and have everyone sign in on their phone. You get a dated record of who was there.":"Escoge un tema, léelo a la cuadrilla y que todos firmen en su teléfono. Te queda un registro con fecha de quién estuvo.","No safety talk yet today. You get an alert when the job lead starts one.":"Todavía no hay charla de seguridad hoy. Te llega una alerta cuando el líder empiece una.","Topic":"Tema","Other (type it)":"Otro (escríbelo)","Topic name":"Nombre del tema","What to cover, one point per line":"Qué cubrir, un punto por línea","Everyone on this job gets an alert to read it and sign in.":"Todos en este trabajo reciben una alerta para leerla y firmar.","Start talk":"Empezar charla","Delete talk":"Borrar charla","No one has signed in yet.":"Nadie ha firmado todavía.","Signed in ✓":"Firmado ✓","Talk started. The crew gets an alert to sign in.":"Charla empezada. La cuadrilla recibe una alerta para firmar.","Read it and sign in":"Léela y firma",
+ "Ladder safety":"Seguridad con escaleras","Set extension ladders at 4 to 1: one foot out for every 4 feet up.":"Pon las escaleras extensibles a 4 por 1: un pie hacia afuera por cada 4 de altura.","Keep three points of contact.":"Mantén tres puntos de contacto.","Never stand on the top two steps of a step ladder.":"Nunca te pares en los dos últimos escalones de una escalera de tijera.",
+ "Lockout / tagout":"Bloqueo y etiquetado","Lock out the breaker and keep the key on you.":"Bloquea el breaker y guarda la llave contigo.","Test before you touch: live-dead-live.":"Prueba antes de tocar: vivo-muerto-vivo.","One lock per person working the circuit.":"Un candado por cada persona que trabaja en el circuito.",
+ "Arc flash":"Arco eléctrico","Treat every panel as live until you test it.":"Trata cada tablero como energizado hasta que lo pruebes.","Wear the arc-rated PPE the label calls for.":"Usa el equipo con clasificación de arco que pide la etiqueta.","Stand to the side when you open or operate equipment.":"Párate a un lado cuando abras u operes el equipo.",
+ "PPE check":"Revisión de equipo de protección","Safety glasses and hard hat on the whole time.":"Lentes de seguridad y casco todo el tiempo.","Gloves that fit the job: cut, voltage or leather.":"Guantes para el trabajo: anticorte, dieléctricos o de cuero.","Replace anything cracked, torn or worn out.":"Cambia lo que esté roto, rajado o gastado.",
+ "Fall protection":"Protección contra caídas","Over 6 feet with no guardrail means a harness.":"Más de 6 pies sin barandal es con arnés.","Check the harness and lanyard before every use.":"Revisa el arnés y la línea de vida antes de cada uso.","Cover or guard every floor opening.":"Tapa o protege cada hueco en el piso.",
+ "Heat stress":"Estrés por calor","Drink water every 15 minutes, even if you're not thirsty.":"Toma agua cada 15 minutos, aunque no tengas sed.","Take breaks in the shade.":"Descansa en la sombra.","Watch each other for dizziness, cramps or confusion.":"Vigílense unos a otros por mareo, calambres o confusión.",
+ "Housekeeping":"Orden y limpieza","Keep walkways clear of wire, scraps and cords.":"Mantén los pasillos libres de cable, recortes y extensiones.","Pick up knockouts and screws as you go.":"Recoge los knockouts y tornillos mientras trabajas.","Clean up before you leave each day.":"Limpia antes de irte cada día.",
+ "Hand and power tools":"Herramientas manuales y eléctricas","Check cords and guards before use.":"Revisa cables y guardas antes de usarlas.","Unplug tools before changing bits or blades.":"Desconecta la herramienta antes de cambiar brocas o discos.","Use the right tool for the job.":"Usa la herramienta correcta para el trabajo.",
+ "Extension cords and GFCI":"Extensiones y GFCI","Use GFCI protection for every cord and tool.":"Usa protección GFCI en cada extensión y herramienta.","Don't run cords through doors or under traffic.":"No pases extensiones por puertas ni donde pasa tráfico.","Throw out cords with cuts or missing ground pins.":"Tira las extensiones cortadas o sin la pata de tierra.",
+ "Lifting":"Levantar cargas","Lift with your legs, keep your back straight.":"Levanta con las piernas y la espalda derecha.","Get help with anything over 50 lb.":"Pide ayuda con cualquier cosa de más de 50 lb.","Plan your path before you pick it up.":"Planea tu camino antes de levantarlo.",
+ "Digging and trenching":"Excavaciones y zanjas","Call 811 before you dig.":"Llama al 811 antes de excavar.","Trenches over 5 feet need protection.":"Las zanjas de más de 5 pies necesitan protección.","Keep spoil piles 2 feet back from the edge.":"Deja la tierra a 2 pies del borde.",
+ "Silica dust":"Polvo de sílice","Use a drill or saw with a vacuum or water.":"Usa taladro o sierra con aspiradora o agua.","Wear a respirator when the dust can't be controlled.":"Usa respirador cuando no se pueda controlar el polvo.","Don't dry sweep. Vacuum or wet it down.":"No barras en seco. Aspira o moja primero.",
+ "Fire and hot work":"Fuego y trabajos en caliente","Know where the nearest extinguisher is.":"Sabe dónde está el extintor más cercano.","Clear burnables 35 feet around any hot work.":"Quita lo que se queme en 35 pies alrededor del trabajo en caliente.","Keep a fire watch 30 minutes after.":"Deja a alguien vigilando 30 minutos después.",
+ "Room or area":"Cuarto o área","Items, one per line":"Detalles, uno por línea","Add a photo (optional)":"Agregar foto (opcional)","Add to punch list":"Agregar a la lista","Share punch list":"Compartir lista de detalles","Walk the job and add each fix-it item with the room or area, so the crew can knock them out.":"Recorre el trabajo y agrega cada detalle con su cuarto o área, para que la cuadrilla los vaya terminando.","Everything is done.":"Todo está terminado.","Tap the check again to reopen one":"Toca la palomita otra vez para reabrir uno","General":"General","Mark done":"Marcar terminado","Mark not done":"Marcar sin terminar",
+ "Contract":"Contrato","Signed change orders":"Órdenes de cambio firmadas","Total job":"Total del trabajo","Materials and other":"Materiales y otros","Cost so far":"Gastado hasta ahora","Left":"Queda","Over by":"Pasado por","Set a rate":"Pon una tarifa","Not set":"Sin poner","Contract and labor rate":"Contrato y tarifa de mano de obra","Hours on this job":"Horas en este trabajo","Add receipts and bills as they come in.":"Agrega recibos y facturas cuando lleguen.","Type":"Tipo","Amount":"Monto","What for":"Para qué","Date":"Fecha","Add cost":"Agregar gasto","Only the owner and managers see this tab. Labor uses clocked hours on this job.":"Solo el dueño y los gerentes ven esta pestaña. La mano de obra usa las horas registradas en este trabajo.","Subcontractor":"Subcontratista","Equipment":"Equipo","Other":"Otro","Contract amount":"Monto del contrato","Labor rate per hour (what an hour costs you)":"Tarifa de mano de obra por hora (lo que te cuesta una hora)","Only the owner and managers see job cost.":"Solo el dueño y los gerentes ven el costo del trabajo.",
+ "Test results":"Resultados de pruebas","Add a test result":"Agregar un resultado","Megger, voltage, torque and more":"Megger, voltaje, torque y más","Test":"Prueba","Circuit or point":"Circuito o punto","Reading":"Lectura","Result":"Resultado","Pass":"Pasó","Fail":"Falló","Note":"Nota","Notes (optional)":"Notas (opcional)","Save result":"Guardar resultado","Print test report":"Imprimir reporte de pruebas","Log megger, voltage and torque readings here so you have them for the inspector.":"Anota aquí las lecturas de megger, voltaje y torque para tenerlas para el inspector.","Megger (insulation)":"Megger (aislamiento)","Voltage":"Voltaje","Torque":"Torque","Continuity":"Continuidad","GFCI / AFCI test":"Prueba de GFCI / AFCI",
+ "Not signed yet":"Sin firmar todavía","Not signed":"Sin firmar","Signed":"Firmado","Approved":"Aprobado","Approve":"Aprobar","Changed after signing":"Cambió después de firmar","Your hours changed after you signed":"Tus horas cambiaron después de firmar","Clock out first, then sign.":"Marca tu salida primero y luego firma.",
+ "Gate / door code":"Código de portón / puerta","Copy":"Copiar","Parking":"Estacionamiento","Site hours":"Horario del sitio","Call":"Llamar","Text":"Mensaje","Email":"Correo","Edit site info":"Editar info del sitio","Add gate code, parking…":"Agregar código, estacionamiento…","Add contact":"Agregar contacto","Gate codes, parking and the super's number, so the crew doesn't have to call you.":"Códigos, estacionamiento y el número del superintendente, para que la cuadrilla no tenga que llamarte.","Gate or door code":"Código de portón o puerta","Notes":"Notas","Add a site contact":"Agregar un contacto del sitio","Edit contact":"Editar contacto","Name":"Nombre","Role":"Puesto","Phone":"Teléfono","Save as template":"Guardar como plantilla",
+ "A read-only page for the customer, no sign-in. It shows the punch list, inspections, signed change orders and progress photos. It never shows chat, daily reports, costs, prints or your crew.":"Una página de solo lectura para el cliente, sin iniciar sesión. Muestra la lista de detalles, inspecciones, órdenes de cambio firmadas y fotos del avance. Nunca muestra el chat, reportes diarios, costos, planos ni a tu cuadrilla.","Copy link":"Copiar enlace","Text it":"Mandar por mensaje","Open":"Abrir","Turn off this link":"Apagar este enlace","Make the link":"Crear el enlace","Link turned off":"Enlace apagado",
+ "Save as a template":"Guardar como plantilla","Start your next job like this one. The template keeps the lists, not the people, photos or dates.":"Empieza tu próximo trabajo como este. La plantilla guarda las listas, no las personas, fotos ni fechas.","Template name":"Nombre de la plantilla","Save template":"Guardar plantilla","Blank job":"Trabajo en blanco","Job templates":"Plantillas de trabajo","Start new jobs from a saved one":"Empieza trabajos nuevos desde uno guardado","Sign-in records for every job":"Registros de firmas de cada trabajo","To make one, open a job and tap Save as template. Then pick it when you add a new job.":"Para crear una, abre un trabajo y toca Guardar como plantilla. Luego escógela al agregar un trabajo nuevo.","No templates yet.":"Todavía no hay plantillas.","Export sign-ins (CSV)":"Exportar firmas (CSV)","No safety talks yet. Job leads start them from a job's Safety tab.":"Todavía no hay charlas. Los líderes las empiezan en la pestaña Seguridad de cada trabajo.","Site contacts":"Contactos del sitio","e.g. Room 204, north wall":"ej. Cuarto 204, pared norte","e.g. Cover plate missing by the door":"ej. Falta la tapa junto a la puerta","e.g. Rev 2":"ej. Rev 2","e.g. Wire and boxes, City Electric":"ej. Cable y cajas, City Electric","e.g. Superintendent":"ej. Superintendente","e.g. Back lot, spots marked CONTRACTOR":"ej. Estacionamiento de atrás, lugares marcados CONTRACTOR","e.g. Mon-Fri 7:00-3:30":"ej. Lun-Vie 7:00-3:30","e.g. Sign in at the GC trailer first":"ej. Registrarse primero en la oficina del GC","e.g. 12, Main, Feeder A":"ej. 12, Principal, Alimentador A","e.g. > 200 MΩ, 241 V":"ej. > 200 MΩ, 241 V","e.g. 500 V for 1 minute":"ej. 500 V por 1 minuto","Superintendent":"Superintendente","Project manager":"Gerente de proyecto","Homeowner":"Dueño de la casa","Property manager":"Administrador","Inspector":"Inspector","GC office":"Oficina del GC"}))if(!(k in ES))ES[k]=v;
 const ESF=k=>ES[k]||k;
 const ESR=[
+ [/^Current prints(?: \((\d+)\))?$/,(m,n)=>'Planos actuales'+(n?' ('+n+')':'')],[/^Old revisions \((\d+)\)$/,'Revisiones viejas ($1)'],[/^Post (\d+) prints?$/,'Subir $1 plano(s)'],[/^Uploading (\d+) of (\d+)…$/,'Subiendo $1 de $2…'],
+ [/^(\d+) signed$/,'$1 firmaron'],[/^Earlier \((\d+)\)$/,'Antes ($1)'],[/^Led by (.+)$/,'Dirigida por $1'],[/^Safety talk today: (.+)$/,(m,t)=>'Charla de seguridad hoy: '+ESF(t)],[/^Added by (.+)$/,'Agregado por $1'],[/^Done by (.+)$/,'Terminado por $1'],[/^(\d+) done$/,'$1 terminados'],[/^Done \((\d+)\)$/,'Terminados ($1)'],
+ [/^Labor$/,'Mano de obra'],[/^Labor · ([\d.]+) h(.*)$/,'Mano de obra · $1 h$2'],[/^(\d+)% of the job spent$/,'$1% del trabajo gastado'],[/^Costs \((\d+)\)$/,'Gastos ($1)'],[/^Test results \((\d+)\)$/,'Resultados de pruebas ($1)'],
+ [/^Timecard · (.+)$/,'Hoja de horas · $1'],[/^Sign my timecard · ([\d.]+) h$/,'Firmar mi hoja de horas · $1 h'],[/^Sign again · ([\d.]+) h$/,'Firmar otra vez · $1 h'],[/^Approved by (.+)$/,'Aprobado por $1'],[/^Signed (.+) · waiting for approval$/,'Firmado $1 · esperando aprobación'],[/^waiting for approval$/,'esperando aprobación'],
+ [/^Timecards: (\d+) signed · (\d+) approved\.$/,'Hojas de horas: $1 firmadas · $2 aprobadas.'],[/^Approve (\d+) signed$/,'Aprobar $1 firmadas'],[/^From template: (.+)$/,'Desde plantilla: $1'],[/^(\d+) talks? · (\d+) sign-ins$/,'$1 charla(s) · $2 firmas'],
+ [/^(Materials|Inspections|Checklists you can see) \((\d+)\)$/,(m,k,n)=>({Materials:'Materiales',Inspections:'Inspecciones','Checklists you can see':'Listas que puedes ver'}[k])+' ('+n+')'],
  [/^(\d+) results?$/,(m,n)=>n+(n==='1'?' resultado':' resultados')],[/^Nothing in your jobs matches “(.+)”\. Try fewer letters\.$/,'Nada en tus trabajos coincide con “$1”. Prueba con menos letras.'],
  [/^(\d+) parts\. Tap a part to see sizes and add to your list\.$/,'$1 piezas. Toca una pieza para ver tamaños y agregarla a tu lista.'],
  [/^(\d+) parts$/,'$1 piezas'],[/^(\d+) lines?$/,(m,n)=>n+(n==='1'?' línea':' líneas')],[/^(\d+) open$/,'$1 pendientes'],[/^(\d+) on list$/,'$1 en la lista'],
