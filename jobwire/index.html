@@ -223,6 +223,48 @@ body.noscroll{overflow:hidden}
 .bxg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.bxg input{padding:10px 4px;text-align:center}
 .atbl tr.hl td{background:var(--soft);font-weight:700}
 .pend{color:#c77700!important}
+/* v3: features, job tabs, chat, reports, docs, panels, schedule, tools, calculators, print */
+.wide{width:100%}
+.feats{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin:14px 0 0}
+.feats>summary{cursor:pointer;list-style:none;padding:10px 0;min-height:44px;box-sizing:border-box}.feats>summary::-webkit-details-marker{display:none}
+.feats>summary b{display:block;font-size:16px}.feats>summary small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.feats>summary{display:grid;grid-template-columns:1fr auto;column-gap:10px}.feats>summary::after{content:'›';grid-column:2;grid-row:1/3;align-self:center;font-size:26px;line-height:1;color:var(--mute);transition:transform .15s}.feats[open]>summary::after{transform:rotate(90deg)}
+.feat{background:var(--bg);flex-wrap:nowrap}.feat .acts{flex:none!important;margin-left:auto}.feat .btn{min-width:64px}.feat.off .nm b{color:var(--mute)}
+.jtabs{display:flex;gap:4px;overflow-x:auto;margin:0 0 12px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;scrollbar-width:none}.jtabs::-webkit-scrollbar{display:none}
+.jtab{flex:1 0 auto;position:relative;border:0;background:none;color:var(--mute);font:600 14px Geist,system-ui;padding:0 12px;min-height:40px;border-radius:9px;cursor:pointer}
+.jtab.on{background:var(--acc);color:#fff}.jtab i{position:absolute;top:6px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--acc)}.jtab.on i{background:#fff}
+.jaddr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px 12px;margin:0 0 10px}
+.jaddr>span{flex:1 1 160px;display:flex;gap:8px;align-items:center;font-size:15px;font-weight:600;min-width:0;overflow-wrap:anywhere}.jaddr svg{flex:none;color:var(--accInk)}.jaddr .btn{text-decoration:none}
+.chday{text-align:center;color:var(--mute);font-size:12px;font-weight:600;margin:14px 0 6px}
+.msgb{display:flex;margin:0 0 6px}.msgb.me{justify-content:flex-end}
+.mb{max-width:82%;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:7px 11px}.msgb.me .mb{background:var(--soft);border-color:var(--acc);border-radius:14px 14px 4px 14px}
+.mb b{display:block;font-size:13px;color:var(--accInk)}.mb p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}.mb small{color:var(--mute);font-size:12px}
+.lnk{border:0;background:none;color:var(--mute);font:inherit;text-decoration:underline;padding:10px 6px;margin:-6px -4px;cursor:pointer}
+.chatf{display:flex;gap:8px;align-items:flex-end;margin-top:12px;position:sticky;bottom:calc(72px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:8px 0}
+.chatf textarea{flex:1;min-width:0;resize:none;font:16px Geist,system-ui;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px;box-sizing:border-box}
+.chatf .btn{flex:none}
+.rrow{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.reptxt{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.45 Geist,system-ui;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 8px}
+.av.doc{font-size:12px;letter-spacing:.02em}
+.person a.nm{color:inherit;text-decoration:none}
+.addfile{display:flex!important;justify-content:center;align-items:center;gap:8px;margin-top:8px;cursor:pointer}
+.pgridp{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line);display:grid;gap:1px;margin-bottom:6px}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.pcell{display:flex;align-items:center;gap:6px;min-height:46px;border:0;background:var(--card);color:var(--ink);font:14px Geist,system-ui;text-align:left;padding:4px 8px;cursor:pointer;min-width:0}
+.pcell i{font-style:normal;font-weight:700;color:var(--mute);font-size:12px;min-width:18px}.pcell span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+.pcell em{color:var(--mute);font-style:normal;opacity:.7}.pcell b{font-size:12px;color:var(--accInk);white-space:nowrap}.pcell.tail{background:var(--bg)}.pcell.tail span{color:var(--mute)}
+.sday{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px}.sday.today{border-color:var(--acc)}.sday.past{opacity:.65}
+.shead{display:flex;align-items:center;gap:6px;min-height:36px}.shead .btn{margin-left:auto;min-height:36px}
+.srow{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}.srow>span{flex:1;min-width:0}.srow b{display:block;font-size:15px}.srow small{color:var(--mute);font-size:13px}.srow.mine b{color:var(--accInk)}
+.schrow{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding:9px 0 7px;margin-top:8px;color:inherit;text-decoration:none;min-height:24px}.schrow b{min-width:84px;font-size:15px}.schrow span{flex:1;min-width:0;font-size:15px}.schrow small{display:block;color:var(--mute);font-size:13px}
+.avail{color:#1f9d3a;font-weight:600}.tool.out{border-left:4px solid var(--acc)}
+.seg{display:flex;gap:4px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:12px}.segb{flex:1;border:0;background:none;color:var(--mute);font:600 14px Geist,system-ui;min-height:40px;border-radius:9px;cursor:pointer}.segb.on{background:var(--acc);color:#fff}
+.ohgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:6px 0}.ohgrid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.ohgrid small{display:block;color:var(--mute);font-size:13px}.ohgrid b{font:700 22px Geist,system-ui;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+input.big{width:24px;height:24px;flex:none;margin-left:auto}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;color:#000;font:12pt Geist,system-ui}
+ #printArea .reptxt{border:0;padding:0;background:none;font-size:12pt}#printArea .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}#printArea figure{margin:0;break-inside:avoid}#printArea img{width:100%}
+ #printArea h1{font-size:18pt;margin:0 0 4px}.pdir{width:100%;border-collapse:collapse;font-size:10pt}.pdir td{border:1px solid #000;padding:4px 6px;vertical-align:top}.pdir td.n{width:26px;text-align:center;font-weight:700}.small{font-size:9pt}}
 @media(max-width:380px){.person{flex-wrap:wrap}.person .acts{flex:1 0 100%;justify-content:stretch}.person .acts .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.chev,.toast{transition:none}}
 </style>
@@ -605,9 +647,9 @@ const pendingJoin=()=>{try{return localStorage.getItem(JOIN_KEY)||''}catch(e){re
 const joinLink=k=>location.origin+location.pathname+'?join='+encodeURIComponent(k);
 const cloud=(window.supabase&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SB_URL))?window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'jobwire-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}}):null;
 if(cloud)document.getElementById('tabCrew').hidden=false;
-const blank=()=>({job:'',items:{},custom:[],names:{},aka:{},photos:{},todo:[],supply:{}});
+const blank=()=>({job:'',items:{},custom:[],names:{},aka:{},photos:{},todo:[],supply:{},calcOff:[],calcHide:false});
 let st=blank();
-const norm=s=>{s.todo=s.todo||[];s.supply=s.supply||{};s.names=s.names||{};s.aka=s.aka||{};s.photos=s.photos||{};s.custom=s.custom||[];s.items=s.items||{};return s};
+const norm=s=>{s.todo=s.todo||[];s.calcOff=s.calcOff||[];if(s.items)for(const k in s.items)if(!k.includes('|'))delete s.items[k];s.supply=s.supply||{};s.names=s.names||{};s.aka=s.aka||{};s.photos=s.photos||{};s.custom=s.custom||[];s.items=s.items||{};return s};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.items)st=norm(Object.assign(st,s))}catch(e){}
 let me=null,myProfile=null,authReady=!cloud,invites=[],companies=[],photoUrls={};
 const nm=pt=>st.names[pt.id]||pt.name;
@@ -618,7 +660,7 @@ const LOCAL_MSG='Saved on this phone. Sign in to keep it on any phone.',CLOUD_MS
 let syncMsg=LOCAL_MSG;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tmr=null,writing=false,again=false;
-const pack=()=>({job:st.job,items:st.items,custom:st.custom,names:st.names,aka:st.aka,photos:st.photos,todo:st.todo,supply:st.supply,at:Date.now()});
+const pack=()=>({job:st.job,items:st.items,custom:st.custom,names:st.names,aka:st.aka,photos:st.photos,todo:st.todo,supply:st.supply,calcOff:st.calcOff||[],calcHide:!!st.calcHide,at:Date.now()});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}badge();clearTimeout(tmr);tmr=setTimeout(push,700)}
 async function push(){if(!cloud||!me)return;if(writing){again=true;return}writing=true;
  try{const {error}=await cloud.from('user_data').upsert({user_id:me.id,data:pack(),updated_at:new Date().toISOString()});syncMsg=error?'Not saved to your account yet. It tries again on your next change.':CLOUD_MSG}
@@ -666,7 +708,7 @@ const wireRef=`<div class="ref"><h3>Color code</h3><div class="scroll"><table><t
 const view=document.getElementById('view'),top=document.getElementById('top'),qIn=document.getElementById('q'),sb=document.getElementById('searchBox');
 const boltSvg='<svg class="bolt" viewBox="0 0 64 64">'+D.bolt()+'</svg>';
 function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase();
- const crewish=h==='crew'||h.startsWith('co-')||h.startsWith('job-')||h==='hours'||h.startsWith('hours-co-'),clK=h.startsWith('cl-')?(clCache[h.slice(3)]?.l.kind||''):h.startsWith('send-')?h.slice(5):'',isList=h==='list'||clK==='material',isTodo=h==='todo'||clK==='todo',clish=h.startsWith('cl-')||h.startsWith('send-');
+ const crewish=h==='crew'||h.startsWith('co-')||h.startsWith('job-')||h==='hours'||h.startsWith('hours-co-')||h.startsWith('sched-co-')||h.startsWith('tools-co-')||h.startsWith('panel-')||h.startsWith('jobchat-')||h.startsWith('jobreport-'),clK=h.startsWith('cl-')?(clCache[h.slice(3)]?.l.kind||''):h.startsWith('send-')?h.slice(5):'',isList=h==='list'||clK==='material',isTodo=h==='todo'||clK==='todo',clish=h.startsWith('cl-')||h.startsWith('send-');
  document.getElementById('tabList').classList.toggle('on',isList);document.getElementById('tabTodo').classList.toggle('on',isTodo);document.getElementById('tabCrew').classList.toggle('on',crewish);document.getElementById('tabCat').classList.toggle('on',!isList&&!isTodo&&!clish&&!crewish&&h!=='account'&&h!=='alerts');
  sb.hidden=h==='list'||h==='todo'||crewish||clish||h==='account'||h==='alerts'||h==='calc'||h.startsWith('calc-');
  if(!cloud&&(h==='account'||crewish||clish||h==='alerts')){location.replace('#');return}
@@ -675,6 +717,10 @@ function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase(
  if(h==='alerts')return renderAlerts();
  if(h==='hours')return renderHours();
  if(h.startsWith('hours-co-'))return renderCoHours(h.slice(9));
+ if(h.startsWith('jobchat-')||h.startsWith('jobreport-')){const jid=h.slice(h.indexOf('-')+1);jobTab[jid]=h.startsWith('jobchat-')?'chat':'reports';location.replace('#job-'+jid);return}
+ if(h.startsWith('sched-co-'))return renderSched(h.slice(9));
+ if(h.startsWith('tools-co-'))return renderTools(h.slice(9));
+ if(h.startsWith('panel-'))return renderPanel(h.slice(6));
  if(h==='calc'||h.startsWith('calc-'))return renderCalc(h.slice(5));
  if(h==='crew')return renderCrew();
  if(h.startsWith('co-'))return renderCompany(h.slice(3));
@@ -692,7 +738,7 @@ function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase(
  view.innerHTML=`<div class="grid">${CATS.map(c=>`<a class="tile" href="#c-${c.id}">${pic(c.pic[0],c.pic[1]||{})}<b>${esc(c.name)}</b><span>${c.parts.length} parts</span></a>`).join('')}
  <a class="tile listtile" href="#list"><svg class="pic" viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="4" fill="#fff"/><path d="M20 20h24M20 30h24M20 40h16" stroke="#ff4f00" stroke-width="3.5" stroke-linecap="round"/></svg><b>My List</b><span>${n?n+' line'+(n>1?'s':''):'Empty, start adding'}</span></a>
  <a class="tile" href="#todo"><svg class="pic" viewBox="0 0 64 64"><rect x="10" y="6" width="44" height="52" rx="5" fill="url(#gW)" stroke="#43474e" stroke-width="1.2"/><rect x="17" y="16" width="9" height="9" rx="2" fill="#ff4f00"/><path d="m19 20.5 2 2 3.5-4" stroke="#fff" stroke-width="2" fill="none"/><rect x="17" y="31" width="9" height="9" rx="2" fill="none" stroke="#43474e" stroke-width="1.6"/><path d="M31 20.5h16M31 35.5h16M31 49h12" stroke="#43474e" stroke-width="2.4" stroke-linecap="round"/><rect x="17" y="45" width="9" height="9" rx="2" fill="none" stroke="#43474e" stroke-width="1.6"/></svg><b>To Do</b><span>${(()=>{const o=st.todo.filter(t=>!t.done).length;return o?o+' open':'Nothing to do'})()}</span></a>
- <a class="tile" href="#calc"><svg class="pic" viewBox="0 0 64 64"><rect x="13" y="5" width="38" height="54" rx="6" fill="#2b2e33" stroke="#43474e" stroke-width="1.2"/><rect x="18" y="11" width="28" height="12" rx="2" fill="#cfe8d4"/><path d="M38 14.5 35 17.5h4L36 21" stroke="#2b2e33" stroke-width="1.6" fill="none"/><g fill="#9aa0a7"><rect x="18" y="28" width="7" height="6" rx="1.5"/><rect x="28.5" y="28" width="7" height="6" rx="1.5"/><rect x="18" y="37" width="7" height="6" rx="1.5"/><rect x="28.5" y="37" width="7" height="6" rx="1.5"/><rect x="18" y="46" width="7" height="6" rx="1.5"/><rect x="28.5" y="46" width="7" height="6" rx="1.5"/></g><rect x="39" y="28" width="7" height="24" rx="1.5" fill="#ff4f00"/></svg><b>Calculators</b><span>Voltage drop, fill, wire size</span></a></div>`}
+ ${st.calcHide?'':`<a class="tile" href="#calc"><svg class="pic" viewBox="0 0 64 64"><rect x="13" y="5" width="38" height="54" rx="6" fill="#2b2e33" stroke="#43474e" stroke-width="1.2"/><rect x="18" y="11" width="28" height="12" rx="2" fill="#cfe8d4"/><path d="M38 14.5 35 17.5h4L36 21" stroke="#2b2e33" stroke-width="1.6" fill="none"/><g fill="#9aa0a7"><rect x="18" y="28" width="7" height="6" rx="1.5"/><rect x="28.5" y="28" width="7" height="6" rx="1.5"/><rect x="18" y="37" width="7" height="6" rx="1.5"/><rect x="28.5" y="37" width="7" height="6" rx="1.5"/><rect x="18" y="46" width="7" height="6" rx="1.5"/><rect x="28.5" y="46" width="7" height="6" rx="1.5"/></g><rect x="39" y="28" width="7" height="24" rx="1.5" fill="#ff4f00"/></svg><b>Calculators</b><span>Bending, voltage drop, wire size</span></a>`}</div>`}
 function renderTodo(){top.innerHTML=boltSvg+'<h1>To Do</h1>'+acctBtn();const open=st.todo.filter(t=>!t.done),done=st.todo.filter(t=>t.done);
  const row=t=>{const i=st.todo.indexOf(t);return `<label class="task${t.done?' done':''}"><input type="checkbox" data-ti="${i}"${t.done?' checked':''}><span>${esc(t.text)}</span><button class="x" data-tdel="${i}" aria-label="Delete">×</button></label>`};
  view.innerHTML=`${clBox('todo')}<form class="custom" id="todoF" style="margin-top:0"><input id="tText" placeholder="Add a task, e.g. pull wire to panel LP-2" style="flex:1 1 200px"><button class="btn pri" type="submit">Add</button></form>
@@ -730,7 +776,7 @@ view.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)retur
    editing=null;save();redraw(card);toast('Saved');return}
   if(a==='reset'){delete st.names[pt.id];delete st.aka[pt.id];editing=null;save();redraw(card);toast('Back to original name');return}
   if(a==='rmphoto'){const old=st.photos[pt.id];delete st.photos[pt.id];save();redraw(card);if(old&&cloud&&me)cloud.storage.from('photos').remove([old]).then(()=>{},()=>{});toast('Photo removed');return}}
- if(t.dataset.k){const k=t.dataset.k,v=(st.items[k]||0)+(t.classList.contains('plus')?1:-1);setQty(k,v);const inp=t.parentElement.querySelector('input');inp.value=st.items[k]||'';inp.classList.toggle('has',!!st.items[k]);if(t.classList.contains('plus')&&v===1)toast('Added to list');refreshCount(t);if(!st.items[k]&&location.hash==='#list')render();return}
+ if(t.dataset.k&&t.closest('.qty')){const k=t.dataset.k,v=(st.items[k]||0)+(t.classList.contains('plus')?1:-1);setQty(k,v);const inp=t.parentElement.querySelector('input');inp.value=st.items[k]||'';inp.classList.toggle('has',!!st.items[k]);if(t.classList.contains('plus')&&v===1)toast('Added to list');refreshCount(t);if(!st.items[k]&&location.hash==='#list')render();return}
  if(t.dataset.del){delete st.items[t.dataset.del];save();render();return}
  if(t.dataset.tdel){e.preventDefault();st.todo.splice(+t.dataset.tdel,1);save();render();return}
  if(t.id==='clrDone'){e.preventDefault();st.todo=st.todo.filter(x=>!x.done);save();render();toast('Cleared finished tasks');return}
@@ -826,6 +872,7 @@ function renderAccount(){top.innerHTML=backTop('Back','Account','#');
   <form class="form" id="acEdit"><h3>Your name</h3>
    ${nameFields(myProfile.first_name,myProfile.last_name,myProfile.trade||'')}
    <p class="msg" id="acMsg"></p><button class="btn pri" type="submit">Save</button></form>
+  <div class="form"><h3>Home screen</h3><label class="tperm"><input type="checkbox" id="acCalc"${st.calcHide?'':' checked'}><span>Show Calculators</span></label><p class="note" style="margin:0">You pick which calculators show on the Calculators page itself.</p></div>
   <div class="btns" style="margin-bottom:24px"><button class="btn" data-c="signout">Sign out</button></div>
   <div class="form danger"><h3>Delete account</h3><p class="note" style="margin:0">Deletes your account, your saved list, to-dos and photos, and any company you own. This can't be undone.</p>
    ${confirmDelete?`<form id="acDel" style="display:grid;gap:10px"><label style="font-size:13px;font-weight:600;color:var(--mute)">Type DELETE to confirm<input id="dWord" autocapitalize="characters" autocomplete="off" style="font:16px Geist,system-ui;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></label>
@@ -854,8 +901,8 @@ async function loadInvites(){if(!cloud||!me)return;
  if(myProfile)await cloud.rpc('claim_email_invites').then(()=>{},()=>{});
  const {data,error}=await cloud.from('company_invites').select('id,company_id,invited_by,created_at,companies(name)').eq('user_id',me.id).order('created_at',{ascending:false});
  if(error)return;invites=(data||[]).filter(i=>i.companies);await profilesFor(invites.map(i=>i.invited_by));badge();if(location.hash==='#crew')fillCrew()}
-async function loadCompanies(){const {data,error}=await cloud.from('company_members').select('role,companies(id,name,owner_id,time_clock)').eq('user_id',me.id);
- if(error)return;companies=(data||[]).filter(r=>r.companies).map(r=>({id:r.companies.id,name:r.companies.name,owner:r.companies.owner_id,role:r.role,clock:r.companies.time_clock!==false})).sort((a,b)=>a.name.localeCompare(b.name));
+async function loadCompanies(){const {data,error}=await cloud.from('company_members').select('role,companies(id,name,owner_id,time_clock,off_features)').eq('user_id',me.id);
+ if(error)return;companies=(data||[]).filter(r=>r.companies).map(r=>({id:r.companies.id,name:r.companies.name,owner:r.companies.owner_id,role:r.role,clock:r.companies.time_clock!==false,off:r.companies.off_features||[]})).sort((a,b)=>a.name.localeCompare(b.name));
  if(companies.length){const {data:m}=await cloud.from('company_members').select('company_id').in('company_id',companies.map(c=>c.id));companies.forEach(c=>c.count=(m||[]).filter(x=>x.company_id===c.id).length)}}
 const adminCos=()=>companies.filter(c=>c.role!=='member');
 function signedOutCrew(){view.innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/></svg>
@@ -865,7 +912,7 @@ function renderCrew(){top.innerHTML=boltSvg+'<h1>Crew</h1>'+acctBtn();
  if(!cloud){view.innerHTML=notReady;return}
  if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
  if(!me)return signedOutCrew();
- view.innerHTML=`<div id="pushTip"></div><div id="crClock"></div><div id="crInv"></div><div class="grp">Your companies</div><div id="crCos"><p class="sub">Loading…</p></div>
+ view.innerHTML=`<div id="pushTip"></div><div id="crClock"></div><div id="crSched"></div><div id="crInv"></div><div class="grp">Your companies</div><div id="crCos"><p class="sub">Loading…</p></div>
   <form class="custom" id="crNew"><input id="crName" maxlength="60" placeholder="New company name" style="flex:1 1 200px"><button class="btn pri" type="submit">Create</button></form>
   <div class="grp">Have an invite code?</div>${pendingJoin()?'<p class="note" style="margin:0 0 4px">You opened an invite link. Tap <b>Join</b> to join the company.</p>':''}
   <form class="custom" id="crJoin" style="margin-top:0"><input id="crCode" maxlength="12" placeholder="e.g. K7QP-3MXD" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(pendingJoin())}" style="flex:1 1 160px;text-transform:uppercase;letter-spacing:1px"><button class="btn pri" type="submit">Join</button></form>
@@ -873,7 +920,7 @@ function renderCrew(){top.innerHTML=boltSvg+'<h1>Crew</h1>'+acctBtn();
   <div id="pplRes" style="margin-top:10px"></div>
   <div class="grp">Invite someone to JobWire</div><form class="custom" id="crTx" style="margin-top:0"><input id="crPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="24" placeholder="Phone number (optional)" style="flex:1 1 200px"><button class="btn pri" type="submit">Text invite</button></form>
   <p class="note" style="margin-top:-8px">Texts them a link to the app. To put them in your company too, use Invite by text on the company's page.</p>`;
- fillCrew();fillPushTip();fillClock();loadCompanies().then(()=>{fillCrew();fillClock()});loadInvites();loadClock()}
+ fillCrew();fillPushTip();fillClock();fillMySched();loadCompanies().then(()=>{fillCrew();fillClock();loadMySched()});loadInvites();loadClock()}
 function fillCrew(){if(location.hash!=='#crew')return;const inv=document.getElementById('crInv'),cos=document.getElementById('crCos');if(!inv||!cos)return;
  inv.innerHTML=invites.length?'<div class="grp">Invites</div>'+invites.map(i=>`<div class="person"><span class="av co">${initial(i.companies.name)}</span>
   <span class="nm"><b>${esc(i.companies.name)}</b><small>Invited by ${esc(profCache[i.invited_by]?.display_name||'someone')}</small></span>
@@ -898,7 +945,7 @@ async function searchPeople(q,outId,coId){const out=document.getElementById(outI
 
 /* ---------- one company ---------- */
 const crewCache={};
-async function loadCompany(id){const {data:co,error:coErr}=await cloud.from('companies').select('id,name,owner_id,join_code,time_clock').eq('id',id).maybeSingle();if(coErr)throw coErr;if(!co)return null;
+async function loadCompany(id){const {data:co,error:coErr}=await cloud.from('companies').select('id,name,owner_id,join_code,time_clock,off_features').eq('id',id).maybeSingle();if(coErr)throw coErr;if(!co)return null;
  const {data:mem}=await cloud.from('company_members').select('user_id,role,joined_at,job_title,can_set_titles').eq('company_id',id);
  const mine=(mem||[]).find(m=>m.user_id===me.id);if(!mine)return null;
  const isAdmin=mine.role!=='member',canTitle=isAdmin||!!mine.can_set_titles;let pend=[],pendEmail=[];
@@ -927,7 +974,12 @@ function renderCompany(id){const c=crewCache[id];top.innerHTML=backTop('Crew',c?
  loadCompany(id).then(x=>{if(!x){if(location.hash==='#co-'+id){view.innerHTML='<div class="empty"><b>This company isn\'t available</b>You may have left it or been removed.</div>'}return}
   crewCache[id]=x;if(location.hash==='#co-'+id){top.querySelector('h1').textContent=x.co.name;fillCompany(id)}}).catch(()=>{if(!crewCache[id]&&location.hash==='#co-'+id)view.innerHTML=offlineHtml})}
 function fillCompany(id){const c=crewCache[id];const body=document.getElementById('coBody');if(!c||!body)return;
- const jb=document.getElementById('coJobs');if(jb)jb.innerHTML=jobsHtml(c,id)+(c.isAdmin&&c.co.time_clock!==false?`<a class="person" href="#hours-co-${esc(id)}" style="margin-top:10px"><span class="av co">${clockSvg}</span><span class="nm"><b>Hours</b><small>Time clock for everyone in ${esc(c.co.name)}</small></span>${chevR}</a>`:'');
+ const ce=companies.find(x=>x.id===id);if(ce){ce.clock=c.co.time_clock!==false;ce.off=c.co.off_features||[]}
+ const lk=(href,ic,t,s)=>`<a class="person" href="${href}"><span class="av co">${ic}</span><span class="nm"><b>${t}</b><small>${s}</small></span>${chevR}</a>`,links=[];
+ if(featOn(id,'schedule'))links.push(lk(`#sched-co-${esc(id)}`,calSvg,'Schedule',c.isAdmin?'Who works where each day':'Who works where this week'));
+ if(c.isAdmin&&featOn(id,'clock'))links.push(lk(`#hours-co-${esc(id)}`,clockSvg,'Hours',`Time clock for everyone in ${esc(c.co.name)}`));
+ if(featOn(id,'tools'))links.push(lk(`#tools-co-${esc(id)}`,toolSvg,'Tools','Who has which tool'));
+ const jb=document.getElementById('coJobs');if(jb)jb.innerHTML=jobsHtml(c,id)+(links.length?`<div class="grp">Company</div>${links.join('')}`:'');
  const active=(c.jobs||[]).filter(j=>j.status==='active');
  body.innerHTML=`<div class="grp">People</div><p class="sub">${c.mem.length} ${c.mem.length===1?'person':'people'} in ${esc(c.co.name)}</p>`+c.mem.map(m=>{const p=profCache[m.user_id],you=m.user_id===me.id;
   const onJobs=active.filter(j=>(j.job_members||[]).some(x=>x.user_id===m.user_id)),free=active.filter(j=>!onJobs.includes(j));
@@ -954,9 +1006,10 @@ function fillCompany(id){const c=crewCache[id];const body=document.getElementByI
   return `<div class="person"><span class="av">${initial(p?.display_name)}</span><span class="nm">${who(p)}</span><span class="acts"><button class="btn sm" data-c="uninvite" data-id="${esc(x.id)}" data-co="${esc(id)}">Cancel</button></span></div>`}).join('')
   +c.pendEmail.map(x=>`<div class="person"><span class="av">@</span><span class="nm"><b>${esc(x.email)}</b><small>Invited by email · hasn't signed in yet</small></span><span class="acts"><button class="btn sm" data-c="unemail" data-id="${esc(x.id)}" data-co="${esc(id)}">Cancel</button></span></div>`).join(''):'';
  const foot=document.getElementById('coFoot');
- const tcOn=c.co.time_clock!==false;
- foot.innerHTML=(c.isOwner?`<div class="grp">Time clock</div><p class="note" style="margin:0 0 10px">${tcOn?`On. Your crew can clock in and out, and you and your managers see everyone's hours. Turn it off if ${esc(c.co.name)} doesn't track hours in JobWire.`:`Off. Nobody in ${esc(c.co.name)} sees the clock in buttons or hours. Hours already saved are kept.`}</p>
-  <button class="btn sm${tcOn?'':' pri'}" data-c="tclock" data-co="${esc(id)}" data-on="${tcOn?'0':'1'}">${tcOn?'Turn off time clock':'Turn on time clock'}</button>`:'')+`<div class="grp">&nbsp;</div>`+(c.isOwner?`<form class="custom" id="coRen" data-co="${esc(id)}"><input id="coName" maxlength="60" value="${esc(c.co.name)}" style="flex:1 1 200px"><button class="btn" type="submit">Rename</button></form>
+ const fOn=k=>k==='clock'?c.co.time_clock!==false:!(c.co.off_features||[]).includes(k),nOn=FEATS.filter(f=>fOn(f[0])).length;
+ foot.innerHTML=(c.isOwner?`<details class="feats" id="featBox"${featOpen?' open':''}><summary><b>Features</b><small>${nOn} of ${FEATS.length} on · turn off what ${esc(c.co.name)} doesn't use</small></summary>
+  <p class="note" style="margin:4px 0 8px">Anything you turn off is hidden for everyone in the company, so the app stays clean. Nothing saved gets deleted, and you can turn it back on any time.</p>
+  ${FEATS.map(([k,t,d])=>{const on=fOn(k);return `<div class="person feat${on?'':' off'}"><span class="nm"><b>${t}</b><small>${d}</small></span><span class="acts"><button class="btn sm${on?' pri':''}" data-c="feat" data-k="${k}" data-co="${esc(id)}" data-on="${on?'0':'1'}" aria-pressed="${on}" aria-label="${t}: ${on?'on, tap to turn off':'off, tap to turn on'}">${on?'On':'Off'}</button></span></div>`}).join('')}</details>`:'')+`<div class="grp">&nbsp;</div>`+(c.isOwner?`<form class="custom" id="coRen" data-co="${esc(id)}"><input id="coName" maxlength="60" value="${esc(c.co.name)}" style="flex:1 1 200px"><button class="btn" type="submit">Rename</button></form>
   ${confirmCo===id?`<div class="confirm"><b style="flex:1">Delete ${esc(c.co.name)} for everyone?</b><button class="btn warn" data-c="delco" data-co="${esc(id)}">Yes, delete</button><button class="btn" data-c="nodelco">Keep</button></div>`
    :`<button class="btn warn" data-c="askdelco" data-co="${esc(id)}">Delete company…</button>`}`
   :`<button class="btn warn" data-c="leave" data-co="${esc(id)}">Leave ${esc(c.co.name)}</button>`)}
@@ -1034,11 +1087,12 @@ view.addEventListener('click',async e=>{
   if(!m||(m.job_title||'')!==t){r=await cloud.rpc('set_job_title',{c:co,u,t});if(!r.error)msg.push(t?'Job title saved':'Job title removed')}
   if(!r.error&&pm&&m&&pm.checked!==!!m.can_set_titles){r=await cloud.rpc('set_title_permission',{c:co,u,allow:pm.checked});if(!r.error)msg.push(pm.checked?'They can now change job titles':'They can no longer change job titles')}
   b.disabled=false;if(r.error)return toast(friendly(r.error));titleEdit=null;toast(msg.join('. ')||'No changes');return refreshCo(co)}
- if(c==='tclock'){const on=b.dataset.on==='1';
-  if(!on&&!b.dataset.armed){b.dataset.armed='1';b.textContent='Tap again: anyone on the clock gets clocked out';return}
-  b.disabled=true;const {error}=await cloud.rpc('set_time_clock',{c:co,on_:on});b.disabled=false;if(error)return toast(friendly(error));
-  if(crewCache[co])crewCache[co].co.time_clock=on;const k=companies.find(x=>x.id===co);if(k)k.clock=on;
-  toast(on?'Time clock turned on':'Time clock turned off');fillCompany(co);loadClock();return}
+ if(c==='feat'){const on=b.dataset.on==='1',k=b.dataset.k,f=FEATS.find(x=>x[0]===k);if(!f)return;
+  if(k==='clock'&&!on&&!b.dataset.armed){b.dataset.armed='1';b.textContent='Tap again';toast('Anyone on the clock now gets clocked out');return}
+  b.disabled=true;const {error}=await cloud.rpc('set_feature',{c:co,k,on_:on});b.disabled=false;if(error)return toast(friendly(error));
+  const x=crewCache[co];if(x){if(k==='clock')x.co.time_clock=on;else{const o=(x.co.off_features||[]).filter(y=>y!==k);if(!on)o.push(k);x.co.off_features=o}}
+  const ce=companies.find(y=>y.id===co);if(ce){if(k==='clock')ce.clock=on;else{ce.off=(ce.off||[]).filter(y=>y!==k);if(!on)ce.off.push(k)}}
+  toast(f[1]+(on?' turned on':' turned off'));fillCompany(co);if(k==='clock')loadClock();return}
  b.disabled=true;let error=null;
  if(c==='accept'){const r=await cloud.rpc('accept_invite',{invite:b.dataset.id});error=r.error;if(!error){toast('You joined the company!');invites=invites.filter(i=>i.id!==b.dataset.id);badge();await loadCompanies();location.hash='#co-'+r.data;return}}
  // Blocked by the database rules = no rows changed (not an error from Supabase), so check what came back.
@@ -1052,7 +1106,7 @@ view.addEventListener('click',async e=>{
  if(c==='askdelco'){confirmCo=co;fillCompany(co);return}
  if(c==='nodelco'){confirmCo=null;fillCompany(location.hash.slice(4));return}
  if(c==='delco'){b.disabled=true;try{const {data:js}=await cloud.from('company_jobs').select('id').eq('company_id',co);
-   for(const j of js||[]){const {data:fs}=await cloud.storage.from('job-photos').list(j.id,{limit:1000});if(fs&&fs.length)await cloud.storage.from('job-photos').remove(fs.map(f=>j.id+'/'+f.name))}}catch(_){}
+   for(const j of js||[])await clearJobFiles(j.id)}catch(_){}
   error=did(await cloud.from('companies').delete().eq('id',co).select('id'));if(!error){confirmCo=null;delete crewCache[co];await loadCompanies();toast('Company deleted');location.hash='#crew';return}}
  b.disabled=false;if(error)toast(friendly(error))});
 
@@ -1067,7 +1121,7 @@ function jobsHtml(c,id){const act=c.jobs.filter(j=>j.status==='active'),done=c.j
  if(c.isAdmin)h+=`<form class="custom" id="jobNew" data-co="${esc(id)}"><input id="jobName" maxlength="80" placeholder="New job, e.g. Smith house rewire" style="flex:1 1 200px"><button class="btn pri" type="submit">Add job</button></form>`;
  if(done.length)h+=`<details class="donejobs"><summary>Finished jobs (${done.length})</summary>${done.map(row).join('')}</details>`;
  return h}
-async function loadJob(id){const {data:j,error:jErr}=await cloud.from('company_jobs').select('id,company_id,name,details,status,created_by,companies(name)').eq('id',id).maybeSingle();if(jErr)throw jErr;if(!j)return null;
+async function loadJob(id){const {data:j,error:jErr}=await cloud.from('company_jobs').select('id,company_id,name,details,address,status,created_by,companies(name)').eq('id',id).maybeSingle();if(jErr)throw jErr;if(!j)return null;
  const [{data:crew},{data:mem}]=await Promise.all([cloud.from('job_members').select('user_id,is_lead').eq('job_id',id),cloud.from('company_members').select('user_id,role,job_title').eq('company_id',j.company_id)]);
  const mine=(mem||[]).find(m=>m.user_id===me.id);if(!mine)return null;
  await profilesFor((mem||[]).map(m=>m.user_id));
@@ -1081,8 +1135,8 @@ function renderJob(id){const c=jobCache[id];top.innerHTML=backTop('Back',c?c.j.n
  if(!c)jobQv='';view.innerHTML='<div id="jobBody"><p class="sub">Loading…</p></div>';if(c)fillJob(id);
  loadJob(id).then(x=>{if(location.hash!=='#job-'+id)return;
   if(!x){view.innerHTML='<div class="empty"><b>This job isn\'t available</b>It may have been deleted, or you were taken off it.</div>';return}
-  if(jobCache[id]){x.lists=jobCache[id].lists;x.photos=jobCache[id].photos}jobCache[id]=x;top.innerHTML=backTop('Back',x.j.name,'#co-'+x.j.company_id);fillJob(id);loadJobExtras(id)}).catch(()=>{if(!jobCache[id]&&location.hash==='#job-'+id)view.innerHTML=offlineHtml})}
-async function refreshJob(id){let x;try{x=await loadJob(id)}catch(e){return toast(friendly(e))}if(x&&jobCache[id]){x.lists=jobCache[id].lists;x.photos=jobCache[id].photos}if(location.hash!=='#job-'+id)return;if(!x){location.hash='#crew';return}jobCache[id]=x;const h1=top.querySelector('h1');if(h1)h1.textContent=x.j.name;fillJob(id);loadJobExtras(id)}
+  if(jobCache[id]){JX.forEach(k=>x[k]=jobCache[id][k])}jobCache[id]=x;top.innerHTML=backTop('Back',x.j.name,'#co-'+x.j.company_id);fillJob(id);loadJobExtras(id)}).catch(()=>{if(!jobCache[id]&&location.hash==='#job-'+id)view.innerHTML=offlineHtml})}
+async function refreshJob(id){let x;try{x=await loadJob(id)}catch(e){return toast(friendly(e))}if(x&&jobCache[id]){JX.forEach(k=>x[k]=jobCache[id][k])}if(location.hash!=='#job-'+id)return;if(!x){location.hash='#crew';return}jobCache[id]=x;const h1=top.querySelector('h1');if(h1)h1.textContent=x.j.name;fillJob(id);loadJobExtras(id)}
 function fillJob(id){const c=jobCache[id],body=document.getElementById('jobBody');if(!c||!body)return;const {j,isAdmin,isLead,canRun,crew,others}=c,onIt=crew.some(m=>m.user_id===me.id);
  const sub=m=>[m.is_lead?'Job lead':'',m.job_title||profCache[m.user_id]?.trade||'',m.role==='owner'?'Owner':m.role==='admin'?'Manager':''].filter(Boolean).map(esc).join(' · ');
  const crewActs=m=>{let a='';const u=esc(m.user_id);
@@ -1090,12 +1144,21 @@ function fillJob(id){const c=jobCache[id],body=document.getElementById('jobBody'
   if(isAdmin||(isLead&&!m.is_lead&&m.user_id!==me.id))a+=`<button class="btn warn sm" data-j="rm" data-u="${u}">Remove</button>`;
   return a};
  const prow=(m,act)=>`<div class="person"><span class="av">${initial(profCache[m.user_id]?.display_name)}</span><span class="nm"><b>${esc(profCache[m.user_id]?.display_name||'Someone')}${m.user_id===me.id?' (you)':''}</b>${sub(m)?`<small>${sub(m)}</small>`:''}</span>${act?`<span class="acts">${act}</span>`:''}</div>`;
- let h=`<p class="sub">${esc(c.coName)}${j.status==='done'?' <span class="role">Finished</span>':''}</p>`;
+ const co=j.company_id,tabs=[['info','Job']];if(featOn(co,'chat'))tabs.push(['chat','Chat']);if(featOn(co,'reports'))tabs.push(['reports','Reports']);
+ if(featOn(co,'photos')||featOn(co,'docs'))tabs.push(['files','Files']);if(featOn(co,'panels'))tabs.push(['panels','Panels']);
+ let tab=jobTab[id]||'info';if(!tabs.some(t=>t[0]===tab))tab='info';
+ const bar=tabs.length>1?`<div class="jtabs" role="tablist">${tabs.map(([k,t])=>`<button class="jtab${k===tab?' on':''}" data-jt="${k}" role="tab" aria-selected="${k===tab}">${t}${k==='chat'&&alerts.some(a=>!a.read_at&&a.link==='#jobchat-'+id)?'<i aria-label="new messages"></i>':''}</button>`).join('')}</div>`:'';
+ if(tab!=='info'){const tb=document.getElementById('jobTabBody');
+  if(body.dataset.tab===tab&&tb){const ob=body.querySelector('.jtabs');if(ob)ob.outerHTML=bar;return}
+  body.dataset.tab=tab;body.innerHTML=`<p class="sub">${esc(c.coName)}${j.status==='done'?' <span class="role">Finished</span>':''}</p>${bar}<div id="jobTabBody"></div>`;return fillJobTab(id,tab)}
+ body.dataset.tab='info';
+ let h=`<p class="sub">${esc(c.coName)}${j.status==='done'?' <span class="role">Finished</span>':''}</p>`+bar;
+ if(j.address)h+=`<div class="jaddr"><span>${pinSvg}<span>${esc(j.address)}</span></span><a class="btn sm pri" href="${esc(dirUrl(j.address))}" target="_blank" rel="noopener">Directions</a></div>`;
  if(j.details)h+=`<p class="jdet">${esc(j.details)}</p>`;
  h+=`<div class="btns" style="margin:4px 0 4px"><button class="btn pri sm" data-j="send" data-k="material">Send material list to crew</button><button class="btn sm" data-j="send" data-k="todo">Make to-do checklist</button></div>`;
  if((onIt||isAdmin)&&companies.find(x=>x.id===j.company_id)?.clock!==false){if(clockOpen&&clockOpen.job_id===id)h+=`<p class="clockline"><span class="cdot"></span><span>You're clocked in to this job · <span data-since="${esc(clockOpen.start_at)}">${dur(Date.now()-new Date(clockOpen.start_at))}</span></span><a href="#crew" style="margin-left:auto">Clock out</a></p>`;
   else if(clockOpen===null&&j.status==='active')h+=`<button class="btn sm" data-v2="clockjob" data-id="${esc(id)}" data-co="${esc(j.company_id)}" style="margin-bottom:4px">${clockSvg} Clock in to this job</button>`}
- h+=`<div id="jobLists">${jobListsHtml(c)}</div><div id="jobPhotos">${jobPhotosHtml(c,id)}</div>`;
+ h+=`<div id="jobLists">${jobListsHtml(c)}</div>`+jobSchedHtml(c);
  if(isLead&&!isAdmin)h+=`<p class="note">You're the job lead. You can add people to this job, take crew off it and change its details.</p>`;
  h+=`<div class="grp">Crew on this job (${crew.length})</div>`+(crew.length?crew.map(m=>prow(m,crewActs(m))).join(''):`<p class="note">No one on this job yet.${canRun?' Add people below.':''}</p>`);
  if(isAdmin&&crew.length&&!crew.some(m=>m.is_lead))h+=`<p class="note">Tip: tap Make lead on someone so they can add crew to this job themselves.</p>`;
@@ -1103,7 +1166,7 @@ function fillJob(id){const c=jobCache[id],body=document.getElementById('jobBody'
   h+=`<div class="grp" style="display:flex;justify-content:space-between;align-items:center">Add crew${others.length>1?'<button class="btn sm" data-j="addall" style="min-height:36px">Add everyone</button>':''}</div>`;
   h+=others.length?(others.length>6?`<input class="pplq" id="jobQ" type="search" placeholder="Find someone" autocomplete="off" style="margin-bottom:10px" value="${esc(jobQv)}">`:'')+`<div id="jobOthers">${others.map(m=>prow(m,`<button class="btn pri sm" data-j="add" data-u="${esc(m.user_id)}">Add</button>`)).join('')}</div>`
    :'<p class="note">Everyone in the company is on this job.</p>';
-  h+=`<div class="grp">Job details</div><form class="form" id="jobEdit"><label>Job name<input id="jeName" maxlength="80" value="${esc(j.name)}" required></label><label>Address or notes<textarea id="jeDet" rows="2" maxlength="300" placeholder="e.g. 412 Oak St. Gate code 4411">${esc(j.details||'')}</textarea></label><button class="btn" type="submit">Save details</button></form>`;
+  h+=`<div class="grp">Job details</div><form class="form" id="jobEdit"><label>Job name<input id="jeName" maxlength="80" value="${esc(j.name)}" required></label><label>Address<input id="jeAddr" maxlength="200" autocomplete="street-address" placeholder="e.g. 412 Oak St, Springfield" value="${esc(j.address||'')}"></label><label>Notes<textarea id="jeDet" rows="2" maxlength="300" placeholder="e.g. Gate code 4411. Park in back.">${esc(j.details||'')}</textarea></label><button class="btn" type="submit">Save details</button></form>`;
   if(isAdmin)h+=jobConfirmDel===id?`<div class="confirm" style="margin-top:14px"><b style="flex:1">Delete ${esc(j.name)}? Checklists already sent stay.</b><button class="btn warn" data-j="delyes">Yes, delete</button><button class="btn" data-j="delno">Keep</button></div>`
    :`<div class="btns" style="margin-top:14px"><button class="btn" data-j="status">${j.status==='done'?'Reopen job':'Mark job finished'}</button><button class="btn warn" data-j="delask">Delete job…</button></div>`}
  if(onIt&&!isAdmin)h+=`<div class="grp">&nbsp;</div><button class="btn warn" data-j="leave">Leave this job</button>`;
@@ -1127,7 +1190,7 @@ async function jobAct(b){const a=b.dataset.j,id=location.hash.slice(5),c=jobCach
   toast(s==='done'?'Job marked finished. It moved to Finished jobs.':'Job reopened');return refreshJob(id)}
  if(a==='delask'){jobConfirmDel=id;return fillJob(id)}
  if(a==='delno'){jobConfirmDel=null;return fillJob(id)}
- if(a==='delyes'){b.disabled=true;try{const {data:fs}=await cloud.storage.from('job-photos').list(id,{limit:1000});if(fs&&fs.length)await cloud.storage.from('job-photos').remove(fs.map(f=>id+'/'+f.name))}catch(_){}
+ if(a==='delyes'){b.disabled=true;await clearJobFiles(id);
   const e=nope(await cloud.from('company_jobs').delete().eq('id',id).select('id'));if(e){b.disabled=false;return toast(friendly(e))}
   jobConfirmDel=null;delete jobCache[id];toast('Job deleted');location.hash='#co-'+c.j.company_id}}
 view.addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(b){e.preventDefault();jobAct(b);return}
@@ -1142,8 +1205,9 @@ view.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='jobNew'&&f.
   toast(name+' added. Now add the crew.');location.hash='#job-'+data.id;return}
  const id=location.hash.slice(5),name=document.getElementById('jeName').value.replace(/\s+/g,' ').trim().slice(0,80),details=document.getElementById('jeDet').value.trim().slice(0,300)||null;
  if(!name)return toast('Give the job a name.');busy(f,true,'Saving…');
- const r=await cloud.rpc('set_job_details',{j:id,n:name,d:details});busy(f,false);
- if(r.error)return toast(friendly(r.error));toast('Job details saved');refreshJob(id)});
+ const r=await cloud.rpc('set_job_details',{j:id,n:name,d:details});
+ const addr=gv('jeAddr').replace(/\s+/g,' ').trim().slice(0,200),r2=r.error||addr===(jobCache[id]?.j.address||'')?{}:await cloud.rpc('set_job_address',{j:id,a:addr||null});busy(f,false);
+ if(r.error||r2.error)return toast(friendly(r.error||r2.error));toast('Job details saved');refreshJob(id)});
 function tickPeople(ids){let n=0;document.querySelectorAll('[data-sp]').forEach(x=>{if(ids.includes(x.dataset.sp)){if(!x.checked)n++;x.checked=true;sendState.people.add(x.dataset.sp)}});return n}
 
 const clCache={},clSum={material:null,todo:null};let clPoll=null,clConfirmDel=null,sendState=null;
@@ -1320,7 +1384,7 @@ addEventListener('pagehide',saveSnapNow);document.addEventListener('visibilitych
 setInterval(()=>{if(me)saveSnapNow()},15000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});
  navigator.serviceWorker.addEventListener('message',e=>{const g=e.data&&e.data.go;if(typeof g==='string'&&/^#[\w-]*$/.test(g)){location.hash=g;loadAlerts()}})}
-function afterSignIn(){loadAlerts();loadClock();flushOutbox();refreshPushSub();saveSnap()}
+function afterSignIn(){loadCompanies().then(()=>{const h=location.hash;if(h.startsWith('#job-'))fillJob(h.slice(5));else if(h==='#crew')fillMySched()});loadAlerts();loadClock();flushOutbox();refreshPushSub();saveSnap()}
 setInterval(()=>{if(me&&!document.hidden&&navigator.onLine)loadAlerts()},60000);
 setInterval(()=>document.querySelectorAll('[data-since]').forEach(e=>e.textContent=dur(Date.now()-new Date(e.dataset.since))),20000);
 
@@ -1458,7 +1522,8 @@ const CALC_RUN={
   cout((i<0?`<p class="msg err">Over ${T[T.length-1][col]} A. Use parallel sets.</p>`:`<div class="cbig ok">${wl(WS[i])}</div><p>${m==='cu'?'Copper':'Aluminum'} · good for <b>${cap(i)} A</b> at ${col?'75':'60'}°C</p>
    <p class="note">${cont?`${A0} A continuous × 125% = ${+A.toFixed(1)} A. `:''}Before derating for more than 3 current-carrying wires in a pipe or hot locations like rooftops.</p>`)+tbl)}};
 function renderCalc(k){const c=CALCS.find(x=>x[0]===k);top.innerHTML=backTop('Back',c?c[1]:'Calculators',c?'#calc':'#');
- if(!c){view.innerHTML='<p class="sub">Quick checks for the job. They work with no signal.</p>'+CALCS.map(([id,t,d,ic])=>`<a class="person" href="#calc-${id}"><span class="av co">${ic}</span><span class="nm"><b>${t}</b><small>${d}</small></span>${chevR}</a>`).join('')+calcNote;return}
+ if(!c){const off=st.calcOff||[],vis=CALCS.filter(x=>!off.includes(x[0]));view.innerHTML='<p class="sub">Quick checks for the job. They work with no signal.</p>'+(calcEdit?CALCS.map(([id,t,d,ic])=>`<label class="person"><span class="av co">${ic}</span><span class="nm"><b>${t}</b><small>${d}</small></span><input type="checkbox" class="calcVis big" data-id="${id}"${off.includes(id)?'':' checked'} aria-label="Show ${t}"></label>`).join('')+'<button class="btn pri wide" data-v3="calcdone">Done</button>'
+  :(vis.map(([id,t,d,ic])=>`<a class="person" href="#calc-${id}"><span class="av co">${ic}</span><span class="nm"><b>${t}</b><small>${d}</small></span>${chevR}</a>`).join('')||'<p class="note">All calculators are hidden.</p>')+'<button class="btn sm" data-v3="calcedit" style="margin-top:4px">Choose which calculators show</button>')+calcNote;return}
  view.innerHTML=`<div class="calc" data-calc="${k}">${CALC_FORM[k]()}<div class="result" id="cOut"></div></div>${calcNote}`;calcRun()}
 function calcRun(){const c=document.querySelector('.calc');if(c&&CALC_RUN[c.dataset.calc])CALC_RUN[c.dataset.calc]()}
 view.addEventListener('input',e=>{if(e.target.closest('.calc'))calcRun()});
@@ -1466,7 +1531,7 @@ view.addEventListener('change',e=>{if(e.target.closest('.calc'))calcRun()});
 
 /* ----- job page: its checklists and photos ----- */
 const photoExp={};
-async function loadJobExtras(id){const c=jobCache[id];if(!c||!cloud)return;
+async function loadJobExtras(id){const c=jobCache[id];if(!c||!cloud)return;loadJobV3(id);
  const [r1,r2]=await Promise.all([cloud.from('shared_lists').select('id,title,kind,created_by,updated_at').eq('job_id',id).order('updated_at',{ascending:false}),
   cloud.from('job_photos').select('id,path,caption,taken_by,created_at').eq('job_id',id).order('created_at',{ascending:false}).limit(60)]);
  if(r1.error||r2.error)return;const ids=(r1.data||[]).map(l=>l.id);let items=[];
@@ -1611,6 +1676,361 @@ view.addEventListener('click',async e=>{const ph=e.target.closest('[data-ph]');i
  if(a==='cfadd'){document.getElementById('cfRows').insertAdjacentHTML('beforeend',fillRow('10',1));return calcRun()}
  if(a==='cfdel'){if(document.querySelectorAll('.cfrow').length>1)b.closest('.cfrow').remove();else b.closest('.cfrow').querySelector('.cfN').value=0;return calcRun()}});
 
+/* ================= v3: feature switches, crew schedule, daily reports, documents, panels, tools, chat, directions, more calculators ================= */
+const FEATS=[['clock','Time clock','Clock in and out, hours, payroll export'],['schedule','Crew schedule','Who works where each day'],['reports','Daily reports','End-of-day report on each job'],['photos','Job photos','Photos on each job'],['docs','Job documents','Prints, spec sheets, submittals'],['panels','Panel schedules','Circuit lists and the panel door card'],['tools','Tool tracking','Who has which tool'],['chat','Job chat','Messages inside each job']];
+let featOpen=false;document.addEventListener('toggle',e=>{if(e.target.id==='featBox')featOpen=e.target.open},true);
+function featOn(co,k){const c=companies.find(x=>x.id===co);if(!c)return true;return k==='clock'?c.clock!==false:!(c.off||[]).includes(k)}
+const jobTab={},JX=['lists','photos','docs','panels','reports','sched','chat'];
+const calSvg='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+const toolSvg='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M15 4a5 5 0 0 0-4.6 6.9l-6.9 6.9a1.8 1.8 0 0 0 2.6 2.6l6.9-6.9A5 5 0 0 0 20 9l-3 1-2-2 1-3z"/></svg>';
+const pinSvg='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const docSvg='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>';
+const panelSvg='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>';
+const dirUrl=a=>((/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)))?'https://maps.apple.com/?daddr=':'https://www.google.com/maps/dir/?api=1&destination=')+encodeURIComponent(a);
+Object.assign(AL_IC,{schedule:'S',report:'R',chat:'M'});
+const todayStr=()=>ymd(new Date()),dOf=s=>new Date(s+'T00:00:00');
+const dayLbl=s=>s===todayStr()?'Today':s===ymd(addDays(new Date(),1))?'Tomorrow':dOf(s).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
+const tLbl=t=>t?new Date('2000-01-01T'+t.slice(0,5)).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'';
+const pname=u=>profCache[u]?.display_name||'Someone';
+const errBox=(el,e)=>{if(el)el.innerHTML=isNetErr(e)?offlineHtml:`<p class="msg err">${esc(friendly(e))}</p>`};
+function guardCrew(){if(!cloud){view.innerHTML=notReady;return true}if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return true}if(!me){signedOutCrew();return true}return false}
+function printHtml(h){let p=document.getElementById('printArea');if(!p){p=document.createElement('div');p.id='printArea';document.body.appendChild(p)}p.innerHTML=h;closeSheet();
+ const imgs=[...p.querySelectorAll('img')].map(i=>i.complete?null:new Promise(r=>{i.onload=i.onerror=r}));Promise.race([Promise.all(imgs),new Promise(r=>setTimeout(r,3000))]).then(()=>window.print())}
+function shareText(title,text){if(navigator.share&&isPhone())return navigator.share({title,text}).catch(()=>{});(navigator.clipboard?.writeText(text)||Promise.reject()).then(()=>toast('Copied. Paste it in a text or email.'),()=>toast('Copy not allowed here'))}
+
+/* ----- crew schedule: my next days (Crew tab) + on the job page ----- */
+let mySched=null;
+async function loadMySched(){if(!cloud||!me)return;const {data,error}=await cloud.from('schedule_entries').select('id,company_id,job_id,day,start_time,note,company_jobs(name)').eq('user_id',me.id).gte('day',todayStr()).order('day').order('start_time',{nullsFirst:true}).limit(12);
+ if(error)return;mySched=data||[];fillMySched()}
+function fillMySched(){const el=document.getElementById('crSched');if(!el)return;const L=(mySched||[]).filter(s=>featOn(s.company_id,'schedule'));if(!L.length){el.innerHTML='';return}
+ el.innerHTML=`<div class="clock"><div class="ctop"><b>Your schedule</b></div>${L.slice(0,5).map(s=>{const co=companies.find(c=>c.id===s.company_id),where=s.company_jobs?.name||co?.name||'';
+  return `<a class="schrow" href="${s.job_id?'#job-'+esc(s.job_id):'#sched-co-'+esc(s.company_id)}"><b>${esc(dayLbl(s.day))}</b><span>${esc(where)}${s.start_time?' · '+esc(tLbl(s.start_time)):''}${s.note?`<small>${esc(s.note)}</small>`:''}</span></a>`}).join('')}</div>`}
+function jobSchedHtml(c){let h='';if(featOn(c.j.company_id,'schedule')&&c.sched&&c.sched.length){const by={};c.sched.forEach(s=>{(by[s.day]=by[s.day]||[]).push(s)});
+  h='<div class="grp">Coming up on this job</div>'+Object.keys(by).sort().slice(0,5).map(d=>`<div class="person"><span class="av co">${calSvg}</span><span class="nm"><b>${esc(dayLbl(d))}</b><small>${by[d].map(s=>esc(pname(s.user_id)+(s.start_time?' '+tLbl(s.start_time):''))).join(', ')}</small></span></div>`).join('')}
+ return `<div id="jobSched">${h}</div>`}
+async function loadJobV3(id){const c=jobCache[id];if(!c||!cloud||!featOn(c.j.company_id,'schedule'))return;
+ const {data,error}=await cloud.from('schedule_entries').select('id,user_id,day,start_time,note').eq('job_id',id).gte('day',todayStr()).order('day').order('start_time',{nullsFirst:true}).limit(40);if(error)return;
+ c.sched=data||[];await profilesFor(c.sched.map(s=>s.user_id));const el=document.getElementById('jobSched');if(el&&location.hash==='#job-'+id)el.outerHTML=jobSchedHtml(c)}
+
+/* ----- job page tabs ----- */
+view.addEventListener('click',e=>{const b=e.target.closest('[data-jt]');if(!b)return;e.preventDefault();const id=location.hash.slice(5);jobTab[id]=b.dataset.jt;const body=document.getElementById('jobBody');if(body)body.dataset.tab='';fillJob(id);scrollTo(0,0)});
+function fillJobTab(id,tab){const el=document.getElementById('jobTabBody'),c=jobCache[id];if(!el||!c)return;const co=c.j.company_id;
+ if(tab==='chat'){el.innerHTML=`<div id="chatList"><p class="sub">Loading…</p></div><form class="chatf" id="chatF"><textarea id="chatIn" rows="1" maxlength="1000" placeholder="Message everyone on this job" aria-label="Message"></textarea><button class="btn pri" type="submit">Send</button></form>`;chatDrawn[id]='';drawChat(id);loadChat(id);return}
+ if(tab==='reports'){el.innerHTML='<div id="repBody"></div>';drawReports(id);loadReports(id);if(featOn(co,'photos'))loadJobExtras(id);return}
+ if(tab==='files'){el.innerHTML=(featOn(co,'photos')?`<div id="jobPhotos">${jobPhotosHtml(c,id)}</div>`:'')+(featOn(co,'docs')?'<div id="jobDocs"></div>':'');drawDocs(id);loadDocs(id);return}
+ if(tab==='panels'){el.innerHTML='<div id="panBody"></div>';drawPanels(id);loadPanels(id)}}
+
+/* ----- job chat ----- */
+const chatDrawn={};
+async function loadChat(id){const c=jobCache[id];if(!c)return;const {data,error}=await cloud.from('job_messages').select('id,user_id,body,created_at').eq('job_id',id).order('created_at',{ascending:false}).limit(150);
+ if(error){if(!c.chat)errBox(document.getElementById('chatList'),error);return}
+ c.chat=(data||[]).reverse();await profilesFor(c.chat.map(m=>m.user_id));drawChat(id);if(location.hash==='#job-'+id&&jobTab[id]==='chat')readChatAlerts(id)}
+function drawChat(id){const c=jobCache[id],l=document.getElementById('chatList');if(!c||!l||!c.chat)return;const sig=c.chat.map(m=>m.id).join();if(chatDrawn[id]===sig)return;
+ const first=!chatDrawn[id],near=first||innerHeight+scrollY>=document.documentElement.scrollHeight-200;chatDrawn[id]=sig;
+ let last='',h='';c.chat.forEach(m=>{const d=new Date(m.created_at),dk=ymd(d),mine=m.user_id===me.id;
+  if(dk!==last){last=dk;h+=`<div class="chday">${esc(dayLbl(dk))}</div>`}
+  h+=`<div class="msgb${mine?' me':''}"><div class="mb">${mine?'':`<b>${esc(pname(m.user_id))}</b>`}<p>${esc(m.body)}</p><small>${esc(fmtT(m.created_at))}${mine||c.isAdmin?` · <button class="lnk" data-v3="delmsg" data-id="${esc(m.id)}">Delete</button>`:''}</small></div></div>`});
+ l.innerHTML=h||'<div class="empty"><b>No messages yet</b>Messages here go to everyone on this job, like "need more 3/4 EMT" or "inspector moved to 2pm".</div>';
+ if(near&&c.chat.length)requestAnimationFrame(()=>scrollTo(0,document.documentElement.scrollHeight))}
+async function readChatAlerts(id){const lk='#jobchat-'+id;if(!alerts.some(a=>!a.read_at&&a.link===lk))return;const now=new Date().toISOString();
+ const {error}=await cloud.from('notifications').update({read_at:now}).eq('link',lk).is('read_at',null);if(!error){alerts.forEach(a=>{if(a.link===lk&&!a.read_at)a.read_at=now});bellBadge();const t=document.querySelector('.jtab[data-jt=chat] i');if(t)t.remove()}}
+view.addEventListener('input',e=>{if(e.target.id==='chatIn'){const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,160)+'px'}
+ else if(e.target.id==='toolQ'){toolQ=e.target.value;const q=toolQ.trim().toLowerCase();document.querySelectorAll('#tlBody .tool').forEach(p=>p.hidden=!!q&&!p.textContent.toLowerCase().includes(q))}});
+setInterval(()=>{const h=location.hash;if(!me||document.hidden||!h.startsWith('#job-'))return;const id=h.slice(5);if(jobTab[id]==='chat'&&jobCache[id])loadChat(id)},6000);
+
+/* ----- daily reports ----- */
+let repForm=null;
+async function loadReports(id){const c=jobCache[id];if(!c)return;const {data,error}=await cloud.from('job_reports').select('id,day,author_id,work,problems,tomorrow,weather,crew,updated_at').eq('job_id',id).order('day',{ascending:false}).limit(90);
+ if(error){if(!c.reports)errBox(document.getElementById('repBody'),error);return}
+ c.reports=data||[];await profilesFor(c.reports.flatMap(r=>[r.author_id,...(r.crew||[])]));if(!(repForm&&repForm.job===id))drawReports(id)}
+const canEditRep=(c,r)=>r.author_id===me.id||c.isAdmin||c.isLead;
+function drawReports(id){const c=jobCache[id],b=document.getElementById('repBody');if(!c||!b)return;
+ if(repForm&&repForm.job===id){b.innerHTML=repFormHtml(c,repForm);return}
+ if(!c.reports){b.innerHTML='<p class="sub">Loading…</p>';return}
+ const tr=c.reports.find(r=>r.day===todayStr());
+ let h=tr?(canEditRep(c,tr)?`<button class="btn pri wide" data-v3="repedit" data-id="${esc(tr.id)}">Edit today's report</button>`:`<button class="btn wide" data-v3="repview" data-id="${esc(tr.id)}">See today's report</button>`):`<button class="btn pri wide" data-v3="repnew">Write today's report</button>`;
+ h+='<p class="note" style="margin:8px 0 0">What got done, who was on site, problems, and the plan for tomorrow. Photos added to the job that day go in the report. The owner and managers get an alert.</p>';
+ h+=`<div class="grp">Reports${c.reports.length?' ('+c.reports.length+')':''}</div>`+(c.reports.length?c.reports.map(r=>`<button class="person rrow" data-v3="repview" data-id="${esc(r.id)}"><span class="av co">${dOf(r.day).getDate()}</span><span class="nm"><b>${esc(dOf(r.day).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',year:'numeric'}))}</b><small>${esc(pname(r.author_id))}${r.work?' · '+esc(r.work.split('\n')[0].slice(0,80)):''}</small></span>${chevR}</button>`).join(''):'<p class="note">No reports yet.</p>');
+ b.innerHTML=h}
+function repFormHtml(c,f){const r=f.rid?(c.reports||[]).find(x=>x.id===f.rid):null,ids=[...new Set([...c.crew.map(m=>m.user_id),...(r?r.crew:[])])],on=new Set(r?r.crew:c.crew.map(m=>m.user_id));
+ return `<form class="form" id="repF"><h3>${r?'Edit report':'Daily report'}</h3>
+  <label>Day<input id="rpDay" type="date" value="${esc(r?r.day:todayStr())}" max="${todayStr()}"${r?' disabled':''} required></label>
+  <label>Work done<textarea id="rpWork" rows="4" maxlength="4000" placeholder="e.g. Pulled feeders to LP-2. Trimmed out 2nd floor east.">${esc(r?.work||'')}</textarea></label>
+  <label>Problems or delays<textarea id="rpProb" rows="2" maxlength="2000" placeholder="e.g. Waiting on the GC for ceiling grid.">${esc(r?.problems||'')}</textarea></label>
+  <label>Plan for tomorrow<textarea id="rpNext" rows="2" maxlength="2000">${esc(r?.tomorrow||'')}</textarea></label>
+  <label>Weather (optional)<input id="rpWx" maxlength="60" placeholder="e.g. Sunny, 45°" value="${esc(r?.weather||'')}"></label>
+  <div class="tlab">Crew on site</div>${ids.length?ids.map(u=>`<label class="tperm"><input type="checkbox" class="rpCrew" value="${esc(u)}"${on.has(u)?' checked':''}><span>${esc(pname(u))}</span></label>`).join(''):'<p class="note" style="margin:0">Nobody is on this job\'s crew yet.</p>'}
+  <div class="btns"><button class="btn pri" type="submit">Save report</button><button class="btn" type="button" data-v3="repcancel">Cancel</button></div></form>`}
+function repText(c,r){const D=dOf(r.day).toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ let t=`DAILY REPORT - ${c.j.name}\n${D} · ${c.coName}\nBy ${pname(r.author_id)}\n`;if(c.j.address)t+=c.j.address+'\n';if(r.weather)t+=`Weather: ${r.weather}\n`;if(r.crew&&r.crew.length)t+=`Crew on site: ${r.crew.map(pname).join(', ')}\n`;
+ [['WORK DONE',r.work],['PROBLEMS / DELAYS',r.problems],['PLAN FOR TOMORROW',r.tomorrow]].forEach(([h,v])=>{if(v)t+=`\n${h}\n${v}\n`});return t}
+const dayPhotos=(c,day)=>featOn(c.j.company_id,'photos')?(c.photos||[]).filter(p=>ymd(new Date(p.created_at))===day):[];
+function openReport(id,rid){const c=jobCache[id],r=c&&(c.reports||[]).find(x=>x.id===rid);if(!r)return;const P=dayPhotos(c,r.day);
+ sheet(`<h3>${esc(dOf(r.day).toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'}))}</h3><pre class="reptxt">${esc(repText(c,r))}</pre>
+  ${P.length?`<div class="pgrid" style="margin:8px 0">${P.map(p=>`<span class="pthumb">${photoUrls[p.path]?`<img src="${esc(photoUrls[p.path])}" alt="${esc(p.caption||'')}">`:''}</span>`).join('')}</div>`:''}
+  <div class="btns"><button class="btn pri" data-v3="repshare" data-id="${esc(r.id)}">Share</button><button class="btn" data-v3="repprint" data-id="${esc(r.id)}">Print / PDF</button>${canEditRep(c,r)?`<button class="btn" data-v3="repedit" data-id="${esc(r.id)}">Edit</button>`:''}</div>
+  <div class="btns" style="margin-top:8px">${r.author_id===me.id||c.isAdmin?`<button class="btn warn" data-v3="repdel" data-id="${esc(r.id)}">Delete</button>`:''}<button class="btn" data-close>Close</button></div>`)}
+function printReport(c,r){const P=dayPhotos(c,r.day);
+ printHtml(`<pre class="reptxt">${esc(repText(c,r))}</pre>${P.length?`<div class="pgrid">${P.map(p=>photoUrls[p.path]?`<figure><img src="${esc(photoUrls[p.path])}" alt="">${p.caption?`<figcaption>${esc(p.caption)}</figcaption>`:''}</figure>`:'').join('')}</div>`:''}`)}
+
+/* ----- job documents ----- */
+const docUrls={},docExp={};
+const fsz=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+async function loadDocs(id){const c=jobCache[id];if(!c||!featOn(c.j.company_id,'docs'))return;const {data,error}=await cloud.from('job_docs').select('id,path,name,size,added_by,created_at').eq('job_id',id).order('created_at',{ascending:false});
+ if(error){if(!c.docs)errBox(document.getElementById('jobDocs'),error);return}c.docs=data||[];await profilesFor(c.docs.map(d=>d.added_by));
+ const need=c.docs.map(d=>d.path).filter(p=>!docUrls[p]||(docExp[p]||0)<Date.now());
+ if(need.length){const {data:s}=await cloud.storage.from('job-docs').createSignedUrls(need,3600);(s||[]).forEach(x=>{if(x.signedUrl&&x.path){docUrls[x.path]=x.signedUrl;docExp[x.path]=Date.now()+3300e3}})}
+ drawDocs(id)}
+function drawDocs(id){const c=jobCache[id],el=document.getElementById('jobDocs');if(!c||!el)return;const D=c.docs;
+ el.innerHTML=`<div class="grp">Documents${D&&D.length?' ('+D.length+')':''}</div>`+(!D?'<p class="sub">Loading…</p>':D.length?D.map(d=>{const pdf=/\.pdf$/i.test(d.path),can=d.added_by===me.id||c.isAdmin;
+  return `<div class="person"><span class="av co doc">${pdf?'PDF':'IMG'}</span><a class="nm" href="${esc(docUrls[d.path]||'#')}" target="_blank" rel="noopener"><b>${esc(d.name)}</b><small>${d.size?fsz(d.size)+' · ':''}${esc(pname(d.added_by))} · ${esc(clTime(d.created_at))}</small></a>${can?`<span class="acts"><button class="btn sm warn" data-v3="docdel" data-id="${esc(d.id)}">Delete</button></span>`:''}</div>`}).join(''):'<p class="note">Add the prints, spec sheets and submittals so the crew can pull them up on site.</p>')
+  +`<label class="btn addfile">${docSvg}Add document<input type="file" accept="application/pdf,image/*" id="jdFile" hidden></label>`}
+view.addEventListener('change',async e=>{if(e.target.id!=='jdFile'||!e.target.files[0])return;const f=e.target.files[0],id=location.hash.slice(5);e.target.value='';
+ const pdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name),img=/^image\//.test(f.type);if(!pdf&&!img)return toast('Pick a PDF or a picture');
+ if(pdf&&f.size>25*1048576)return toast('That PDF is over 25 MB. Try a smaller copy.');
+ toast('Uploading…');try{let blob=f,ext='pdf',ct='application/pdf';if(!pdf){blob=await shrink(f,2400);ext='jpg';ct='image/jpeg'}
+  const path=`${id}/${crypto.randomUUID()}.${ext}`,up=await cloud.storage.from('job-docs').upload(path,blob,{contentType:ct});if(up.error)throw up.error;
+  const name=((f.name||'Document').replace(/\.[^.]+$/,'').trim()||'Document').slice(0,150)+'.'+ext;
+  const r=await cloud.from('job_docs').insert({job_id:id,path,name,size:blob.size,added_by:me.id});if(r.error){cloud.storage.from('job-docs').remove([path]).then(()=>{},()=>{});throw r.error}
+  toast('Document added');loadDocs(id)}catch(err){toast(isNetErr(err)?'No signal. Try again when you\'re back online.':friendly(err))}});
+async function clearJobFiles(j){for(const bk of ['job-photos','job-docs']){try{const {data:fs}=await cloud.storage.from(bk).list(j,{limit:1000});if(fs&&fs.length)await cloud.storage.from(bk).remove(fs.map(f=>j+'/'+f.name))}catch(_){}}}
+
+/* ----- panel schedules ----- */
+const panelCache={};
+async function loadPanels(id){const c=jobCache[id];if(!c)return;const {data,error}=await cloud.from('panels').select('id,job_id,name,location,volts,main,spaces,circuits,created_by,updated_by,updated_at').eq('job_id',id).order('name');
+ if(error){if(!c.panels)errBox(document.getElementById('panBody'),error);return}c.panels=data||[];c.panels.forEach(p=>panelCache[p.id]=p);drawPanels(id)}
+function drawPanels(id){const c=jobCache[id],el=document.getElementById('panBody');if(!c||!el)return;const P=c.panels;
+ el.innerHTML=(!P?'<p class="sub">Loading…</p>':P.length?`<div class="grp">Panels (${P.length})</div>`+P.map(p=>{const used=(p.circuits||[]).filter(x=>x.label||x.amps).length,info=[p.location,p.volts,p.main].filter(Boolean).map(esc);
+  return `<a class="person" href="#panel-${esc(p.id)}"><span class="av co">${panelSvg}</span><span class="nm"><b>${esc(p.name)}</b><small>${info.join(' · ')}${info.length?' · ':''}${used} circuit${used===1?'':'s'} · ${p.spaces} spaces</small></span>${chevR}</a>`}).join(''):'<p class="note" style="margin-top:12px">Build each panel\'s circuit list on site, then print the card for the panel door.</p>')
+  +`<form class="custom" id="panNew"><input id="panName" maxlength="60" placeholder="New panel, e.g. LP-2A" style="flex:1 1 180px"><button class="btn pri" type="submit">Add panel</button></form>`}
+const circAt=(p,n)=>{for(const x of p.circuits||[]){const po=x.poles||1;if(n>=x.n&&(n-x.n)%2===0&&(n-x.n)/2<po)return x}return null};
+const SPACES=[12,16,20,24,30,32,40,42,54,60,66,72,84];
+function renderPanel(pid){const p=panelCache[pid];top.innerHTML=backTop('Back',p?p.name:'Panel',p?'#job-'+p.job_id:'#crew');if(guardCrew())return;
+ view.innerHTML='<div id="pnBody"><p class="sub">Loading…</p></div>';if(p)fillPanel(pid);
+ cloud.from('panels').select('id,job_id,name,location,volts,main,spaces,circuits,created_by,updated_by,updated_at').eq('id',pid).maybeSingle().then(async({data,error})=>{if(location.hash!=='#panel-'+pid)return;
+  if(error){if(!panelCache[pid])errBox(view,error);return}
+  if(!data){view.innerHTML='<div class="empty"><b>This panel isn\'t available</b>It may have been deleted, or you\'re not on that job.</div>';return}
+  panelCache[pid]=data;jobTab[data.job_id]='panels';top.innerHTML=backTop('Back',data.name,'#job-'+data.job_id);await profilesFor([data.updated_by]);fillPanel(pid)})}
+function pcell(p,n){if(n>p.spaces)return '<span></span>';const x=circAt(p,n),head=x&&x.n===n;
+ return `<button class="pcell${x?' used':''}${x&&!head?' tail':''}" data-v3="pcell" data-n="${x?x.n:n}"><i>${n}</i><span>${x?(head?esc(x.label||'(no label)'):'↳ '+esc(x.label||'')):'<em>Space</em>'}</span>${x&&head&&x.amps?`<b>${esc(String(x.amps))}${x.poles>1?'/'+x.poles+'P':''}</b>`:''}</button>`}
+function fillPanel(pid){const p=panelCache[pid],el=document.getElementById('pnBody');if(!p||!el)return;const jc=jobCache[p.job_id],canDel=p.created_by===me.id||jc?.isAdmin||jc?.isLead;
+ let rows='';for(let n=1;n<=p.spaces;n+=2)rows+=`<div class="prow">${pcell(p,n)}${pcell(p,n+1)}</div>`;
+ el.innerHTML=`<p class="sub">${[p.location,p.volts,p.main].filter(Boolean).map(esc).join(' · ')||'Tap a space to label it.'}</p>
+  <div class="btns" style="margin:0 0 10px"><button class="btn pri sm" data-v3="pnprint">Print door card</button><button class="btn sm" data-v3="pnshare">Share as text</button></div>
+  <div class="pgridp">${rows}</div>
+  <p class="note">Updated ${esc(clTime(p.updated_at))}${p.updated_by?' by '+esc(pname(p.updated_by)):''}. Anyone on the job can fill this in.</p>
+  <details class="feats"${p.circuits&&p.circuits.length?'':' open'}><summary><b>Panel info</b><small>Name, location, voltage, main, spaces</small></summary>
+  <form class="form flat" id="pnInfo" style="margin-top:10px"><div class="two"><label>Name<input id="pnN" maxlength="60" value="${esc(p.name)}" required></label><label>Location<input id="pnL" maxlength="80" placeholder="e.g. Elec room 104" value="${esc(p.location||'')}"></label></div>
+   <div class="two"><label>Voltage<input id="pnV" maxlength="40" list="pnVl" placeholder="e.g. 120/208V 3Ø 4W" value="${esc(p.volts||'')}"></label><label>Main<input id="pnM" maxlength="40" placeholder="e.g. 225A MLO" value="${esc(p.main||'')}"></label></div>
+   <datalist id="pnVl"><option>120/240V 1Ø 3W</option><option>120/208V 3Ø 4W</option><option>277/480V 3Ø 4W</option><option>120/208V 1Ø 3W</option></datalist>
+   <label>Spaces<select id="pnS">${[...new Set([...SPACES,p.spaces])].sort((a,b)=>a-b).map(s=>`<option${s===p.spaces?' selected':''}>${s}</option>`).join('')}</select></label>
+   <button class="btn" type="submit">Save panel info</button></form>
+  ${canDel?`<button class="btn warn" data-v3="pndel" style="margin-top:12px">Delete panel</button>`:''}</details>`}
+function editCircuit(pid,n){const p=panelCache[pid],x=(p.circuits||[]).find(c=>c.n===n);
+ sheet(`<h3>Circuit ${n}</h3><form class="form flat" id="pcF" data-n="${n}"><label>What it feeds<input id="pcL" maxlength="60" value="${esc(x?.label||'')}" placeholder="e.g. Kitchen counter receptacles"></label>
+  <div class="two"><label>Breaker (amps)<select id="pcA"><option value="">–</option>${[15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250].map(a=>`<option${+(x?.amps)===a?' selected':''}>${a}</option>`).join('')}</select></label>
+  <label>Poles<select id="pcP">${[1,2,3].map(k=>`<option value="${k}"${(x?.poles||1)===k?' selected':''}>${k}-pole</option>`).join('')}</select></label></div>
+  <div class="btns"><button class="btn pri" type="submit">Save</button>${x?'<button class="btn warn" type="button" data-v3="pcclear">Clear</button>':''}<button class="btn" type="button" data-close>Cancel</button></div></form>`)}
+async function saveCircuit(pid,n,val){const p=panelCache[pid];
+ const cur=await cloud.from('panels').select('circuits,spaces').eq('id',pid).maybeSingle();if(cur.error)return toast(isNetErr(cur.error)?'No signal. Try again when you\'re back online.':friendly(cur.error));
+ let L=Array.isArray(cur.data?.circuits)?cur.data.circuits:[];const span=val?Array.from({length:val.poles},(_,i)=>n+2*i):[n];
+ if(val&&span[span.length-1]>(cur.data?.spaces||p.spaces))return toast('Not enough spaces below it for a '+val.poles+'-pole breaker');
+ L=L.filter(x=>x.n!==n&&!span.some(s=>circAt({circuits:[x]},s)));if(val)L.push({n,...val});L.sort((a,b)=>a.n-b.n);
+ const r=await cloud.from('panels').update({circuits:L,updated_by:me.id,updated_at:new Date().toISOString()}).eq('id',pid).select('id');
+ if(r.error||!r.data?.length)return toast(friendly(r.error||'You can\'t change this panel'));p.circuits=L;p.updated_by=me.id;p.updated_at=new Date().toISOString();closeSheet();fillPanel(pid)}
+function panelText(p){let t=`${p.name}${[p.location,p.volts,p.main].filter(Boolean).length?' - '+[p.location,p.volts,p.main].filter(Boolean).join(' · '):''}\n`;
+ for(let n=1;n<=p.spaces;n++){const x=circAt(p,n);if(x&&x.n===n)t+=`${n}${x.poles>1?'-'+(n+2*(x.poles-1)):''}  ${x.label||'(no label)'}${x.amps?'  '+x.amps+'A'+(x.poles>1?' '+x.poles+'P':''):''}\n`}return t}
+function panelPrint(p){let rows='';const c=k=>{if(k>p.spaces)return '<td></td><td></td>';const x=circAt(p,k);return `<td class="n">${k}</td><td>${x?(x.n===k?esc(x.label||'')+(x.amps?` <b>${x.amps}A${x.poles>1?' '+x.poles+'P':''}</b>`:''):'↳'):''}</td>`};
+ for(let n=1;n<=p.spaces;n+=2)rows+=`<tr>${c(n)}${c(n+1)}</tr>`;
+ printHtml(`<h1>${esc(p.name)}</h1><p>${[p.location,p.volts,p.main].filter(Boolean).map(esc).join(' · ')}</p><table class="pdir">${rows}</table><p class="small">Updated ${esc(new Date(p.updated_at).toLocaleDateString())}</p>`)}
+
+/* ----- crew schedule page ----- */
+let schWeek=0;const schCache={};
+function renderSched(id){top.innerHTML=backTop('Back','Schedule','#co-'+id);if(guardCrew())return;const co=companies.find(c=>c.id===id);
+ if(co&&!featOn(id,'schedule')){view.innerHTML=`<div class="empty"><b>The schedule is off for ${esc(co.name)}</b>The owner can turn it back on from the company page.</div>`;return}
+ view.innerHTML=schNav()+'<div id="schBody"><p class="sub">Loading…</p></div>';if(schCache[id]&&schCache[id].wk===schWeek)fillSched(id);loadSched(id)}
+function schNav(){const s=weekStart(schWeek),md=d=>d.toLocaleDateString([],{month:'short',day:'numeric'});
+ return `<div class="wknav"><button class="btn sm" data-v3="swk" data-d="-1" aria-label="Earlier week">‹</button><div><b>${esc(md(s)+' – '+md(addDays(s,6)))}</b><small>${schWeek===0?'This week':schWeek===1?'Next week':schWeek===-1?'Last week':schWeek>0?'In '+schWeek+' weeks':Math.abs(schWeek)+' weeks ago'}</small></div><button class="btn sm" data-v3="swk" data-d="1" aria-label="Later week">›</button></div>`}
+async function loadSched(id){const wk=schWeek,s=weekStart(wk),e=addDays(s,7);
+ const [r1,r2]=await Promise.all([cloud.from('schedule_entries').select('id,job_id,user_id,day,start_time,note').eq('company_id',id).gte('day',ymd(s)).lt('day',ymd(e)).order('day').order('start_time',{nullsFirst:true}),
+  cloud.from('company_jobs').select('id,name,status,job_members(user_id)').eq('company_id',id).order('name')]);
+ if(!crewCache[id]){try{const x=await loadCompany(id);if(x)crewCache[id]=x}catch(_){}}
+ if(wk!==schWeek||location.hash!=='#sched-co-'+id)return;const err=r1.error||r2.error;
+ if(err){if(!schCache[id])errBox(document.getElementById('schBody'),err);return}
+ await profilesFor(r1.data.map(x=>x.user_id));schCache[id]={wk,s,ents:r1.data,jobs:r2.data};fillSched(id)}
+function fillSched(id){const S=schCache[id],b=document.getElementById('schBody'),cc=crewCache[id];if(!S||!b||S.wk!==schWeek)return;
+ const adm=cc?cc.isAdmin:companies.find(c=>c.id===id)?.role!=='member',jn=j=>j?(S.jobs.find(x=>x.id===j)?.name||'A job'):'No job',T=todayStr();let h='';
+ for(let i=0;i<7;i++){const d=ymd(addDays(S.s,i)),E=S.ents.filter(x=>x.day===d),past=d<T;
+  h+=`<div class="sday${d===T?' today':''}${past?' past':''}"><div class="shead"><b>${esc(dOf(d).toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'}))}</b>${d===T?'<span class="role">Today</span>':''}${adm&&!past?`<button class="btn sm" data-v3="schadd" data-day="${d}">+ Add</button>`:''}</div>`
+   +(E.length?E.map(x=>`<div class="srow${x.user_id===me.id?' mine':''}"><span><b>${esc(pname(x.user_id))}${x.user_id===me.id?' (you)':''}</b><small>${esc(jn(x.job_id))}${x.start_time?' · '+esc(tLbl(x.start_time)):''}${x.note?' · '+esc(x.note):''}</small></span>${adm?`<button class="x" data-v3="schdel" data-id="${esc(x.id)}" aria-label="Remove ${esc(pname(x.user_id))}">×</button>`:''}</div>`).join(''):'<p class="note" style="margin:2px 0 0">Nobody scheduled</p>')+'</div>'}
+ if(adm&&schWeek>=0){if(!S.ents.length)h='<p class="note" style="margin-top:0">Tap + Add on a day to put people on a job. They get an alert and see it on their Crew tab.</p>'+h;h+='<button class="btn wide" data-v3="schcopy" style="margin-top:6px">Copy last week into this week</button>'}
+ b.innerHTML=h}
+function schAddSheet(id,day){const S=schCache[id],cc=crewCache[id];if(!S||!cc)return toast('Still loading. Try again.');const act=S.jobs.filter(j=>j.status==='active');
+ sheet(`<h3>Schedule crew</h3><form class="form flat" id="schF" data-co="${esc(id)}"><div class="two"><label>Day<input id="scD" type="date" value="${day}" min="${todayStr()}" required></label><label>Start<input id="scT" type="time" value="07:00"></label></div>
+  <label>Job<select id="scJ"><option value="">No job (shop, office, other)</option>${act.map(j=>`<option value="${esc(j.id)}">${esc(j.name)}</option>`).join('')}</select></label>
+  <label>Note (optional)<input id="scN" maxlength="200" placeholder="e.g. Bring the lift"></label>
+  <div class="tlab">Who</div><div id="scPpl">${cc.mem.map(m=>`<label class="tperm"><input type="checkbox" class="scP" value="${esc(m.user_id)}"><span>${esc(pname(m.user_id))}${m.user_id===me.id?' (you)':''}</span></label>`).join('')}</div>
+  <div class="btns" style="margin-top:10px"><button class="btn pri" type="submit">Schedule</button><button class="btn" type="button" data-close>Cancel</button></div></form>`)}
+document.addEventListener('change',e=>{if(e.target.id!=='scJ')return;const f=e.target.closest('form'),S=schCache[f?.dataset.co],j=S&&S.jobs.find(x=>x.id===e.target.value);if(!j)return;
+ const on=new Set((j.job_members||[]).map(m=>m.user_id));document.querySelectorAll('.scP').forEach(x=>{if(on.has(x.value))x.checked=true})});
+
+/* ----- tools ----- */
+const toolCache={};let toolQ='';
+function renderTools(id){top.innerHTML=backTop('Back','Tools','#co-'+id);if(guardCrew())return;const co=companies.find(c=>c.id===id);
+ if(co&&!featOn(id,'tools')){view.innerHTML=`<div class="empty"><b>Tool tracking is off for ${esc(co.name)}</b>The owner can turn it back on from the company page.</div>`;return}
+ view.innerHTML='<div id="tlBody"><p class="sub">Loading…</p></div>';if(toolCache[id])fillTools(id);loadTools(id)}
+async function loadTools(id){const [r1,r2]=await Promise.all([cloud.from('tools').select('id,name,note,holder_id,job_id,out_at').eq('company_id',id).order('name'),cloud.from('company_jobs').select('id,name,status').eq('company_id',id).order('name')]);
+ if(location.hash!=='#tools-co-'+id)return;if(r1.error){if(!toolCache[id])errBox(document.getElementById('tlBody'),r1.error);return}
+ await profilesFor(r1.data.map(t=>t.holder_id));toolCache[id]={tools:r1.data,jobs:r2.data||[]};fillTools(id)}
+function fillTools(id){const T=toolCache[id],b=document.getElementById('tlBody');if(!T||!b)return;const co=companies.find(c=>c.id===id),adm=co?co.role!=='member':false,out=T.tools.filter(t=>t.holder_id).length;
+ let h=`<p class="sub">${T.tools.length} tool${T.tools.length===1?'':'s'}${T.tools.length?' · '+out+' out':''}</p>`;
+ if(T.tools.length>8)h+=`<input class="pplq" id="toolQ" type="search" placeholder="Find a tool or a person" value="${esc(toolQ)}" autocomplete="off" style="margin-bottom:10px">`;
+ h+=T.tools.map(t=>{const mine=t.holder_id===me.id,jn=t.job_id?(T.jobs.find(j=>j.id===t.job_id)?.name||'a job'):'';
+  const st2=t.holder_id?`${mine?'You have it':'With '+esc(pname(t.holder_id))}${jn?' · '+esc(jn):''} · since ${esc(clTime(t.out_at))}`:'<span class="avail">Available</span>';
+  let a='';if(!t.holder_id)a+=`<button class="btn pri sm" data-v3="ttake" data-id="${esc(t.id)}">Take it</button>`;else if(mine||adm)a+=`<button class="btn sm" data-v3="tret" data-id="${esc(t.id)}">${mine?'Return it':'Mark returned'}</button>`;
+  if(adm)a+=`<button class="btn warn sm" data-v3="tdel" data-id="${esc(t.id)}">Delete</button>`;
+  return `<div class="person tool${t.holder_id?' out':''}"><span class="nm"><b>${esc(t.name)}</b><small>${st2}${t.note?' · '+esc(t.note):''}</small></span><span class="acts">${a}</span></div>`}).join('')
+  ||`<p class="note">${adm?'Add the tools your crew passes around: benders, hammer drills, fish tapes, the lift.':'No tools added yet. The owner or a manager adds them.'}</p>`;
+ if(adm)h+=`<form class="custom" id="toolNew" data-co="${esc(id)}"><input id="toolName" maxlength="80" placeholder="New tool, e.g. 3/4 EMT bender" style="flex:1 1 200px"><button class="btn pri" type="submit">Add tool</button></form>`;
+ b.innerHTML=h;if(toolQ){const q=toolQ.trim().toLowerCase();b.querySelectorAll('.tool').forEach(p=>p.hidden=!!q&&!p.textContent.toLowerCase().includes(q))}}
+async function takeTool(co,t,j){const {error}=await cloud.rpc('tool_take',{t,j:j||null});if(error)return toast(isNetErr(error)?'No signal. Try again when you\'re back online.':friendly(error));closeSheet();toast('It\'s on you now');loadTools(co)}
+
+/* ----- more calculators ----- */
+const BANG=[[10,6,1/16],[22.5,2.6,3/16],[30,2,1/4],[45,1.4,3/8],[60,1.2,1/2]];
+const fmtIn=x=>{const s=x<0?'-':'';x=Math.abs(x);let w=Math.floor(x),f=Math.round((x-w)*16);if(f===16){w++;f=0}let n=f,d=16;while(n&&n%2===0){n/=2;d/=2}return s+(w||!n?w:'')+(n?(w?' ':'')+n+'/'+d:'')+'"'};
+const HP3=['1/2','3/4','1','1-1/2','2','3','5','7-1/2','10','15','20','25','30','40','50','60','75','100','125','150','200'];
+const FLA3={208:[2.4,3.5,4.6,6.6,7.5,10.6,16.7,24.2,30.8,46.2,59.4,74.8,88,114,143,169,211,273,343,396,528],230:[2.2,3.2,4.2,6,6.8,9.6,15.2,22,28,42,54,68,80,104,130,154,192,248,312,360,480],460:[1.1,1.6,2.1,3,3.4,4.8,7.6,11,14,21,27,34,40,52,65,77,96,124,156,180,240],575:[.9,1.3,1.7,2.4,2.7,3.9,6.1,9,11,17,22,27,32,41,52,62,77,99,125,144,192]};
+const HP1=['1/6','1/4','1/3','1/2','3/4','1','1-1/2','2','3','5','7-1/2','10'];
+const FLA1={115:[4.4,5.8,7.2,9.8,13.8,16,20,24,34,56,80,100],208:[2.4,3.2,4,5.4,7.6,8.8,11,13.2,18.7,30.8,44,55],230:[2.2,2.9,3.6,4.9,6.9,8,10,12,17,28,40,50]};
+const STD_OCPD=[15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250,300,350,400,450,500,600,700,800,1000,1200];
+const nextStd=a=>STD_OCPD.find(s=>s>=a-1e-9)||null;
+const KVA={1:[3,5,7.5,10,15,25,37.5,50,75,100,167],3:[9,15,30,45,75,112.5,150,225,300,500,750]};
+let ohOrder=['ohV','ohI'];
+CALCS.push(['bend','Conduit bending','Offsets and 3-point saddles: marks, spacing and shrink.','∠'],['ohm','Ohm\'s law','Volts, amps, ohms and watts. Fill in any two.','Ω'],['motor','Motor amps','Full-load amps, wire size and breaker for a motor.','M'],['xfmr','Transformer','Amps on each side, or the kVA for a load.','T']);
+Object.assign(CALC_FORM,{
+ bend:()=>`<div class="form"><div class="seg"><button type="button" class="segb on" data-bt="off">Offset</button><button type="button" class="segb" data-bt="sad">3-point saddle</button></div><input type="hidden" id="bdT" value="off">
+  <div class="two"><label id="bdAL">Bend angle<select id="bdA">${BANG.map(([a],i)=>`<option value="${i}"${a===30?' selected':''}>${a}°</option>`).join('')}</select></label><label><span id="bdDL">Offset depth (in)</span><input id="bdD" type="number" inputmode="decimal" min="0" step="any" value="6"></label></div>
+  <label><span id="bdOL">Distance to the obstruction (in, optional)</span><input id="bdO" type="number" inputmode="decimal" min="0" step="any" placeholder="Measured from the end of the pipe"></label></div>`,
+ ohm:()=>`<div class="form"><p class="note" style="margin:0">Fill in any two. The other two are worked out.</p><div class="two"><label>Volts (V)<input class="ohm" id="ohV" type="number" inputmode="decimal" min="0" step="any" value="120"></label><label>Amps (A)<input class="ohm" id="ohI" type="number" inputmode="decimal" min="0" step="any" value="15"></label></div>
+  <div class="two"><label>Ohms (Ω)<input class="ohm" id="ohR" type="number" inputmode="decimal" min="0" step="any"></label><label>Watts (W)<input class="ohm" id="ohP" type="number" inputmode="decimal" min="0" step="any"></label></div>
+  <label>Circuit<select id="ohS"><option value="1">DC or single-phase, resistive load</option><option value="3">Three-phase (volts, amps and watts)</option></select></label></div>`,
+ motor:()=>`<div class="form"><div class="two"><label>Phase<select id="moPh"><option value="3">Three-phase</option><option value="1">Single-phase</option></select></label><label>Volts<select id="moV"></select></label></div><label>Horsepower<select id="moHP"></select></label></div>`,
+ xfmr:()=>`<div class="form"><div class="two"><label>Phase<select id="xfPh"><option value="3">Three-phase</option><option value="1">Single-phase</option></select></label><label>Size (kVA)<select id="xfK"></select></label></div>
+  <div class="two"><label>Primary volts<select id="xfP">${[208,240,480,600].map(v=>`<option${v===480?' selected':''}>${v}</option>`).join('')}</select></label><label>Secondary volts<select id="xfS">${[120,208,240,277,480].map(v=>`<option${v===208?' selected':''}>${v}</option>`).join('')}</select></label></div>
+  <label>Or size it from a load: amps on the secondary (optional)<input id="xfL" type="number" inputmode="decimal" min="0" step="any"></label></div>`});
+Object.assign(CALC_RUN,{
+ bend:()=>{const t=gv('bdT'),D=+gv('bdD'),O=gv('bdO')===''?null:+gv('bdO');document.getElementById('bdAL').hidden=t==='sad';document.getElementById('bdDL').textContent=t==='sad'?'Saddle height (in)':'Offset depth (in)';
+  document.getElementById('bdOL').textContent=t==='sad'?'Distance to the center of the obstruction (in, optional)':'Distance to the obstruction (in, optional)';
+  if(!(D>0))return cout('<p class="note">Enter the '+(t==='sad'?'saddle height':'offset depth')+'.</p>');
+  if(t==='sad'){const sh=D*3/16,out=D*2.5,c=O!=null?O+sh:null;
+   return cout(`<div class="cbig ok">${fmtIn(out)}</div><p>from the center mark to each outer mark</p><p>Center bend <b>45°</b>, outer bends <b>22-1/2°</b> each · shrink <b>${fmtIn(sh)}</b></p>
+    ${c!=null?`<p class="note">Marks from the end of the pipe: <b>${fmtIn(c-out)}</b>, <b>${fmtIn(c)}</b> (center), <b>${fmtIn(c+out)}</b>.${c-out<0?' Not enough pipe before the obstruction.':''}</p>`:'<p class="note">Center mark = distance to the center of the obstruction + the shrink. Outer marks go 2-1/2 × the height each side.</p>'}`)}
+  const [a,m,s]=BANG[+gv('bdA')]||BANG[2],dist=D*m,sh=D*s,m2=O!=null?O+sh:null;
+  cout(`<div class="cbig ok">${fmtIn(dist)}</div><p>between the two ${a}° bends (depth × ${m})</p><p>Shrink <b>${fmtIn(sh)}</b> (${fmtIn(s).replace('"','')}" per inch of depth)</p>
+   ${m2!=null?`<p class="note">Marks from the end of the pipe: first bend at <b>${fmtIn(m2-dist)}</b>, second bend at <b>${fmtIn(m2)}</b>.${m2-dist<0?' Not enough pipe before the obstruction.':''}</p>`:'<p class="note">Add the distance to the obstruction to get the marks.</p>'}
+   <p class="note">Multipliers and shrink are the usual field numbers. Check them against your bender.</p>`)},
+ ohm:()=>{const v={};['ohV','ohI','ohR','ohP'].forEach(k=>{const x=gv(k);if(x!==''&&+x>0)v[k]=+x});const ph=gv('ohS'),pick=ohOrder.filter(k=>v[k]!=null).slice(0,2);
+  if(pick.length<2)return cout('<p class="note">Fill in two of the four.</p>');const has=k=>pick.includes(k);let V,I,R,P;
+  if(ph==='3'){if(has('ohR'))return cout('<p class="note">For three-phase, use volts, amps and watts.</p>');const k=Math.sqrt(3);
+   if(has('ohV')&&has('ohI')){V=v.ohV;I=v.ohI;P=k*V*I}else if(has('ohV')){V=v.ohV;P=v.ohP;I=P/(k*V)}else{I=v.ohI;P=v.ohP;V=P/(k*I)}
+   return cout(`<div class="cbig ok">${+P.toFixed(1)} W</div><p><b>${+V.toFixed(1)} V</b> · <b>${+I.toFixed(2)} A</b> · <b>${+(P/1000).toFixed(2)} kW</b></p><p class="note">Three-phase: watts = volts × amps × 1.732, power factor 1. Motors and other loads with a lower power factor draw more amps.</p>`)}
+  if(has('ohV')&&has('ohI')){V=v.ohV;I=v.ohI}else if(has('ohV')&&has('ohR')){V=v.ohV;I=V/v.ohR}else if(has('ohV')&&has('ohP')){V=v.ohV;I=v.ohP/V}
+  else if(has('ohI')&&has('ohR')){I=v.ohI;V=I*v.ohR}else if(has('ohI')&&has('ohP')){I=v.ohI;V=v.ohP/I}else{V=Math.sqrt(v.ohP*v.ohR);I=Math.sqrt(v.ohP/v.ohR)}
+  R=V/I;P=V*I;const f=(x,d)=>+x.toFixed(d);
+  cout(`<div class="ohgrid"><div><small>Volts</small><b>${f(V,2)}</b></div><div><small>Amps</small><b>${f(I,3)}</b></div><div><small>Ohms</small><b>${f(R,3)}</b></div><div><small>Watts</small><b>${f(P,1)}</b></div></div><p class="note">V = I × R · P = V × I. Worked out from the two you changed last.</p>`)},
+ motor:()=>{const ph=gv('moPh'),vs=document.getElementById('moV'),hs=document.getElementById('moHP'),T=ph==='1'?FLA1:FLA3,HP=ph==='1'?HP1:HP3;
+  if(vs.dataset.ph!==ph){vs.dataset.ph=ph;vs.innerHTML=Object.keys(T).map(x=>`<option${x===(ph==='1'?'230':'460')?' selected':''}>${x}</option>`).join('');hs.innerHTML=HP.map((h,i)=>`<option value="${i}"${h===(ph==='1'?'1':'10')?' selected':''}>${h} HP</option>`).join('')}
+  const fla=T[gv('moV')]?.[+gv('moHP')];if(fla==null)return cout('');const A=fla*1.25,col=A<=100?0:1,i=WS.findIndex((s,j)=>AMP_CU[j][col]>=A),br=nextStd(fla*2.5);
+  cout(`<div class="cbig ok">${fla} A</div><p>Full-load amps, NEC Table ${ph==='1'?'430.248':'430.250'}</p>
+   <p>Wire: at least <b>${+A.toFixed(1)} A</b> (125%) → <b>${i<0?'parallel sets':wl(WS[i])+' copper'}</b> at ${col?'75':'60'}°C</p>
+   <p>Inverse-time breaker: up to <b>${br?br+' A':'over 1200 A'}</b> (250%, next size up allowed)</p>
+   <p class="note">Size the overloads from the nameplate amps, not this table (usually 115 to 125%). Check 430.52 for other breaker and fuse types.</p>`)},
+ xfmr:()=>{const ph=gv('xfPh'),ks=document.getElementById('xfK'),k=ph==='3'?Math.sqrt(3):1;
+  if(ks.dataset.ph!==ph){ks.dataset.ph=ph;ks.innerHTML=KVA[ph].map(x=>`<option${x===(ph==='3'?75:25)?' selected':''}>${x}</option>`).join('')}
+  const L=+gv('xfL'),Vp=+gv('xfP'),Vs=+gv('xfS');let kva=+gv('xfK'),pre='';
+  if(L>0){const need=Vs*L*k/1000,fit=KVA[ph].find(x=>x>=need-1e-9);pre=`<p>Load needs <b>${+need.toFixed(1)} kVA</b>. Smallest standard size: <b>${fit?fit+' kVA':'over '+KVA[ph][KVA[ph].length-1]+' kVA'}</b></p>`;if(fit)kva=fit}
+  const Ip=kva*1000/(Vp*k),Is=kva*1000/(Vs*k);
+  cout(`${pre}<div class="ohgrid"><div><small>Primary amps</small><b>${+Ip.toFixed(1)}</b></div><div><small>Secondary amps</small><b>${+Is.toFixed(1)}</b></div></div>
+   <p>${kva} kVA ${ph==='3'?'three':'single'}-phase · ${Vp} V to ${Vs} V</p>
+   <p>Breakers at 125%: primary <b>${nextStd(Ip*1.25)||'—'} A</b>, secondary <b>${nextStd(Is*1.25)||'—'} A</b></p>
+   <p class="note">Amps = kVA × 1000 ÷ (volts${ph==='3'?' × 1.732':''}). Check NEC 450.3(B) and 240.21(C) for the protection your setup allows.</p>`)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(!b)return;e.preventDefault();document.querySelectorAll('[data-bt]').forEach(x=>x.classList.toggle('on',x===b));const t=document.getElementById('bdT');if(t)t.value=b.dataset.bt;calcRun()});
+view.addEventListener('input',e=>{if(e.target.classList.contains('ohm')){ohOrder=[e.target.id,...ohOrder.filter(k=>k!==e.target.id)];calcRun()}},true);
+view.addEventListener('change',e=>{if(!e.target.classList.contains('calcVis'))return;const id=e.target.dataset.id,o=(st.calcOff||[]).filter(x=>x!==id);if(!e.target.checked)o.push(id);st.calcOff=o;save()});
+view.addEventListener('change',e=>{if(e.target.id!=='acCalc')return;st.calcHide=!e.target.checked;save();toast(e.target.checked?'Calculators show on the home screen':'Calculators hidden from the home screen')});
+let calcEdit=false;
+
+/* ----- clicks and forms for all of the above ----- */
+const tapTwice=(b,label)=>{if(b.dataset.armed)return false;b.dataset.armed='1';b.textContent=label||'Tap again';return true};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-v3]');if(!b)return;e.preventDefault();const a=b.dataset.v3,h=location.hash,jid=h.startsWith('#job-')?h.slice(5):null,c=jid?jobCache[jid]:null;
+ if(a==='calcedit'){calcEdit=true;return render()}
+ if(a==='calcdone'){calcEdit=false;return render()}
+ if(a==='delmsg'){if(tapTwice(b,'Tap again to delete'))return;const r=await cloud.from('job_messages').delete().eq('id',b.dataset.id).select('id');if(r.error||!r.data?.length)return toast(friendly(r.error||'Couldn\'t delete it'));
+  if(c){c.chat=(c.chat||[]).filter(m=>m.id!==b.dataset.id);chatDrawn[jid]='';drawChat(jid)}return}
+ if(a==='repnew'||a==='repedit'){if(!c)return;closeSheet();repForm={job:jid,rid:a==='repedit'?b.dataset.id:null};drawReports(jid);scrollTo(0,0);return}
+ if(a==='repcancel'){repForm=null;return drawReports(jid)}
+ const rep=c&&b.dataset.id?(c.reports||[]).find(x=>x.id===b.dataset.id):null;
+ if(a==='repview')return openReport(jid,b.dataset.id);
+ if(a==='repshare'&&rep)return shareText('Daily report - '+c.j.name,repText(c,rep));
+ if(a==='repprint'&&rep)return printReport(c,rep);
+ if(a==='repdel'&&rep){if(tapTwice(b,'Tap again to delete'))return;b.disabled=true;const r=await cloud.from('job_reports').delete().eq('id',rep.id).select('id');b.disabled=false;
+  if(r.error||!r.data?.length)return toast(friendly(r.error||'Couldn\'t delete it'));c.reports=c.reports.filter(x=>x.id!==rep.id);closeSheet();toast('Report deleted');return drawReports(jid)}
+ if(a==='docdel'&&c){const d=(c.docs||[]).find(x=>x.id===b.dataset.id);if(!d)return;if(tapTwice(b,'Sure?'))return;b.disabled=true;
+  const r=await cloud.from('job_docs').delete().eq('id',d.id).select('id');if(r.error||!r.data?.length){b.disabled=false;return toast(friendly(r.error||'Couldn\'t delete it'))}
+  cloud.storage.from('job-docs').remove([d.path]).then(()=>{},()=>{});c.docs=c.docs.filter(x=>x.id!==d.id);toast('Document deleted');return drawDocs(jid)}
+ const pid=h.startsWith('#panel-')?h.slice(7):null,p=pid?panelCache[pid]:null;
+ if(a==='pcell'&&p)return editCircuit(pid,+b.dataset.n);
+ if(a==='pcclear'&&p){const n=+document.getElementById('pcF')?.dataset.n;return saveCircuit(pid,n,null)}
+ if(a==='pnprint'&&p)return panelPrint(p);
+ if(a==='pnshare'&&p)return shareText(p.name,panelText(p));
+ if(a==='pndel'&&p){if(tapTwice(b,'Tap again to delete the panel'))return;b.disabled=true;const r=await cloud.from('panels').delete().eq('id',pid).select('id');
+  if(r.error||!r.data?.length){b.disabled=false;return toast(friendly(r.error||'Only the person who made it, the job lead or a manager can delete it'))}
+  const jc=jobCache[p.job_id];if(jc&&jc.panels)jc.panels=jc.panels.filter(x=>x.id!==pid);delete panelCache[pid];toast('Panel deleted');location.hash='#job-'+p.job_id;return}
+ const sco=h.startsWith('#sched-co-')?h.slice(10):null;
+ if(a==='swk'){schWeek+=(+b.dataset.d||0);return render()}
+ if(a==='schadd'&&sco)return schAddSheet(sco,b.dataset.day);
+ if(a==='schdel'&&sco){if(tapTwice(b,'Remove?'))return;const r=await cloud.from('schedule_entries').delete().eq('id',b.dataset.id).select('id');
+  if(r.error||!r.data?.length)return toast(friendly(r.error||'Couldn\'t remove it'));const S=schCache[sco];if(S)S.ents=S.ents.filter(x=>x.id!==b.dataset.id);return fillSched(sco)}
+ if(a==='schcopy'&&sco){const S=schCache[sco];if(!S)return;b.disabled=true;const ps=addDays(S.s,-7);
+  const {data,error}=await cloud.from('schedule_entries').select('job_id,user_id,day,start_time,note').eq('company_id',sco).gte('day',ymd(ps)).lt('day',ymd(S.s));if(error){b.disabled=false;return toast(friendly(error))}
+  const T=todayStr(),key=x=>x.user_id+'|'+x.day+'|'+(x.job_id||''),have=new Set(S.ents.map(key)),act=new Set(S.jobs.filter(j=>j.status==='active').map(j=>j.id)),mem=new Set((crewCache[sco]?.mem||[]).map(m=>m.user_id));
+  const rows=(data||[]).map(x=>({...x,day:ymd(addDays(dOf(x.day),7))})).filter(x=>x.day>=T&&!have.has(key(x))&&(!x.job_id||act.has(x.job_id))&&(!mem.size||mem.has(x.user_id))).map(x=>({company_id:sco,created_by:me.id,...x}));
+  if(!rows.length){b.disabled=false;return toast('Nothing to copy from last week')}
+  const r=await cloud.from('schedule_entries').insert(rows);b.disabled=false;if(r.error)return toast(friendly(r.error));toast(rows.length+' copied');return loadSched(sco)}
+ const tco=h.startsWith('#tools-co-')?h.slice(10):null,T=tco?toolCache[tco]:null,tool=T&&b.dataset.id?T.tools.find(x=>x.id===b.dataset.id):null;
+ if(a==='ttake'&&tool){const js=T.jobs.filter(j=>j.status==='active');if(!js.length)return takeTool(tco,tool.id,null);
+  return sheet(`<h3>Take ${esc(tool.name)}</h3><p class="note" style="margin-top:0">Which job is it going to?</p>${js.map(j=>`<button class="person rrow" data-v3="ttakej" data-id="${esc(tool.id)}" data-j="${esc(j.id)}"><span class="nm"><b>${esc(j.name)}</b></span>${chevR}</button>`).join('')}
+   <button class="person rrow" data-v3="ttakej" data-id="${esc(tool.id)}" data-j=""><span class="nm"><b>No job</b><small>In the truck, the shop, anywhere else</small></span>${chevR}</button><button class="btn wide" data-close style="margin-top:4px">Cancel</button>`)}
+ if(a==='ttakej'&&tool)return takeTool(tco,tool.id,b.dataset.j||null);
+ if(a==='tret'&&tool){b.disabled=true;const {error}=await cloud.rpc('tool_return',{t:tool.id});b.disabled=false;if(error)return toast(friendly(error));toast('Returned');return loadTools(tco)}
+ if(a==='tdel'&&tool){if(tapTwice(b,'Sure?'))return;b.disabled=true;const r=await cloud.from('tools').delete().eq('id',tool.id).select('id');if(r.error||!r.data?.length){b.disabled=false;return toast(friendly(r.error||'Couldn\'t delete it'))}
+  T.tools=T.tools.filter(x=>x.id!==tool.id);return fillTools(tco)}});
+document.addEventListener('submit',async e=>{const f=e.target,h=location.hash;
+ if(f.id==='chatF'){e.preventDefault();const id=h.slice(5),inp=document.getElementById('chatIn'),body=inp.value.trim().slice(0,1000);if(!body)return;busy(f,true,'Sending…');
+  const {error}=await cloud.from('job_messages').insert({job_id:id,user_id:me.id,body});busy(f,false);
+  if(error)return toast(isNetErr(error)?'No signal. Your message wasn\'t sent.':friendly(error));inp.value='';inp.style.height='';await loadChat(id);scrollTo(0,document.documentElement.scrollHeight);return}
+ if(f.id==='repF'){e.preventDefault();const id=h.slice(5),c=jobCache[id];if(!c||!repForm)return;
+  const fields={work:gv('rpWork').trim().slice(0,4000)||null,problems:gv('rpProb').trim().slice(0,2000)||null,tomorrow:gv('rpNext').trim().slice(0,2000)||null,weather:gv('rpWx').trim().slice(0,60)||null,crew:[...document.querySelectorAll('.rpCrew:checked')].map(x=>x.value)};
+  if(!fields.work&&!fields.problems&&!fields.tomorrow)return toast('Write what got done first.');busy(f,true,'Saving…');
+  const r=repForm.rid?await cloud.from('job_reports').update({...fields,updated_at:new Date().toISOString()}).eq('id',repForm.rid).select('id')
+   :await cloud.from('job_reports').insert({job_id:id,day:gv('rpDay')||todayStr(),author_id:me.id,...fields}).select('id');busy(f,false);
+  if(r.error)return toast(r.error.code==='23505'?'There\'s already a report for that day. Open it from the list to edit it.':isNetErr(r.error)?'No signal. Try again when you\'re back online.':friendly(r.error));
+  if(!r.data?.length)return toast('You can\'t edit this report.');repForm=null;toast('Report saved');await loadReports(id);drawReports(id);return}
+ if(f.id==='panNew'){e.preventDefault();const id=h.slice(5),name=gv('panName').replace(/\s+/g,' ').trim().slice(0,60);if(!name)return toast('Give the panel a name, like LP-2A');busy(f,true,'Adding…');
+  const {data,error}=await cloud.from('panels').insert({job_id:id,name,created_by:me.id}).select('id,job_id,name,location,volts,main,spaces,circuits,created_by,updated_by,updated_at').single();busy(f,false);
+  if(error)return toast(friendly(error));panelCache[data.id]=data;const c=jobCache[id];if(c)c.panels=[...(c.panels||[]),data];location.hash='#panel-'+data.id;return}
+ if(f.id==='pnInfo'){e.preventDefault();const pid=h.slice(7),p=panelCache[pid];if(!p)return;const v={name:gv('pnN').replace(/\s+/g,' ').trim().slice(0,60),location:gv('pnL').trim().slice(0,80)||null,volts:gv('pnV').trim().slice(0,40)||null,main:gv('pnM').trim().slice(0,40)||null,spaces:+gv('pnS')||42};
+  if(!v.name)return toast('Give the panel a name');busy(f,true,'Saving…');const r=await cloud.from('panels').update({...v,updated_by:me.id,updated_at:new Date().toISOString()}).eq('id',pid).select('id');busy(f,false);
+  if(r.error||!r.data?.length)return toast(friendly(r.error||'You can\'t change this panel'));Object.assign(p,v);top.querySelector('h1').textContent=v.name;
+  const lost=(p.circuits||[]).filter(x=>x.n>v.spaces).length;toast(lost?`Saved. ${lost} circuit${lost>1?'s are':' is'} past space ${v.spaces} and hidden.`:'Panel info saved');return fillPanel(pid)}
+ if(f.id==='pcF'){e.preventDefault();const pid=h.slice(7),n=+f.dataset.n,label=gv('pcL').replace(/\s+/g,' ').trim().slice(0,60),amps=+gv('pcA')||null,poles=+gv('pcP')||1;
+  return saveCircuit(pid,n,label||amps||poles>1?{label,amps,poles}:null)}
+ if(f.id==='schF'){e.preventDefault();const co=f.dataset.co,ppl=[...document.querySelectorAll('.scP:checked')].map(x=>x.value),D=gv('scD');if(!ppl.length)return toast('Tick who\'s working');if(!D)return toast('Pick a day');
+  const rows=ppl.map(u=>({company_id:co,job_id:gv('scJ')||null,user_id:u,day:D,start_time:gv('scT')||null,note:gv('scN').trim().slice(0,200)||null,created_by:me.id}));busy(f,true,'Saving…');
+  const r=await cloud.from('schedule_entries').insert(rows);busy(f,false);if(r.error)return toast(friendly(r.error));closeSheet();toast(ppl.length===1?'Scheduled. They get an alert.':ppl.length+' people scheduled. They get an alert.');
+  const s=weekStart(schWeek);if(D<ymd(s)||D>=ymd(addDays(s,7)))schWeek=Math.floor(Math.round((dOf(D)-weekStart(0))/864e5)/7);return render()}
+ if(f.id==='toolNew'){e.preventDefault();const co=f.dataset.co,name=gv('toolName').replace(/\s+/g,' ').trim().slice(0,80);if(!name)return toast('Type the tool\'s name');busy(f,true,'Adding…');
+  const {error}=await cloud.from('tools').insert({company_id:co,name});busy(f,false);if(error)return toast(friendly(error));toast(name+' added');return loadTools(co)}});
 badge();render();
 }
 </script>
