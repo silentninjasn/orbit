@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Job progress</title>
+<style>
+:root{--ink:#16181b;--mute:#5d646d;--line:#e3e6ea;--bg:#f5f6f8;--card:#fff;--acc:#e8590c;--ok:#1f7a3a;--warn:#9a6700;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+header{border-bottom:3px solid var(--acc);padding-bottom:14px;margin-bottom:18px}
+header small{color:var(--mute);font-weight:600;letter-spacing:.3px;text-transform:uppercase;font-size:12px}
+h1{font-size:26px;line-height:1.2;margin:4px 0}h2{font-size:18px;margin:26px 0 10px}
+.sub{color:var(--mute);margin:0}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.b{font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:#eef0f3;color:var(--mute);white-space:nowrap}
+.b.ok{background:#e3f4e8;color:var(--ok)}.b.warn{background:#fdf2d6;color:var(--warn)}.b.bad{background:#fde7e5;color:var(--bad)}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ph figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#ddd;cursor:zoom-in}
+.ph figcaption{font-size:13px;color:var(--mute);padding:6px 8px;overflow-wrap:anywhere}
+.bar{height:8px;background:#e9ecef;border-radius:99px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--ok)}
+ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0;overflow-wrap:anywhere}
+.note{color:var(--mute);font-size:14px}.empty{text-align:center;padding:40px 10px;color:var(--mute)}
+footer{margin-top:36px;color:var(--mute);font-size:13px;text-align:center}
+.big{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:12px;z-index:9}
+.big img{max-width:100%;max-height:100%;border-radius:6px}
+@media print{.ph img{cursor:default}body{background:#fff}}
+</style></head><body><div class="wrap" id="app"><p class="note">Loading…</p></div>
+<script>
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app'),t=new URLSearchParams(location.search).get('t')||'';
+const dLbl=s=>s?new Date(s.length===10?s+'T12:00:00':s).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',year:'numeric'}):'';
+const money=v=>v==null?'':'$'+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const RES={pending:['Scheduled',''],pass:['Passed','ok'],partial:['Partly passed','warn'],fail:['Needs corrections','bad']};
+fetch('https://nzczfbbxtqgitbyspcsf.supabase.co/functions/v1/jobwire-report?t='+encodeURIComponent(t)).then(r=>r.json()).then(d=>{
+ if(d.error){app.innerHTML=`<div class="empty"><h1>Job progress</h1><p>${E(d.error)}</p></div>`;return}
+ document.title=d.job.name+' · '+d.company;
+ let h=`<header><small>${E(d.company)}</small><h1>${E(d.job.name)}</h1>${d.job.address?`<p class="sub">${E(d.job.address)}</p>`:''}<p class="sub">${d.job.status==='done'?'<b>Finished</b> · ':''}Updated ${E(dLbl(d.at))}</p></header>`;
+ const P=d.punch||[];if(P.length){const done=P.filter(x=>x.status==='done').length,open=P.filter(x=>x.status!=='done'),areas=[...new Set(open.map(x=>x.area||'General'))];
+  h+=`<h2>Punch list</h2><div class="card"><div class="row"><b>${done} of ${P.length} done</b><span class="b ${done===P.length?'ok':''}">${Math.round(done/P.length*100)}%</span></div><div class="bar"><i style="width:${done/P.length*100}%"></i></div>`
+   +(open.length?areas.map(a=>`<p style="margin:10px 0 0"><b>${E(a)}</b></p><ul>${open.filter(x=>(x.area||'General')===a).map(x=>`<li>${E(x.text)}</li>`).join('')}</ul>`).join(''):'<p class="note">Everything on the punch list is done.</p>')+'</div>'}
+ const I=d.inspections||[];if(I.length)h+='<h2>Inspections</h2>'+I.map(i=>{const [l,c]=RES[i.result]||RES.pending;return `<div class="card row"><span><b>${E(i.kind)}</b><br><span class="note">${E(i.on_day?dLbl(i.on_day):'Date to be set')}</span></span><span class="b ${c}">${l}</span></div>`}).join('');
+ const C=d.changes||[];if(C.length)h+='<h2>Approved change orders</h2>'+C.map(c=>`<div class="card row"><span><b>#${E(c.number)} ${E(c.title)}</b><br><span class="note">Signed by ${E(c.customer_name)} · ${E(dLbl(c.signed_at))}</span></span>${c.amount!=null?`<b>${money(c.amount)}</b>`:''}</div>`).join('')
+  +(C.some(c=>c.amount!=null)?`<p class="note" style="text-align:right">Total approved: <b>${money(C.reduce((a,c)=>a+(+c.amount||0),0))}</b></p>`:'');
+ const F=d.photos||[];if(F.length)h+=`<h2>Progress photos (${F.length})</h2><div class="ph">${F.map(p=>`<figure><img src="${E(p.url)}" alt="${E(p.caption||'Job photo')}" loading="lazy"><figcaption>${p.caption?E(p.caption)+' · ':''}${E(dLbl(p.at))}</figcaption></figure>`).join('')}</div>`;
+ if(!P.length&&!I.length&&!C.length&&!F.length)h+='<div class="empty"><p>Nothing to show yet. Check back as the work moves along.</p></div>';
+ app.innerHTML=h+'<footer>Shared by your contractor with JobWire. This page is read-only.</footer>';
+}).catch(()=>{app.innerHTML='<div class="empty"><h1>Job progress</h1><p>Couldn\'t load this page. Check your connection and try again.</p></div>'});
+document.addEventListener('click',e=>{const i=e.target.closest('.ph img');if(i){const d=document.createElement('div');d.className='big';d.innerHTML=`<img src="${E(i.src)}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d)}});
+</script></body></html>
