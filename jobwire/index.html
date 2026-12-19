@@ -279,6 +279,10 @@ input.big{width:24px;height:24px;flex:none;margin-left:auto}
 #printArea .sigprint{max-width:320px;max-height:140px;border-bottom:1px solid #000}#printArea figure{margin:0}#printArea .pgrid img{width:100%}
 .x.cam svg{width:20px;height:20px}.lpthumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lpth{width:64px;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--line);padding:0;background:var(--card);cursor:pointer;display:block;flex:none}.lpth img{width:100%;height:100%;object-fit:cover;display:block}.lpthumbs.big .lpth{width:84px;height:84px}.lpthumbs.big{margin:0 0 8px}.lpadd{display:inline-flex;align-items:center;justify-content:center;gap:8px}.lpadd svg{width:18px;height:18px}.spic{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.spic img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}.spicf{flex:1;min-width:0;display:grid;gap:6px}.spicf select,.spicf input{width:100%;box-sizing:border-box;font:16px Geist,system-ui;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:42px}
 .li{flex-wrap:wrap}.li .nm{flex:1 1 150px;min-width:0}.li .qty{margin-left:auto}.jtabs{flex-wrap:wrap;overflow:visible}.jtab{flex:1 1 auto}
+.findr mark{background:rgba(255,140,0,.28);color:inherit;border-radius:3px;padding:0 1px}.findr .nm small{overflow-wrap:anywhere}
+.findall{display:flex;align-items:center;gap:8px;margin-top:14px;text-decoration:none;justify-content:center;text-align:center}.findall svg{width:18px;height:18px;flex:none}
+.democard,.demobar{border:1px dashed var(--acc);border-radius:14px;padding:12px 14px;margin:12px 0;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.democard>span,.demobar>span{font-size:14px;opacity:.8}.democard>.btn,.demobar>.btn,.demobar>.btns{align-self:flex-start}
 @media(max-width:380px){.person{flex-wrap:wrap}.person .acts{flex:1 0 100%;justify-content:stretch}.person .acts .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.chev,.toast{transition:none}}
 </style>
@@ -722,16 +726,17 @@ const wireRef=`<div class="ref"><h3>Color code</h3><div class="scroll"><table><t
 const view=document.getElementById('view'),top=document.getElementById('top'),qIn=document.getElementById('q'),sb=document.getElementById('searchBox');
 const boltSvg='<svg class="bolt" viewBox="0 0 64 64">'+D.bolt()+'</svg>';
 function render(){const h=location.hash.slice(1),q=qIn.value.trim().toLowerCase();
- const crewish=h==='crew'||h.startsWith('co-')||h.startsWith('job-')||h==='hours'||h.startsWith('hours-co-')||h.startsWith('sched-co-')||h.startsWith('tools-co-')||h.startsWith('panel-')||h.startsWith('jobchat-')||h.startsWith('jobreport-')||h.startsWith('jobinsp-')||h.startsWith('jobchg-')||h.startsWith('jobmat-')||h.startsWith('certs-co-'),clK=h.startsWith('cl-')?(clCache[h.slice(3)]?.l.kind||''):h.startsWith('send-')?h.slice(5):'',isList=h==='list'||clK==='material',isTodo=h==='todo'||clK==='todo',clish=h.startsWith('cl-')||h.startsWith('send-');
- document.getElementById('tabList').classList.toggle('on',isList);document.getElementById('tabTodo').classList.toggle('on',isTodo);document.getElementById('tabCrew').classList.toggle('on',crewish);document.getElementById('tabCat').classList.toggle('on',!isList&&!isTodo&&!clish&&!crewish&&h!=='account'&&h!=='alerts');
- sb.hidden=h==='list'||h==='todo'||crewish||clish||h==='account'||h==='alerts'||h==='calc'||h.startsWith('calc-');
- if(!cloud&&(h==='account'||crewish||clish||h==='alerts')){location.replace('#');return}
+ const crewish=h==='crew'||h.startsWith('co-')||h.startsWith('job-')||h==='hours'||h.startsWith('hours-co-')||h.startsWith('sched-co-')||h.startsWith('tools-co-')||h.startsWith('panel-')||h.startsWith('jobchat-')||h.startsWith('jobreport-')||h.startsWith('jobinsp-')||h.startsWith('jobchg-')||h.startsWith('jobmat-')||h.startsWith('jobfiles-')||h.startsWith('certs-co-'),clK=h.startsWith('cl-')?(clCache[h.slice(3)]?.l.kind||''):h.startsWith('send-')?h.slice(5):'',isList=h==='list'||clK==='material',isTodo=h==='todo'||clK==='todo',clish=h.startsWith('cl-')||h.startsWith('send-');
+ document.getElementById('tabList').classList.toggle('on',isList);document.getElementById('tabTodo').classList.toggle('on',isTodo);document.getElementById('tabCrew').classList.toggle('on',crewish);document.getElementById('tabCat').classList.toggle('on',!isList&&!isTodo&&!clish&&!crewish&&h!=='account'&&h!=='alerts'&&h!=='find');
+ sb.hidden=h==='list'||h==='todo'||crewish||clish||h==='account'||h==='alerts'||h==='find'||h==='calc'||h.startsWith('calc-');
+ if(!cloud&&(h==='account'||crewish||clish||h==='alerts'||h==='find')){location.replace('#');return}
  if(gate())return;
  if(h==='account')return renderAccount();
  if(h==='alerts')return renderAlerts();
+ if(h==='find')return renderFind();
  if(h==='hours')return renderHours();
  if(h.startsWith('hours-co-'))return renderCoHours(h.slice(9));
- if(/^job(chat|report|insp|chg|mat)-/.test(h)){const i=h.indexOf('-'),jid=h.slice(i+1);jobTab[jid]={jobchat:'chat',jobreport:'reports',jobinsp:'insp',jobchg:'chg',jobmat:'mat'}[h.slice(0,i)];location.replace('#job-'+jid);return}
+ if(/^job(chat|report|insp|chg|mat|files)-/.test(h)){const i=h.indexOf('-'),jid=h.slice(i+1);jobTab[jid]={jobchat:'chat',jobreport:'reports',jobinsp:'insp',jobchg:'chg',jobmat:'mat',jobfiles:'files'}[h.slice(0,i)];location.replace('#job-'+jid);return}
  if(h.startsWith('certs-co-'))return renderCerts(h.slice(9));
  if(h.startsWith('sched-co-'))return renderSched(h.slice(9));
  if(h.startsWith('tools-co-'))return renderTools(h.slice(9));
@@ -765,7 +770,7 @@ function renderSearch(q){top.innerHTML=boltSvg+'<h1>JobWire</h1>';
  const hits=[];CATS.forEach(c=>c.parts.forEach(pt=>{const names=allAka(pt);const hay=clean([nm(pt),pt.name,pt.desc,pt.grp,c.name,pt.sizes.join(' '),names.join(' ')].join(' '));
   if(words.every(w=>hay.includes(w))){const inName=words.every(w=>clean(nm(pt)+' '+pt.name).includes(w));const hit=inName?null:names.find(a=>words.some(w=>clean(a).includes(w)));hits.push([pt,hit,inName?0:hit?1:2])}}));
  hits.sort((a,b)=>a[2]-b[2]);
- view.innerHTML=`<p class="sub">${hits.length} match${hits.length===1?'':'es'} for “${esc(q)}”</p>`+(hits.length?hits.map(([pt,hit])=>`<div class="grp">${esc(pt.cat.name)} · ${esc(pt.grp)}</div>`+partCard(pt,hits.length<=3,hit)).join(''):`<div class="empty"><b>Nothing found</b>Try fewer words, like “LB” or “strap”. You can add your own names to any part with “Edit”.</div>`)}
+ view.innerHTML=`<p class="sub">${hits.length} match${hits.length===1?'':'es'} for “${esc(q)}”</p>`+(hits.length?hits.map(([pt,hit])=>`<div class="grp">${esc(pt.cat.name)} · ${esc(pt.grp)}</div>`+partCard(pt,hits.length<=3,hit)).join(''):`<div class="empty"><b>Nothing found</b>Try fewer words, like “LB” or “strap”. You can add your own names to any part with “Edit”.</div>`)+(cloud&&me&&q.trim().length>=2?`<a class="btn findall" href="#find" data-findq="${esc(q.trim())}">${findSvg}<span>Search jobs, chat and lists for “<span class="notr">${esc(q.trim())}</span>”</span></a>`:'')}
 let confirmClear=false;
 function renderList(){top.innerHTML=boltSvg+'<h1>My List</h1>'+acctBtn();
  const keys=Object.keys(st.items).filter(k=>PART[k.split('|')[0]]);
@@ -829,7 +834,7 @@ const personSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const backSvg='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 5-7 7 7 7"/></svg>';
 const initial=s=>esc(((s||'?').trim()[0]||'?').toUpperCase());
 function acctBtn(){if(!cloud)return '';const n=me?alerts.filter(a=>!a.read_at).length:0;
- return `${me?`<button class="bell" data-go="#alerts" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><i${n?'':' hidden'}>${n>9?'9+':n}</i></button>`:''}<button class="acct${me?' in':''}" id="acctBtn" aria-label="${me?'Your account':'Sign in'}">${me&&myProfile?initial(myProfile.display_name):personSvg}</button>`}
+ return `${me?`<button class="bell" data-go="#find" aria-label="Search everything">${findSvg}</button><button class="bell" data-go="#alerts" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><i${n?'':' hidden'}>${n>9?'9+':n}</i></button>`:''}<button class="acct${me?' in':''}" id="acctBtn" aria-label="${me?'Your account':'Sign in'}">${me&&myProfile?initial(myProfile.display_name):personSvg}</button>`}
 const backTop=(label,title,href)=>`<button class="back" data-go="${esc(href)}">${backSvg}${esc(label)}</button><h1>${esc(title)}</h1>`;
 document.getElementById('top').addEventListener('click',e=>{
  if(e.target.closest('#acctBtn')){location.hash='#account';return}
@@ -917,8 +922,8 @@ async function loadInvites(){if(!cloud||!me)return;
  if(myProfile)await cloud.rpc('claim_email_invites').then(()=>{},()=>{});
  const {data,error}=await cloud.from('company_invites').select('id,company_id,invited_by,created_at,companies(name)').eq('user_id',me.id).order('created_at',{ascending:false});
  if(error)return;invites=(data||[]).filter(i=>i.companies);await profilesFor(invites.map(i=>i.invited_by));badge();if(location.hash==='#crew')fillCrew()}
-async function loadCompanies(){const {data,error}=await cloud.from('company_members').select('role,companies(id,name,owner_id,time_clock,off_features)').eq('user_id',me.id);
- if(error)return;companies=(data||[]).filter(r=>r.companies).map(r=>({id:r.companies.id,name:r.companies.name,owner:r.companies.owner_id,role:r.role,clock:r.companies.time_clock!==false,off:r.companies.off_features||[]})).sort((a,b)=>a.name.localeCompare(b.name));
+async function loadCompanies(){const {data,error}=await cloud.from('company_members').select('role,companies(id,name,owner_id,time_clock,off_features,is_demo)').eq('user_id',me.id);
+ if(error)return;companies=(data||[]).filter(r=>r.companies).map(r=>({id:r.companies.id,name:r.companies.name,owner:r.companies.owner_id,role:r.role,clock:r.companies.time_clock!==false,off:r.companies.off_features||[],demo:!!r.companies.is_demo})).sort((a,b)=>a.name.localeCompare(b.name));
  if(companies.length){const {data:m}=await cloud.from('company_members').select('company_id').in('company_id',companies.map(c=>c.id));companies.forEach(c=>c.count=(m||[]).filter(x=>x.company_id===c.id).length)}}
 const adminCos=()=>companies.filter(c=>c.role!=='member');
 function signedOutCrew(){view.innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/></svg>
@@ -961,7 +966,7 @@ async function searchPeople(q,outId,coId){const out=document.getElementById(outI
 
 /* ---------- one company ---------- */
 const crewCache={};
-async function loadCompany(id){const {data:co,error:coErr}=await cloud.from('companies').select('id,name,owner_id,join_code,time_clock,off_features,tz').eq('id',id).maybeSingle();if(coErr)throw coErr;if(!co)return null;
+async function loadCompany(id){const {data:co,error:coErr}=await cloud.from('companies').select('id,name,owner_id,join_code,time_clock,off_features,tz,is_demo').eq('id',id).maybeSingle();if(coErr)throw coErr;if(!co)return null;
  const {data:mem}=await cloud.from('company_members').select('user_id,role,joined_at,job_title,can_set_titles').eq('company_id',id);
  const mine=(mem||[]).find(m=>m.user_id===me.id);if(!mine)return null;
  const isAdmin=mine.role!=='member',canTitle=isAdmin||!!mine.can_set_titles;let pend=[],pendEmail=[];
@@ -2325,6 +2330,69 @@ async function uploadSendPics(listId,itemRows){if(!sendPics.length)return 0;cons
  for(const p of sendPics){try{await uploadListPhoto(listId,p.file,p.line===''?null:byPos[+p.line]||null,p.cap.trim()||null)}catch(_){fail++}URL.revokeObjectURL(p.url)}
  sendPics=[];return fail}
 
+/* ================= search everything + demo company ================= */
+const findSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+const FIND_KINDS=[['job','Jobs'],['person','People'],['list','Lists'],['chat','Job chat'],['material','Materials'],['panel','Panels'],['insp','Inspections'],['change','Change orders'],['report','Daily reports'],['doc','Documents'],['photo','Photos'],['tool','Tools'],['cert','Certifications']];
+let findQ='',findT=null,findSeq=0,findRes=null;
+const hlFind=(s,q)=>{s=String(s||'');if(!q)return esc(s);const i=s.toLowerCase().indexOf(q.toLowerCase());return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
+function renderFind(){top.innerHTML=boltSvg+'<h1>Search</h1>'+acctBtn();
+ if(!authReady){view.innerHTML='<p class="sub">Loading…</p>';return}
+ if(!me){view.innerHTML='<div class="empty"><b>Sign in to search your jobs</b>Search finds jobs, chat, lists, panels, tools and people in your companies.<br><br><a class="btn pri" href="#account" style="display:inline-flex;text-decoration:none">Sign in or create account</a></div>';return}
+ view.innerHTML=`<input class="pplq" id="findQ" type="search" enterkeyhint="search" placeholder="Jobs, chat, lists, panels, tools…" autocomplete="off" maxlength="60" value="${esc(findQ)}" aria-label="Search everything"><div id="findRes" style="margin-top:10px"></div>`;
+ const i=document.getElementById('findQ');try{i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}catch(_){}
+ drawFind();if(findQ.trim().length>=2&&!findRes)runFind()}
+function drawFind(){const el=document.getElementById('findRes');if(!el)return;const q=findQ.trim();
+ if(q.length<2){el.innerHTML='<p class="note">Type 2 or more letters. Search looks in job names and addresses, chat, lists, materials, panels, inspections, change orders, daily reports, files, tools, certifications and people.</p>';return}
+ if(!findRes){el.innerHTML='<p class="sub">Searching…</p>';return}
+ if(findRes.error){el.innerHTML=offlineHtml;return}
+ const R=findRes.rows.filter(r=>r.kind!=='person'||r.id!==me.id);
+ if(!R.length){el.innerHTML=`<div class="empty"><b>Nothing found</b>Nothing in your jobs matches “${esc(q)}”. Try fewer letters.</div>`;return}
+ const many=companies.length>1,coName=id=>companies.find(c=>c.id===id)?.name||'';
+ el.innerHTML=`<p class="sub">${R.length} result${R.length===1?'':'s'}</p>`+FIND_KINDS.map(([k,lab])=>{const rs=R.filter(r=>r.kind===k);if(!rs.length)return '';
+  return `<div class="grp">${lab}</div>`+rs.map(r=>{const sub=[r.snippet,many?coName(r.company):''].filter(Boolean);
+   return `<a class="person findr" href="${esc(r.link)}"><span class="av${k==='person'?'':' co'}">${k==='person'?initial(r.title):FIND_IC[k]||findSvg}</span><span class="nm notr"><b>${hlFind(r.title,q)}</b>${sub.length?`<small>${sub.map(s=>hlFind(s,q)).join(' · ')}</small>`:''}</span>${chevR}</a>`}).join('')}).join('')}
+const FIND_IC={job:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg>',
+ list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 7 2 2 3-3M4 15l2 2 3-3M12 8h8M12 16h8"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ material:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
+ panel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h6M9 11h6M9 15h6"/></svg>',
+ insp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="m9 14 2 2 4-4"/></svg>',
+ change:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 17c2-3 3 1 5-2"/></svg>',
+ report:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M8 12h8M8 16h5"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>',
+ photo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg>',
+ tool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0 5 5L12 19l-3 1 1-3z"/><path d="M4 4l5 5"/></svg>',
+ cert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="m9 13-1 8 4-2 4 2-1-8"/></svg>'};
+async function runFind(){const q=findQ.trim(),seq=++findSeq;if(q.length<2){findRes=null;return drawFind()}
+ try{const {data,error}=await cloud.rpc('search_all',{q});if(seq!==findSeq)return;findRes=error?{error}:{rows:data||[]}}
+ catch(e){if(seq!==findSeq)return;findRes={error:e}}
+ if(location.hash==='#find')drawFind()}
+document.addEventListener('input',e=>{if(e.target.id!=='findQ')return;findQ=e.target.value;findRes=null;clearTimeout(findT);
+ if(findQ.trim().length<2){findSeq++;return drawFind()}drawFind();findT=setTimeout(runFind,300)});
+document.addEventListener('keydown',e=>{if(e.target.id==='findQ'&&e.key==='Enter'){e.preventDefault();clearTimeout(findT);e.target.blur();runFind()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-findq]');if(!a)return;findQ=a.dataset.findq;findRes=null;qIn.value=''});
+
+/* demo company: sample people and jobs to look around with */
+let demoBusy=false,demoAsk=false;
+const demoCo=()=>companies.find(c=>c.demo);
+function demoCardHtml(){if(demoCo())return '';
+ return `<div class="democard"><b>Try a demo company</b><span>Look around with sample jobs, crew, chat, a panel, tools and more. It's only on your account and sends no alerts. Delete it any time.</span><button class="btn pri" data-demo="make"${demoBusy?' disabled':''}>${demoBusy?'Setting up…':'Make a demo company'}</button></div>`}
+function demoBarHtml(id){const c=crewCache[id];if(!c||!c.co.is_demo)return '';
+ return `<div class="demobar"><b>Demo company</b><span>The people and jobs here are samples. Nothing here alerts anyone. Try anything.</span>${c.isOwner?(demoAsk?`<div class="btns"><button class="btn warn sm" data-demo="del" data-co="${esc(id)}">Yes, delete demo</button><button class="btn sm" data-demo="keep">Keep</button></div>`:`<button class="btn sm" data-demo="ask">Delete demo…</button>`):''}</div>`}
+{const _fc=fillCompany;fillCompany=function(id){_fc(id);const jb=document.getElementById('coJobs');if(!jb)return;
+ let bar=document.getElementById('demoBar');const h=demoBarHtml(id);
+ if(!h){if(bar)bar.remove();return}
+ if(!bar){bar=document.createElement('div');bar.id='demoBar';jb.parentNode.insertBefore(bar,jb)}bar.innerHTML=h}}
+{const _fcr=fillCrew;fillCrew=function(){_fcr();const cos=document.getElementById('crCos');if(!cos||location.hash!=='#crew')return;
+ cos.querySelectorAll('a.person').forEach(a=>{const id=a.getAttribute('href').slice(4),c=companies.find(x=>x.id===id);if(c&&c.demo&&!a.querySelector('.dtag')){const b=a.querySelector('.nm b');if(b)b.insertAdjacentHTML('beforeend','<span class="role dtag">demo</span>')}});
+ let d=document.getElementById('crDemo');if(!d){d=document.createElement('div');d.id='crDemo';cos.after(d)}d.innerHTML=demoCardHtml()}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-demo]');if(!b)return;e.preventDefault();const k=b.dataset.demo;
+ if(k==='ask'||k==='keep'){demoAsk=k==='ask';return fillCompany(location.hash.slice(4))}
+ if(k==='make'){if(demoBusy)return;demoBusy=true;fillCrew();
+  try{const {data,error}=await cloud.rpc('make_demo_company');if(error)throw error;await loadCompanies();demoBusy=false;location.hash='#co-'+data;toast('Demo company ready')}
+  catch(err){demoBusy=false;fillCrew();toast(friendly(err))}return}
+ if(k==='del'){const co=b.dataset.co;b.disabled=true;demoAsk=false;
+  const x=document.createElement('button');x.hidden=true;x.dataset.c='delco';x.dataset.co=co;view.appendChild(x);x.click();x.remove()}});
 /* ================= Español: personal setting, translates the app's own text on screen ================= */
 const LANG=(()=>{try{return localStorage.getItem('jobwire-lang')||'en'}catch(_){return 'en'}})();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;e.preventDefault();if(b.dataset.lang===LANG)return;try{localStorage.setItem('jobwire-lang',b.dataset.lang)}catch(_){}location.reload()});
@@ -2367,8 +2435,17 @@ const ES={
 /* job titles */
 "Master Electrician":"Electricista maestro","Superintendent":"Superintendente","Project Manager":"Gerente de proyecto","Assistant Project Manager":"Gerente de proyecto asistente","General Foreman":"Mayordomo general","Foreman":"Mayordomo","Lead Electrician":"Electricista líder","Journeyman Electrician":"Electricista oficial","Apprentice - 1st Year":"Aprendiz - 1er año","Apprentice - 2nd Year":"Aprendiz - 2º año","Apprentice - 3rd Year":"Aprendiz - 3er año","Apprentice - 4th Year":"Aprendiz - 4º año","Apprentice - 5th Year":"Aprendiz - 5º año","Electrician Helper":"Ayudante de electricista","Service Technician":"Técnico de servicio","Low Voltage Technician":"Técnico de bajo voltaje","Controls Technician":"Técnico de controles","Fire Alarm Technician":"Técnico de alarmas contra incendio","Solar Installer":"Instalador solar","Lineman":"Liniero","Estimator":"Estimador","Office Manager":"Gerente de oficina","Dispatcher":"Despachador","Safety Manager":"Gerente de seguridad","Purchasing":"Compras","Pictures":"Fotos","Add pictures":"Agregar fotos","Add picture":"Agregar foto","Pictures (optional)":"Fotos (opcional)","Show the crew what to do. Pick which task each picture goes with.":"Muéstrale al equipo qué hacer. Elige con qué tarea va cada foto.","Whole checklist":"Toda la checklist","Which task it goes with":"Con qué tarea va","Remove picture":"Quitar foto","Add a picture to this task":"Agregar una foto a esta tarea","Open picture":"Abrir foto","Picture added":"Foto agregada","Picture deleted":"Foto borrada","Delete picture":"Borrar foto","Sending pictures…":"Enviando fotos…","Up to 10 pictures":"Hasta 10 fotos","Goes with:":"Va con:","e.g. Mount it 48 in to the top":"ej. Móntalo a 48 pulg hasta arriba","None yet.":"Ninguna todavía.","Ordered, not here yet":"Pedido, no ha llegado","On site":"En la obra","(1/4\" per inch of depth)":"(1/4\" por pulgada de profundidad)","(250%, next size up allowed)":"(250%, se permite el tamaño siguiente)","* Breaker no bigger than 15 A on #14, 20 A on #12, 30 A on #10 (NEC 240.4(D)).":"* Breaker no mayor de 15 A en #14, 20 A en #12, 30 A en #10 (NEC 240.4(D)).",", outer bends":", dobleces exteriores",", secondary":", secundario","75°C (marked on breaker and device)":"75°C (marcado en el breaker y el dispositivo)","Amps (A)":"Amperes (A)","Amps = kVA × 1000 ÷ (volts × 1.732). Check NEC 450.3(B) and 240.21(C) for the protection your setup allows.":"Amperes = kVA × 1000 ÷ (voltios × 1.732). Revisa NEC 450.3(B) y 240.21(C) para la protección que permite tu instalación.","Before derating for more than 3 current-carrying wires in a pipe or hot locations like rooftops.":"Antes de ajustar por más de 3 conductores con corriente en un tubo o lugares calientes como azoteas.","Box volume in cu in (stamped inside the box)":"Volumen de la caja en pulg³ (marcado dentro de la caja)","Center mark = distance to the center of the obstruction + the shrink. Outer marks go 2-1/2 × the height each side.":"Marca central = distancia al centro del obstáculo + el encogimiento. Las marcas exteriores van a 2-1/2 × la altura de cada lado.","Continuous load (3 hours or more), size at 125%":"Carga continua (3 horas o más), calcular al 125%","Copper THHN / THWN-2":"Cobre THHN / THWN-2","Devices (switch, outlet)":"Dispositivos (apagador, contacto)","Full-load amps, NEC Table 430.250":"Amperes a plena carga, NEC Tabla 430.250","Length one way (ft)":"Longitud de ida (pies)","Load (amps)":"Carga (amperes)","Or size it from a load: amps on the secondary (optional)":"O calcúlalo por la carga: amperes en el secundario (opcional)","Other (type the cu in)":"Otra (escribe las pulg³)","Size (kVA)":"Tamaño (kVA)","Size the overloads from the nameplate amps, not this table (usually 115 to 125%). Check 430.52 for other breaker and fuse types.":"Calcula los overloads con los amperes de la placa, no con esta tabla (normalmente 115 a 125%). Revisa 430.52 para otros tipos de breaker y fusible.","Smallest copper wire under 3%:":"Cable de cobre más chico abajo del 3%:","Three-phase (volts, amps and watts)":"Trifásico (voltios, amperes y watts)","V = I × R · P = V × I. Worked out from the two you changed last.":"V = I × R · P = V × I. Se calcula con los dos que cambiaste al último.","Volts (V)":"Voltios (V)","Wires (THHN / THWN-2), size and how many":"Cables (THHN / THWN-2), calibre y cuántos","Wires that end or splice in the box, by size (a wire that passes straight through counts once)":"Cables que terminan o se empalman en la caja, por calibre (un cable que pasa derecho cuenta una vez)","at 60°C":"a 60°C","at 75°C":"a 75°C","between the two 30° bends (depth × 2)":"entre los dos dobleces de 30° (profundidad × 2)","drop ·":"caída ·","drop":"caída","each · shrink":"cada uno · encogimiento","· the box has":"· la caja tiene","good for":"aguanta"
 };
+for(const [k,v] of Object.entries({"Search":"Buscar","Search everything":"Buscar todo","Jobs, chat, lists, panels, tools…":"Trabajos, chat, listas, tableros, herramientas…",
+ "Type 2 or more letters. Search looks in job names and addresses, chat, lists, materials, panels, inspections, change orders, daily reports, files, tools, certifications and people.":"Escribe 2 letras o más. La búsqueda revisa nombres y direcciones de trabajos, chat, listas, materiales, tableros, inspecciones, órdenes de cambio, reportes diarios, archivos, herramientas, certificaciones y personas.",
+ "Searching…":"Buscando…","Nothing found":"No se encontró nada","Jobs":"Trabajos","People":"Personas","Lists":"Listas","Job chat":"Chat del trabajo","Materials":"Materiales","Panels":"Tableros","Inspections":"Inspecciones","Change orders":"Órdenes de cambio","Daily reports":"Reportes diarios","Documents":"Documentos","Photos":"Fotos","Tools":"Herramientas","Certifications":"Certificaciones",
+ "Sign in to search your jobs":"Inicia sesión para buscar en tus trabajos","Search finds jobs, chat, lists, panels, tools and people in your companies.":"La búsqueda encuentra trabajos, chat, listas, tableros, herramientas y personas de tus compañías.",
+ "Search jobs, chat and lists for “":"Buscar en trabajos, chat y listas “",
+ "Try a demo company":"Prueba una compañía de demostración","Look around with sample jobs, crew, chat, a panel, tools and more. It's only on your account and sends no alerts. Delete it any time.":"Explora con trabajos, cuadrilla, chat, un tablero, herramientas y más de ejemplo. Solo está en tu cuenta y no manda alertas. Bórrala cuando quieras.",
+ "Make a demo company":"Crear compañía de demostración","Setting up…":"Preparando…","Demo company":"Compañía de demostración","The people and jobs here are samples. Nothing here alerts anyone. Try anything.":"Las personas y trabajos aquí son ejemplos. Nada aquí le manda alertas a nadie. Prueba lo que quieras.",
+ "Delete demo…":"Borrar demostración…","Yes, delete demo":"Sí, borrar demostración","Keep":"Conservar","Demo company ready":"Compañía de demostración lista","demo":"demo"}))if(!(k in ES))ES[k]=v;
 const ESF=k=>ES[k]||k;
 const ESR=[
+ [/^(\d+) results?$/,(m,n)=>n+(n==='1'?' resultado':' resultados')],[/^Nothing in your jobs matches “(.+)”\. Try fewer letters\.$/,'Nada en tus trabajos coincide con “$1”. Prueba con menos letras.'],
  [/^(\d+) parts\. Tap a part to see sizes and add to your list\.$/,'$1 piezas. Toca una pieza para ver tamaños y agregarla a tu lista.'],
  [/^(\d+) parts$/,'$1 piezas'],[/^(\d+) lines?$/,(m,n)=>n+(n==='1'?' línea':' líneas')],[/^(\d+) open$/,'$1 pendientes'],[/^(\d+) on list$/,'$1 en la lista'],
  [/^(\d+) (person|people) in (.+)$/,(m,n,p,c)=>n+(n==='1'?' persona en ':' personas en ')+c],[/^(\d+) (person|people)$/,(m,n)=>n+(n==='1'?' persona':' personas')],[/^you're the owner$/,'eres el dueño'],
