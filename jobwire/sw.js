@@ -1,5 +1,5 @@
 /* JobWire service worker: opens with no signal, and shows phone alerts. */
-const V = 'jobwire-v2-1';
+const V = 'jobwire-v2-2';
 const SHELL = ['./', './manifest.json', '../icons/jobwire.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js'];
 
