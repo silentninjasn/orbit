@@ -1,11 +1,20 @@
 [
-  {
-    "slug": "jobwire",
-    "name": "JobWire",
-    "summary": "Material lists and to-dos for electrical crews.",
-    "description": "Find any electrical part by what people on the job call it, build a material list with sizes and quantities, copy it into a text or email, and keep a to-do list for the job.",
-    "url": "https://silentninjasn.github.io/orbit/jobwire/",
-    "icon": "icons/jobwire.png",
-    "tag": "Work"
-  }
+    {
+        "slug":  "jobwire",
+        "name":  "JobWire",
+        "summary":  "Material lists and to-dos for electrical crews.",
+        "description":  "Find any electrical part by what people on the job call it, build a material list with sizes and quantities, copy it into a text or email, and keep a to-do list for the job.",
+        "url":  "https://silentninjasn.github.io/orbit/jobwire/",
+        "icon":  "icons/jobwire.png",
+        "tag":  "Work"
+    },
+    {
+        "slug":  "budget",
+        "name":  "Silent Budgeting",
+        "summary":  "See what you take home after taxes, and what is left after your bills.",
+        "description":  "Put in your pay per hour, your hours and how much tax comes out, and it does the math: take-home per hour, paycheck, month and year. Add your bills if you want to see what is left over, or just use the calculator. Everything stays on your phone.",
+        "url":  "https://silentninjasn.github.io/orbit/budget/",
+        "icon":  "icons/budget.png",
+        "tag":  "Money"
+    }
 ]
