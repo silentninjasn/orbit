@@ -1,0 +1,14 @@
+{
+  "name": "Silent Budgeting",
+  "short_name": "Budgeting",
+  "description": "See what you take home after taxes, and what's left after your bills.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1311",
+  "theme_color": "#0e1311",
+  "icons": [
+    { "src": "../icons/budget.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "../icons/budget.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
