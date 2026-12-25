@@ -1,5 +1,5 @@
 /* Silent Budgeting service worker: opens with no signal. */
-const V = 'budget-v1';
+const V = 'budget-v2';
 const SHELL = ['./', './manifest.json', '../icons/budget.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
